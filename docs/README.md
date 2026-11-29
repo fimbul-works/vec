@@ -4,7 +4,7 @@
 
 ### ArrayProxyVec2
 
-Proxying 2D vector into an interleaved array.
+Proxying 2D vector backed by an interleaved array or TypedArray.
 
 #### Type Parameters
 
@@ -15,6 +15,7 @@ Proxying 2D vector into an interleaved array.
 #### Implements
 
 - [`Vec2Like`](#vec2like)
+- [`Settable2D`](#settable2d)
 
 #### Constructors
 
@@ -29,6 +30,8 @@ new ArrayProxyVec2<T>(
 ): ArrayProxyVec2<T>;
 ```
 
+Creates a new `ArrayProxyVec2` instance.
+
 ###### Parameters
 
 | Parameter | Type | Default value | Description |
@@ -36,7 +39,7 @@ new ArrayProxyVec2<T>(
 | `target` | `T` | `undefined` | The target array. |
 | `offset` | `number` | `undefined` | The offset in the array. |
 | `gap?` | `number` | `0` | Gap between components (stride). |
-| `options?` | [`ArrayProxyVec2Options`](#arrayproxyvec2options)\<`T`\> | `{}` | - |
+| `options?` | [`ArrayProxyVec2Options`](#arrayproxyvec2options)\<`T`\> | `{}` | Optional configuration (`defaultValue`, `onChange`). |
 
 ###### Returns
 
@@ -44,15 +47,15 @@ new ArrayProxyVec2<T>(
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when gap is negative, or not an integer.
+Error when `gap` is negative or not an integer.
 
 ###### Throws
 
-Error when y-component is out of target array bounds.
+Error when the y-component index is out of target array bounds.
 
 #### Properties
 
@@ -76,7 +79,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians, always in the range `[0, 2π)`.
 
 ###### Set Signature
 
@@ -114,7 +117,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians, always in the range `[0, 2π)`.
 
 ###### Set Signature
 
@@ -230,15 +233,15 @@ Get the current offset in the target array.
 set offset(offset): void;
 ```
 
-Set a new offset.
+Set a new offset in the current target array.
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when y-component is out of target bounds.
+Error when the y-component index is out of target bounds.
 
 ###### Parameters
 
@@ -286,7 +289,7 @@ Sets the x-component of the vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`x`](#property-x)
+[`Vec2Like`](#vec2like).[`x`](#property-x-3)
 
 ##### xy
 
@@ -296,13 +299,13 @@ Sets the x-component of the vector.
 get xy(): ArrayVector2D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 2-element array.
 
 ###### Returns
 
 [`ArrayVector2D`](#arrayvector2d)
 
-An array containing the x and y components of the vector.
+A tuple `[x, y]`.
 
 ###### Set Signature
 
@@ -362,7 +365,7 @@ Sets the y-component of the vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`y`](#property-y)
+[`Vec2Like`](#vec2like).[`y`](#property-y-3)
 
 #### Methods
 
@@ -386,19 +389,49 @@ The x and y components of the vector.
 
 [`Vec2Like`](#vec2like).[`[iterator]`](#iterator-9)
 
-##### add()
+##### \[SET\_2D\]()
 
 ```ts
-add(v): this;
+[SET_2D](x, y): void;
 ```
 
-Adds another vector to this vector.
+Atomically updates both components and triggers `onChange` once if either changed.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to add. |
+| `x` | `number` | The new x-component. |
+| `y` | `number` | The new y-component. |
+
+###### Returns
+
+`void`
+
+###### Implementation of
+
+[`Settable2D`](#settable2d).[`[SET_2D]`](#set_2d-1)
+
+##### apply()
+
+```ts
+apply<TArgs>(fn, ...args): this;
+```
+
+Applies a 2D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs"></a> `TArgs` *extends* `unknown`[] |
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -408,31 +441,7 @@ Adds another vector to this vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`add`](#add-12)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`angleBetween`](#anglebetween-12)
+[`Vec2Like`](#vec2like).[`apply`](#apply-9)
 
 ##### bind()
 
@@ -444,7 +453,7 @@ bind(
 ): void;
 ```
 
-Set the proxy target.
+Set the proxy target, offset, and gap.
 
 ###### Parameters
 
@@ -452,7 +461,7 @@ Set the proxy target.
 | ------ | ------ | ------ |
 | `target` | `T` | The target array. |
 | `offset` | `number` | The offset in the array. |
-| `gap` | `number` | The gap (stride) between positions. |
+| `gap` | `number` | The gap (stride) between components. |
 
 ###### Returns
 
@@ -460,678 +469,15 @@ Set the proxy target.
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when gap is negative, or not an integer.
+Error when `gap` is negative or not an integer.
 
 ###### Throws
 
-Error when y-component is out of target array bounds.
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`clamp`](#clamp-9)
-
-##### clone()
-
-```ts
-clone(): Vec2;
-```
-
-Creates a new Vec2 instance based on this vector.
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance with the same components.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`clone`](#clone-9)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to copy from. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`copy`](#copy-9)
-
-##### cross()
-
-```ts
-cross(v): number;
-```
-
-Calculates the cross product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The cross product of the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`cross`](#cross-8)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distance`](#distance-12)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceChebyshev`](#distancechebyshev-12)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceManhattan`](#distancemanhattan-12)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceMinkowski`](#distanceminkowski-12)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceSq`](#distancesq-12)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`divide`](#divide-12)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`dot`](#dot-12)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are equal within epsilon, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`equals`](#equals-12)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-True if the vector has infinite components, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isInfinite`](#isinfinite-12)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-True if the vector has NaN components, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isNaN`](#isnan-12)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-True if the vector is zero, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isZero`](#iszero-12)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`limitMax`](#limitmax-9)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`limitMin`](#limitmin-9)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`lookAt`](#lookat-9)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`multiply`](#multiply-12)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`negate`](#negate-12)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`normalize`](#normalize-12)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`project`](#project-12)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`random`](#random-12)
-
-##### reflect()
-
-```ts
-reflect(normal): Vec2;
-```
-
-Reflects this vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec2Like`](#vec2like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2Like instance representing the reflected vector.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`reflect`](#reflect-12)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-Rotates this vector around the Z-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`rotateZ`](#rotatez-6)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are equal, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`satisfyEquality`](#satisfyequality-12)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are opposite, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`satisfyOpposition`](#satisfyopposition-12)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`scale`](#scale-12)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`subtract`](#subtract-12)
+Error when the y-component index is out of target array bounds.
 
 ##### toJSON()
 
@@ -1145,7 +491,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYObject`](#xyobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x` and `y` properties.
 
 ###### Implementation of
 
@@ -1163,7 +509,7 @@ Converts the vector to a plain object.
 
 [`XYObject`](#xyobject)
 
-An object with x and y properties.
+An object with `x` and `y` properties.
 
 ###### Implementation of
 
@@ -1181,71 +527,17 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "ArrayProxyVec2(x, y)".
+A string in the format `"ArrayProxyVec2(x, y)"`.
 
 ###### Implementation of
 
 [`Vec2Like`](#vec2like).[`toString`](#tostring-9)
 
-##### turnLeft()
-
-```ts
-turnLeft(): this;
-```
-
-Rotates this vector 90 degrees to the left.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`turnLeft`](#turnleft-3)
-
-##### turnRight()
-
-```ts
-turnRight(): this;
-```
-
-Rotates this vector 90 degrees to the right.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`turnRight`](#turnright-3)
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`zero`](#zero-12)
-
 ***
 
 ### ArrayProxyVec3
 
-Proxying 3D vector into an interleaved array.
+Proxying 3D vector backed by an interleaved array or TypedArray.
 
 #### Type Parameters
 
@@ -1256,6 +548,7 @@ Proxying 3D vector into an interleaved array.
 #### Implements
 
 - [`Vec3Like`](#vec3like)
+- [`Settable3D`](#settable3d)
 
 #### Constructors
 
@@ -1270,14 +563,16 @@ new ArrayProxyVec3<T>(
 ): ArrayProxyVec3<T>;
 ```
 
+Creates a new `ArrayProxyVec3` instance.
+
 ###### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `target` | `T` | `undefined` | The target array. |
-| `offset` | `number` | `undefined` | The offset of the array. |
-| `gap?` | `number` | `0` | The stride between indices. |
-| `options?` | [`ArrayProxyVec3Options`](#arrayproxyvec3options)\<`T`\> | `{}` | - |
+| `offset` | `number` | `undefined` | The offset in the array. |
+| `gap?` | `number` | `0` | Gap between components (stride). |
+| `options?` | [`ArrayProxyVec3Options`](#arrayproxyvec3options)\<`T`\> | `{}` | Optional configuration (`defaultValue`, `onChange`). |
 
 ###### Returns
 
@@ -1285,15 +580,15 @@ new ArrayProxyVec3<T>(
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when gap is negative, or not an integer.
+Error when `gap` is negative or not an integer.
 
 ###### Throws
 
-Error when z-component is out of target array bounds.
+Error when the z-component index is out of target array bounds.
 
 #### Properties
 
@@ -1317,7 +612,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -1337,7 +632,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -1357,87 +652,11 @@ Gets the angle between the vector and the positive z-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`angleZ`](#property-anglez)
-
-##### b
-
-###### Get Signature
-
-```ts
-get b(): number;
-```
-
-Gets the Blue-component of the color.
-
-###### Returns
-
-`number`
-
-The Blue-component.
-
-###### Set Signature
-
-```ts
-set b(b): void;
-```
-
-Sets the Blue-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `b` | `number` | The new Blue-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`b`](#property-b)
-
-##### g
-
-###### Get Signature
-
-```ts
-get g(): number;
-```
-
-Gets the Green-component of a Color.
-
-###### Returns
-
-`number`
-
-The Green-component.
-
-###### Set Signature
-
-```ts
-set g(g): void;
-```
-
-Sets the Green-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `g` | `number` | The new Green-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`g`](#property-g)
 
 ##### indexRange
 
@@ -1461,11 +680,13 @@ readonly \[`number`, `number`\]
 get magnitude(): number;
 ```
 
-Sets the magnitude (length) of the vector, maintaining its direction.
+Gets the magnitude (length) of the vector.
 
 ###### Returns
 
 `number`
+
+The magnitude of the vector.
 
 ###### Set Signature
 
@@ -1498,7 +719,6 @@ get magnitudeSq(): number;
 ```
 
 Gets the squared magnitude of the vector.
-This is faster to compute than the actual magnitude and is useful for comparisons.
 
 ###### Returns
 
@@ -1518,7 +738,7 @@ The squared magnitude of the vector.
 get offset(): number;
 ```
 
-Get the starting offset in the target array.
+Get the current offset in the target array.
 
 ###### Returns
 
@@ -1530,101 +750,25 @@ Get the starting offset in the target array.
 set offset(offset): void;
 ```
 
-Set a new starting offset.
+Set a new offset in the current target array.
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when z-component is out of target bounds.
+Error when the z-component index is out of target bounds.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `offset` | `number` | The offset in the target array. |
+| `offset` | `number` | The offset in the array. |
 
 ###### Returns
 
 `void`
-
-##### r
-
-###### Get Signature
-
-```ts
-get r(): number;
-```
-
-Gets the Red-component of a Color.
-
-###### Returns
-
-`number`
-
-The Red-component.
-
-###### Set Signature
-
-```ts
-set r(r): void;
-```
-
-Sets the Red-component of a Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The new Red-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`r`](#property-r)
-
-##### rgb
-
-###### Get Signature
-
-```ts
-get rgb(): ArrayVector3D;
-```
-
-Gets a copy of the vector's components as an array.
-
-###### Returns
-
-[`ArrayVector3D`](#arrayvector3d)
-
-An array containing the x, y and z components of the vector.
-
-###### Set Signature
-
-```ts
-set rgb(rgb): void;
-```
-
-Sets all components of the Color at once.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `rgb` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new Red, Green and Blue components. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rgb`](#property-rgb)
 
 ##### x
 
@@ -1662,7 +806,7 @@ Sets the x-component of the vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`x`](#property-x-1)
+[`Vec3Like`](#vec3like).[`x`](#property-x-4)
 
 ##### xyz
 
@@ -1672,13 +816,13 @@ Sets the x-component of the vector.
 get xyz(): ArrayVector3D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 3-element array.
 
 ###### Returns
 
 [`ArrayVector3D`](#arrayvector3d)
 
-An array containing the x, y and z components of the vector.
+A tuple `[x, y, z]`.
 
 ###### Set Signature
 
@@ -1692,7 +836,7 @@ Sets all components of the vector at once.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new x, y and z components. |
+| `xyz` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new x, y, and z components. |
 
 ###### Returns
 
@@ -1738,7 +882,7 @@ Sets the y-component of the vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`y`](#property-y-1)
+[`Vec3Like`](#vec3like).[`y`](#property-y-4)
 
 ##### z
 
@@ -1776,7 +920,7 @@ Sets the z-component of the vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`z`](#property-z)
+[`Vec3Like`](#vec3like).[`z`](#property-z-2)
 
 #### Methods
 
@@ -1794,25 +938,60 @@ Iterator over this vector's components.
 
 ###### Yields
 
-The x, y and z components of the vector.
+The x, y, and z components of the vector.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`[iterator]`](#iterator-10)
 
-##### add()
+##### \[SET\_3D\]()
 
 ```ts
-add(v): this;
+[SET_3D](
+   x, 
+   y, 
+   z
+): void;
 ```
 
-Adds another vector to this vector.
+Atomically updates all components and triggers `onChange` once if any changed.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to add. |
+| `x` | `number` | The new x-component. |
+| `y` | `number` | The new y-component. |
+| `z` | `number` | The new z-component. |
+
+###### Returns
+
+`void`
+
+###### Implementation of
+
+[`Settable3D`](#settable3d).[`[SET_3D]`](#set_3d-1)
+
+##### apply()
+
+```ts
+apply<TArgs>(fn, ...args): this;
+```
+
+Applies a 3D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-1"></a> `TArgs` *extends* `unknown`[] |
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -1822,31 +1001,7 @@ Adds another vector to this vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`add`](#add-13)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`angleBetween`](#anglebetween-13)
+[`Vec3Like`](#vec3like).[`apply`](#apply-10)
 
 ##### bind()
 
@@ -1858,7 +1013,7 @@ bind(
 ): void;
 ```
 
-Set the proxy target.
+Set the proxy target, offset, and gap.
 
 ###### Parameters
 
@@ -1866,7 +1021,7 @@ Set the proxy target.
 | ------ | ------ | ------ |
 | `target` | `T` | The target array. |
 | `offset` | `number` | The offset in the array. |
-| `gap` | `number` | The gap (stride) between positions. |
+| `gap` | `number` | The gap (stride) between components. |
 
 ###### Returns
 
@@ -1874,726 +1029,15 @@ Set the proxy target.
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when gap is negative, or not an integer.
+Error when `gap` is negative or not an integer.
 
 ###### Throws
 
-Error when z-component is out of target array bounds.
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`clamp`](#clamp-10)
-
-##### clone()
-
-```ts
-clone(): Vec3;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance with the same components.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`clone`](#clone-10)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to copy from. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`copy`](#copy-10)
-
-##### cross()
-
-```ts
-cross(v): this;
-```
-
-Calculates cross product between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`cross`](#cross-9)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distance`](#distance-13)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceChebyshev`](#distancechebyshev-13)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceManhattan`](#distancemanhattan-13)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceMinkowski`](#distanceminkowski-13)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceSq`](#distancesq-13)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`divide`](#divide-13)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`dot`](#dot-13)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`equals`](#equals-13)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isInfinite`](#isinfinite-13)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isNaN`](#isnan-13)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isZero`](#iszero-13)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`limitMax`](#limitmax-10)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`limitMin`](#limitmin-10)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`lookAt`](#lookat-10)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`multiply`](#multiply-13)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`negate`](#negate-13)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`normalize`](#normalize-13)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`project`](#project-13)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`random`](#random-13)
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-Reflects this vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec3Like`](#vec3like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`reflect`](#reflect-13)
-
-##### rotateX()
-
-```ts
-rotateX(phi): this;
-```
-
-Rotates this vector around the x-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateX`](#rotatex-3)
-
-##### rotateY()
-
-```ts
-rotateY(phi): this;
-```
-
-Rotates this vector around the y-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateY`](#rotatey-3)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-Rotates this vector around the z-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateZ`](#rotatez-7)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`satisfyEquality`](#satisfyequality-13)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`satisfyOpposition`](#satisfyopposition-13)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`scale`](#scale-13)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`subtract`](#subtract-13)
+Error when the z-component index is out of target array bounds.
 
 ##### toJSON()
 
@@ -2607,7 +1051,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYZObject`](#xyzobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x`, `y`, and `z` properties.
 
 ###### Implementation of
 
@@ -2625,7 +1069,7 @@ Converts the vector to a plain object.
 
 [`XYZObject`](#xyzobject)
 
-An object with x, y and z properties.
+An object with `x`, `y`, and `z` properties.
 
 ###### Implementation of
 
@@ -2643,35 +1087,17 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "ArrayProxyVec3(x, y, z)".
+A string in the format `"ArrayProxyVec3(x, y, z)"`.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`toString`](#tostring-10)
 
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`zero`](#zero-13)
-
 ***
 
 ### ArrayProxyVec4
 
-A 4D vector backed by an interleaved array. Stride is the gap between components.
+Proxying 4D vector backed by an interleaved array or TypedArray.
 
 #### Type Parameters
 
@@ -2682,6 +1108,7 @@ A 4D vector backed by an interleaved array. Stride is the gap between components
 #### Implements
 
 - [`Vec4Like`](#vec4like)
+- [`Settable4D`](#settable4d)
 
 #### Constructors
 
@@ -2691,19 +1118,21 @@ A 4D vector backed by an interleaved array. Stride is the gap between components
 new ArrayProxyVec4<T>(
    target, 
    offset, 
-   gap, 
+   gap?, 
    options?
 ): ArrayProxyVec4<T>;
 ```
 
+Creates a new `ArrayProxyVec4` instance.
+
 ###### Parameters
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `target` | `T` | The target array. |
-| `offset` | `number` | The offset in the array. |
-| `gap` | `number` | Gap between components (stride). |
-| `options?` | [`ArrayProxyVec4Options`](#arrayproxyvec4options)\<`T`\> | - |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `target` | `T` | `undefined` | The target array. |
+| `offset` | `number` | `undefined` | The offset in the array. |
+| `gap?` | `number` | `0` | Gap between components (stride). |
+| `options?` | [`ArrayProxyVec4Options`](#arrayproxyvec4options)\<`T`\> | `{}` | Optional configuration (`defaultValue`, `onChange`). |
 
 ###### Returns
 
@@ -2711,15 +1140,15 @@ new ArrayProxyVec4<T>(
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when gap is negative, or not an integer.
+Error when `gap` is negative or not an integer.
 
 ###### Throws
 
-Error when w-component is out of target array bounds.
+Error when the w-component index is out of target array bounds.
 
 #### Properties
 
@@ -2728,44 +1157,6 @@ Error when w-component is out of target array bounds.
 | <a id="property-onchange-2"></a> `onChange?` | `public` | (`v`) => `void` | Callback to be invoked whenever properties change. |
 
 #### Accessors
-
-##### a
-
-###### Get Signature
-
-```ts
-get a(): number;
-```
-
-Gets the Alpha-component of the color.
-
-###### Returns
-
-`number`
-
-The Alpha-component.
-
-###### Set Signature
-
-```ts
-set a(a): void;
-```
-
-Sets the Alpha-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `a` | `number` | The new Alpha-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`a`](#property-a)
 
 ##### angleW
 
@@ -2781,7 +1172,7 @@ Gets the angle between the vector and the positive w-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -2801,7 +1192,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -2821,7 +1212,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -2841,87 +1232,11 @@ Gets the angle between the vector and the positive z-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`angleZ`](#property-anglez-1)
-
-##### b
-
-###### Get Signature
-
-```ts
-get b(): number;
-```
-
-Gets the Blue-component of the color.
-
-###### Returns
-
-`number`
-
-The Blue-component.
-
-###### Set Signature
-
-```ts
-set b(b): void;
-```
-
-Sets the Blue-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `b` | `number` | The new Blue-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`b`](#property-b-1)
-
-##### g
-
-###### Get Signature
-
-```ts
-get g(): number;
-```
-
-Gets the Green-component of a Color.
-
-###### Returns
-
-`number`
-
-The Green-component.
-
-###### Set Signature
-
-```ts
-set g(g): void;
-```
-
-Sets the Green-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `g` | `number` | The new Green-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`g`](#property-g-1)
 
 ##### indexRange
 
@@ -2945,11 +1260,13 @@ readonly \[`number`, `number`\]
 get magnitude(): number;
 ```
 
-Reads the current target components, including external changes.
+Gets the magnitude (length) of the vector.
 
 ###### Returns
 
 `number`
+
+The magnitude of the vector.
 
 ###### Set Signature
 
@@ -2957,11 +1274,13 @@ Reads the current target components, including external changes.
 set magnitude(m): void;
 ```
 
+Sets the magnitude (length) of the vector, maintaining its direction.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `m` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `m` | `number` | The new magnitude. |
 
 ###### Returns
 
@@ -2979,9 +1298,13 @@ set magnitude(m): void;
 get magnitudeSq(): number;
 ```
 
+Gets the squared magnitude of the vector.
+
 ###### Returns
 
 `number`
+
+The squared magnitude of the vector.
 
 ###### Implementation of
 
@@ -2995,7 +1318,7 @@ get magnitudeSq(): number;
 get offset(): number;
 ```
 
-Get the starting offset in the target array.
+Get the current offset in the target array.
 
 ###### Returns
 
@@ -3007,101 +1330,25 @@ Get the starting offset in the target array.
 set offset(offset): void;
 ```
 
-Set a new starting offset.
+Set a new offset in the current target array.
 
 ###### Throws
 
-Error when offset is negative, or not an integer.
+Error when `offset` is negative or not an integer.
 
 ###### Throws
 
-Error when w-component is out of target bounds.
+Error when the w-component index is out of target bounds.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `offset` | `number` | The offset in the target array. |
+| `offset` | `number` | The offset in the array. |
 
 ###### Returns
 
 `void`
-
-##### r
-
-###### Get Signature
-
-```ts
-get r(): number;
-```
-
-Gets the Red-component of a Color.
-
-###### Returns
-
-`number`
-
-The Red-component.
-
-###### Set Signature
-
-```ts
-set r(r): void;
-```
-
-Sets the Red-component of a Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The new Red-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`r`](#property-r-1)
-
-##### rgba
-
-###### Get Signature
-
-```ts
-get rgba(): ArrayVector4D;
-```
-
-Gets a copy of the vector's components as an array.
-
-###### Returns
-
-[`ArrayVector4D`](#arrayvector4d)
-
-An array containing the Red, Green, Blue and Alpha components of the Color.
-
-###### Set Signature
-
-```ts
-set rgba(rgba): void;
-```
-
-Sets all components of the Color at once.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `rgba` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new Red, Green, Blue and Alpha components. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`rgba`](#property-rgba)
 
 ##### w
 
@@ -3139,7 +1386,7 @@ Sets the w-component of the vector.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`w`](#property-w)
+[`Vec4Like`](#vec4like).[`w`](#property-w-1)
 
 ##### x
 
@@ -3177,7 +1424,7 @@ Sets the x-component of the vector.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`x`](#property-x-2)
+[`Vec4Like`](#vec4like).[`x`](#property-x-5)
 
 ##### xyzw
 
@@ -3187,18 +1434,18 @@ Sets the x-component of the vector.
 get xyzw(): ArrayVector4D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 4-element array.
 
 ###### Returns
 
 [`ArrayVector4D`](#arrayvector4d)
 
-An array containing the x, y, z, and w components of the vector.
+A tuple `[x, y, z, w]`.
 
 ###### Set Signature
 
 ```ts
-set xyzw(value): void;
+set xyzw(xyzw): void;
 ```
 
 Sets all components of the vector at once.
@@ -3207,7 +1454,7 @@ Sets all components of the vector at once.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `value` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new x, y, z, and w components. |
+| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new x, y, z, and w components. |
 
 ###### Returns
 
@@ -3253,7 +1500,7 @@ Sets the y-component of the vector.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`y`](#property-y-2)
+[`Vec4Like`](#vec4like).[`y`](#property-y-5)
 
 ##### z
 
@@ -3291,7 +1538,7 @@ Sets the z-component of the vector.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`z`](#property-z-1)
+[`Vec4Like`](#vec4like).[`z`](#property-z-3)
 
 #### Methods
 
@@ -3301,7 +1548,7 @@ Sets the z-component of the vector.
 [iterator](): IterableIterator<number>;
 ```
 
-Makes the Vec4 instance iterable.
+Iterator over this vector's components.
 
 ###### Returns
 
@@ -3309,25 +1556,62 @@ Makes the Vec4 instance iterable.
 
 ###### Yields
 
-The x, y, z and w components of the vector.
+The x, y, z, and w components of the vector.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`[iterator]`](#iterator-11)
 
-##### add()
+##### \[SET\_4D\]()
 
 ```ts
-add(v): this;
+[SET_4D](
+   x, 
+   y, 
+   z, 
+   w
+): void;
 ```
 
-Adds another vector to this vector.
+Atomically updates all components and triggers `onChange` once if any changed.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to add. |
+| `x` | `number` | The new x-component. |
+| `y` | `number` | The new y-component. |
+| `z` | `number` | The new z-component. |
+| `w` | `number` | The new w-component. |
+
+###### Returns
+
+`void`
+
+###### Implementation of
+
+[`Settable4D`](#settable4d).[`[SET_4D]`](#set_4d-1)
+
+##### apply()
+
+```ts
+apply<TArgs>(fn, ...args): this;
+```
+
+Applies a 4D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-2"></a> `TArgs` *extends* `unknown`[] |
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -3337,31 +1621,7 @@ Adds another vector to this vector.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`add`](#add-14)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`angleBetween`](#anglebetween-14)
+[`Vec4Like`](#vec4like).[`apply`](#apply-11)
 
 ##### bind()
 
@@ -3373,7 +1633,7 @@ bind(
 ): void;
 ```
 
-Set the proxy target.
+Set the proxy target, offset, and gap.
 
 ###### Parameters
 
@@ -3381,7 +1641,7 @@ Set the proxy target.
 | ------ | ------ | ------ |
 | `target` | `T` | The target array. |
 | `offset` | `number` | The offset in the array. |
-| `gap` | `number` | - |
+| `gap` | `number` | The gap (stride) between components. |
 
 ###### Returns
 
@@ -3389,623 +1649,15 @@ Set the proxy target.
 
 ###### Throws
 
-Error when w-component is out of target array bounds.
+Error when `offset` is negative or not an integer.
 
-##### clamp()
+###### Throws
 
-```ts
-clamp(min, max): ArrayProxyVec4<T>;
-```
+Error when `gap` is negative or not an integer.
 
-Clamps the magnitude of this vector between a minimum and maximum value.
+###### Throws
 
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-[`ArrayProxyVec4`](#arrayproxyvec4)\<`T`\>
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`clamp`](#clamp-11)
-
-##### clone()
-
-```ts
-clone(): Vec4;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance with the same components.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`clone`](#clone-11)
-
-##### copy()
-
-```ts
-copy(v): ArrayProxyVec4<T>;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to copy from. |
-
-###### Returns
-
-[`ArrayProxyVec4`](#arrayproxyvec4)\<`T`\>
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`copy`](#copy-11)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distance`](#distance-14)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceChebyshev`](#distancechebyshev-14)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceManhattan`](#distancemanhattan-14)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceMinkowski`](#distanceminkowski-14)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceSq`](#distancesq-14)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`divide`](#divide-14)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`dot`](#dot-14)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`equals`](#equals-14)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isInfinite`](#isinfinite-14)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isNaN`](#isnan-14)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isZero`](#iszero-14)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`limitMax`](#limitmax-11)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`limitMin`](#limitmin-11)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`lookAt`](#lookat-11)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`multiply`](#multiply-14)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`negate`](#negate-14)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-This Ve4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`normalize`](#normalize-14)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`project`](#project-14)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`random`](#random-14)
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-Reflects this vector across a normal vector.
-The normal vector should be normalized (unit length).
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec4Like`](#vec4like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`reflect`](#reflect-14)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`satisfyEquality`](#satisfyequality-14)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`satisfyOpposition`](#satisfyopposition-14)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`scale`](#scale-14)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`subtract`](#subtract-14)
+Error when the w-component index is out of target array bounds.
 
 ##### toJSON()
 
@@ -4019,7 +1671,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYZWObject`](#xyzwobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x`, `y`, `z`, and `w` properties.
 
 ###### Implementation of
 
@@ -4037,7 +1689,7 @@ Converts the vector to a plain object.
 
 [`XYZWObject`](#xyzwobject)
 
-An object with x, y, z and w properties.
+An object with `x`, `y`, `z`, and `w` properties.
 
 ###### Implementation of
 
@@ -4055,35 +1707,17 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "ArrayProxyVec4(x, y, z, w)".
+A string in the format `"ArrayProxyVec4(x, y, z, w)"`.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`toString`](#tostring-11)
 
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`zero`](#zero-14)
-
 ***
 
 ### ProxyVec2
 
-Proxying 2D vector.
+Proxying 2D vector backed by getter and setter callbacks.
 
 #### Implements
 
@@ -4101,6 +1735,8 @@ new ProxyVec2(
    setY
 ): ProxyVec2;
 ```
+
+Creates a new `ProxyVec2` instance.
 
 ###### Parameters
 
@@ -4131,7 +1767,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians, always in the range `[0, 2π)`.
 
 ###### Set Signature
 
@@ -4169,7 +1805,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians, always in the range `[0, 2π)`.
 
 ###### Set Signature
 
@@ -4287,7 +1923,7 @@ Sets the x-component of the vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`x`](#property-x)
+[`Vec2Like`](#vec2like).[`x`](#property-x-3)
 
 ##### xy
 
@@ -4297,13 +1933,13 @@ Sets the x-component of the vector.
 get xy(): ArrayVector2D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 2-element array.
 
 ###### Returns
 
 [`ArrayVector2D`](#arrayvector2d)
 
-An array containing the x and y components of the vector.
+A tuple `[x, y]`.
 
 ###### Set Signature
 
@@ -4363,7 +1999,7 @@ Sets the y-component of the vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`y`](#property-y)
+[`Vec2Like`](#vec2like).[`y`](#property-y-3)
 
 #### Methods
 
@@ -4387,19 +2023,26 @@ The x and y components of the vector.
 
 [`Vec2Like`](#vec2like).[`[iterator]`](#iterator-9)
 
-##### add()
+##### apply()
 
 ```ts
-add(v): this;
+apply<TArgs>(fn, ...args): this;
 ```
 
-Adds another vector to this vector.
+Applies a 2D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-3"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to add. |
+| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -4409,694 +2052,7 @@ Adds another vector to this vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`add`](#add-12)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`angleBetween`](#anglebetween-12)
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`clamp`](#clamp-9)
-
-##### clone()
-
-```ts
-clone(): Vec2;
-```
-
-Creates a new Vec2 instance based on this vector.
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance with the same components.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`clone`](#clone-9)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to copy from. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`copy`](#copy-9)
-
-##### cross()
-
-```ts
-cross(v): number;
-```
-
-Calculates the cross product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The cross product of the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`cross`](#cross-8)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distance`](#distance-12)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceChebyshev`](#distancechebyshev-12)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceManhattan`](#distancemanhattan-12)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceMinkowski`](#distanceminkowski-12)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceSq`](#distancesq-12)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`divide`](#divide-12)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`dot`](#dot-12)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are equal within epsilon, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`equals`](#equals-12)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-True if the vector has infinite components, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isInfinite`](#isinfinite-12)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-True if the vector has NaN components, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isNaN`](#isnan-12)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-True if the vector is zero, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isZero`](#iszero-12)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`limitMax`](#limitmax-9)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`limitMin`](#limitmin-9)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`lookAt`](#lookat-9)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`multiply`](#multiply-12)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`negate`](#negate-12)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`normalize`](#normalize-12)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`project`](#project-12)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`random`](#random-12)
-
-##### reflect()
-
-```ts
-reflect(normal): Vec2;
-```
-
-Reflects this vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec2Like`](#vec2like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2Like instance representing the reflected vector.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`reflect`](#reflect-12)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-Rotates this vector around the Z-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`rotateZ`](#rotatez-6)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are equal, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`satisfyEquality`](#satisfyequality-12)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are opposite, false otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`satisfyOpposition`](#satisfyopposition-12)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`scale`](#scale-12)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`subtract`](#subtract-12)
+[`Vec2Like`](#vec2like).[`apply`](#apply-9)
 
 ##### toJSON()
 
@@ -5110,7 +2066,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYObject`](#xyobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x` and `y` properties.
 
 ###### Implementation of
 
@@ -5128,7 +2084,7 @@ Converts the vector to a plain object.
 
 [`XYObject`](#xyobject)
 
-An object with x and y properties.
+An object with `x` and `y` properties.
 
 ###### Implementation of
 
@@ -5146,71 +2102,17 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "ProxyVec2(x, y)".
+A string in the format `"ProxyVec2(x, y)"`.
 
 ###### Implementation of
 
 [`Vec2Like`](#vec2like).[`toString`](#tostring-9)
 
-##### turnLeft()
-
-```ts
-turnLeft(): this;
-```
-
-Rotates this vector 90 degrees to the left.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`turnLeft`](#turnleft-3)
-
-##### turnRight()
-
-```ts
-turnRight(): this;
-```
-
-Rotates this vector 90 degrees to the right.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`turnRight`](#turnright-3)
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`zero`](#zero-12)
-
 ***
 
 ### ProxyVec3
 
-Proxying 3D vector.
+Proxying 3D vector backed by getter and setter callbacks.
 
 #### Implements
 
@@ -5230,6 +2132,8 @@ new ProxyVec3(
    setZ
 ): ProxyVec3;
 ```
+
+Creates a new `ProxyVec3` instance.
 
 ###### Parameters
 
@@ -5262,7 +2166,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -5282,7 +2186,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -5302,87 +2206,11 @@ Gets the angle between the vector and the positive z-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`angleZ`](#property-anglez)
-
-##### b
-
-###### Get Signature
-
-```ts
-get b(): number;
-```
-
-Gets the Blue-component of the color.
-
-###### Returns
-
-`number`
-
-The Blue-component.
-
-###### Set Signature
-
-```ts
-set b(b): void;
-```
-
-Sets the Blue-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `b` | `number` | The new Blue-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`b`](#property-b)
-
-##### g
-
-###### Get Signature
-
-```ts
-get g(): number;
-```
-
-Gets the Green-component of a Color.
-
-###### Returns
-
-`number`
-
-The Green-component.
-
-###### Set Signature
-
-```ts
-set g(g): void;
-```
-
-Sets the Green-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `g` | `number` | The new Green-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`g`](#property-g)
 
 ##### magnitude
 
@@ -5397,6 +2225,8 @@ Gets the magnitude (length) of the vector.
 ###### Returns
 
 `number`
+
+The magnitude of the vector.
 
 ###### Set Signature
 
@@ -5429,7 +2259,6 @@ get magnitudeSq(): number;
 ```
 
 Gets the squared magnitude of the vector.
-This is faster to compute than the actual magnitude and is useful for comparisons.
 
 ###### Returns
 
@@ -5440,82 +2269,6 @@ The squared magnitude of the vector.
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`magnitudeSq`](#property-magnitudesq-1)
-
-##### r
-
-###### Get Signature
-
-```ts
-get r(): number;
-```
-
-Gets the Red-component of a Color.
-
-###### Returns
-
-`number`
-
-The Red-component.
-
-###### Set Signature
-
-```ts
-set r(r): void;
-```
-
-Sets the Red-component of a Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The new Red-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`r`](#property-r)
-
-##### rgb
-
-###### Get Signature
-
-```ts
-get rgb(): ArrayVector3D;
-```
-
-Gets a copy of the vector's components as an array.
-
-###### Returns
-
-[`ArrayVector3D`](#arrayvector3d)
-
-An array containing the x, y and z components of the vector.
-
-###### Set Signature
-
-```ts
-set rgb(rgb): void;
-```
-
-Sets all components of the Color at once.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `rgb` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new Red, Green and Blue components. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rgb`](#property-rgb)
 
 ##### x
 
@@ -5553,7 +2306,7 @@ Sets the x-component of the vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`x`](#property-x-1)
+[`Vec3Like`](#vec3like).[`x`](#property-x-4)
 
 ##### xyz
 
@@ -5563,13 +2316,13 @@ Sets the x-component of the vector.
 get xyz(): ArrayVector3D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 3-element array.
 
 ###### Returns
 
 [`ArrayVector3D`](#arrayvector3d)
 
-An array containing the x, y and z components of the vector.
+A tuple `[x, y, z]`.
 
 ###### Set Signature
 
@@ -5583,7 +2336,7 @@ Sets all components of the vector at once.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new x, y and z components. |
+| `xyz` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new x, y, and z components. |
 
 ###### Returns
 
@@ -5629,7 +2382,7 @@ Sets the y-component of the vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`y`](#property-y-1)
+[`Vec3Like`](#vec3like).[`y`](#property-y-4)
 
 ##### z
 
@@ -5667,7 +2420,7 @@ Sets the z-component of the vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`z`](#property-z)
+[`Vec3Like`](#vec3like).[`z`](#property-z-2)
 
 #### Methods
 
@@ -5685,74 +2438,32 @@ Iterator over this vector's components.
 
 ###### Yields
 
-The x, y and z components of the vector.
+The x, y, and z components of the vector.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`[iterator]`](#iterator-10)
 
-##### add()
+##### apply()
 
 ```ts
-add(v): ProxyVec3;
+apply<TArgs>(fn, ...args): this;
 ```
 
-Adds another vector to this vector.
+Applies a 3D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-4"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to add. |
-
-###### Returns
-
-[`ProxyVec3`](#proxyvec3)
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`add`](#add-13)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`angleBetween`](#anglebetween-13)
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
+| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -5762,693 +2473,7 @@ Clamps the magnitude of this vector between a minimum and maximum value.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`clamp`](#clamp-10)
-
-##### clone()
-
-```ts
-clone(): Vec3;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance with the same components.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`clone`](#clone-10)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to copy from. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`copy`](#copy-10)
-
-##### cross()
-
-```ts
-cross(v): this;
-```
-
-Calculates cross product between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`cross`](#cross-9)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distance`](#distance-13)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceChebyshev`](#distancechebyshev-13)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceManhattan`](#distancemanhattan-13)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceMinkowski`](#distanceminkowski-13)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceSq`](#distancesq-13)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`divide`](#divide-13)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`dot`](#dot-13)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`equals`](#equals-13)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isInfinite`](#isinfinite-13)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isNaN`](#isnan-13)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isZero`](#iszero-13)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`limitMax`](#limitmax-10)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`limitMin`](#limitmin-10)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`lookAt`](#lookat-10)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`multiply`](#multiply-13)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`negate`](#negate-13)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`normalize`](#normalize-13)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`project`](#project-13)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`random`](#random-13)
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-Reflects this vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec3Like`](#vec3like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`reflect`](#reflect-13)
-
-##### rotateX()
-
-```ts
-rotateX(phi): this;
-```
-
-Rotates this vector around the x-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateX`](#rotatex-3)
-
-##### rotateY()
-
-```ts
-rotateY(phi): this;
-```
-
-Rotates this vector around the y-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateY`](#rotatey-3)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-Rotates this vector around the z-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateZ`](#rotatez-7)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`satisfyEquality`](#satisfyequality-13)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`satisfyOpposition`](#satisfyopposition-13)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`scale`](#scale-13)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`subtract`](#subtract-13)
+[`Vec3Like`](#vec3like).[`apply`](#apply-10)
 
 ##### toJSON()
 
@@ -6462,7 +2487,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYZObject`](#xyzobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x`, `y`, and `z` properties.
 
 ###### Implementation of
 
@@ -6480,7 +2505,7 @@ Converts the vector to a plain object.
 
 [`XYZObject`](#xyzobject)
 
-An object with x, y and z properties.
+An object with `x`, `y`, and `z` properties.
 
 ###### Implementation of
 
@@ -6498,35 +2523,17 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "ProxyVec3(x, y, z)".
+A string in the format `"ProxyVec3(x, y, z)"`.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`toString`](#tostring-10)
 
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`zero`](#zero-13)
-
 ***
 
 ### ProxyVec4
 
-A 4D vector backed by getter and setter functions.
+Proxying 4D vector backed by getter and setter callbacks.
 
 #### Implements
 
@@ -6549,62 +2556,26 @@ new ProxyVec4(
 ): ProxyVec4;
 ```
 
+Creates a new `ProxyVec4` instance.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `getX` | () => `number` |
-| `getY` | () => `number` |
-| `getZ` | () => `number` |
-| `getW` | () => `number` |
-| `setX` | (`x`) => `void` |
-| `setY` | (`y`) => `void` |
-| `setZ` | (`z`) => `void` |
-| `setW` | (`w`) => `void` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `getX` | () => `number` | Function that returns the x-component of the vector. |
+| `getY` | () => `number` | Function that returns the y-component of the vector. |
+| `getZ` | () => `number` | Function that returns the z-component of the vector. |
+| `getW` | () => `number` | Function that returns the w-component of the vector. |
+| `setX` | (`x`) => `void` | Function to set the x-component of the vector. |
+| `setY` | (`y`) => `void` | Function to set the y-component of the vector. |
+| `setZ` | (`z`) => `void` | Function to set the z-component of the vector. |
+| `setW` | (`w`) => `void` | Function to set the w-component of the vector. |
 
 ###### Returns
 
 [`ProxyVec4`](#proxyvec4)
 
 #### Accessors
-
-##### a
-
-###### Get Signature
-
-```ts
-get a(): number;
-```
-
-Gets the Alpha-component of the color.
-
-###### Returns
-
-`number`
-
-The Alpha-component.
-
-###### Set Signature
-
-```ts
-set a(a): void;
-```
-
-Sets the Alpha-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `a` | `number` | The new Alpha-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`a`](#property-a)
 
 ##### angleW
 
@@ -6620,7 +2591,7 @@ Gets the angle between the vector and the positive w-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -6640,7 +2611,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -6660,7 +2631,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -6680,87 +2651,11 @@ Gets the angle between the vector and the positive z-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`angleZ`](#property-anglez-1)
-
-##### b
-
-###### Get Signature
-
-```ts
-get b(): number;
-```
-
-Gets the Blue-component of the color.
-
-###### Returns
-
-`number`
-
-The Blue-component.
-
-###### Set Signature
-
-```ts
-set b(b): void;
-```
-
-Sets the Blue-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `b` | `number` | The new Blue-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`b`](#property-b-1)
-
-##### g
-
-###### Get Signature
-
-```ts
-get g(): number;
-```
-
-Gets the Green-component of a Color.
-
-###### Returns
-
-`number`
-
-The Green-component.
-
-###### Set Signature
-
-```ts
-set g(g): void;
-```
-
-Sets the Green-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `g` | `number` | The new Green-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`g`](#property-g-1)
 
 ##### magnitude
 
@@ -6770,11 +2665,13 @@ Sets the Green-component of the Color.
 get magnitude(): number;
 ```
 
-Reads the current target components, including external changes.
+Gets the magnitude (length) of the vector.
 
 ###### Returns
 
 `number`
+
+The magnitude of the vector.
 
 ###### Set Signature
 
@@ -6782,11 +2679,13 @@ Reads the current target components, including external changes.
 set magnitude(m): void;
 ```
 
+Sets the magnitude (length) of the vector, maintaining its direction.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `m` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `m` | `number` | The new magnitude. |
 
 ###### Returns
 
@@ -6804,89 +2703,17 @@ set magnitude(m): void;
 get magnitudeSq(): number;
 ```
 
+Gets the squared magnitude of the vector.
+
 ###### Returns
 
 `number`
+
+The squared magnitude of the vector.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`magnitudeSq`](#property-magnitudesq-2)
-
-##### r
-
-###### Get Signature
-
-```ts
-get r(): number;
-```
-
-Gets the Red-component of a Color.
-
-###### Returns
-
-`number`
-
-The Red-component.
-
-###### Set Signature
-
-```ts
-set r(r): void;
-```
-
-Sets the Red-component of a Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The new Red-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`r`](#property-r-1)
-
-##### rgba
-
-###### Get Signature
-
-```ts
-get rgba(): ArrayVector4D;
-```
-
-Gets a copy of the vector's components as an array.
-
-###### Returns
-
-[`ArrayVector4D`](#arrayvector4d)
-
-An array containing the Red, Green, Blue and Alpha components of the Color.
-
-###### Set Signature
-
-```ts
-set rgba(rgba): void;
-```
-
-Sets all components of the Color at once.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `rgba` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new Red, Green, Blue and Alpha components. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`rgba`](#property-rgba)
 
 ##### w
 
@@ -6896,9 +2723,13 @@ Sets all components of the Color at once.
 get w(): number;
 ```
 
+Gets the w-component of the vector.
+
 ###### Returns
 
 `number`
+
+The w-component.
 
 ###### Set Signature
 
@@ -6906,11 +2737,13 @@ get w(): number;
 set w(w): void;
 ```
 
+Sets the w-component of the vector.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `w` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `w` | `number` | The new w-component. |
 
 ###### Returns
 
@@ -6918,7 +2751,7 @@ set w(w): void;
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`w`](#property-w)
+[`Vec4Like`](#vec4like).[`w`](#property-w-1)
 
 ##### x
 
@@ -6928,9 +2761,13 @@ set w(w): void;
 get x(): number;
 ```
 
+Gets the x-component of the vector.
+
 ###### Returns
 
 `number`
+
+The x-component.
 
 ###### Set Signature
 
@@ -6938,11 +2775,13 @@ get x(): number;
 set x(x): void;
 ```
 
+Sets the x-component of the vector.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `x` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `x` | `number` | The new x-component. |
 
 ###### Returns
 
@@ -6950,7 +2789,7 @@ set x(x): void;
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`x`](#property-x-2)
+[`Vec4Like`](#vec4like).[`x`](#property-x-5)
 
 ##### xyzw
 
@@ -6960,21 +2799,27 @@ set x(x): void;
 get xyzw(): ArrayVector4D;
 ```
 
+Gets a copy of the vector's components as a 4-element array.
+
 ###### Returns
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple `[x, y, z, w]`.
+
 ###### Set Signature
 
 ```ts
-set xyzw(value): void;
+set xyzw(xyzw): void;
 ```
+
+Sets all components of the vector at once.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `value` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new x, y, z, and w components. |
 
 ###### Returns
 
@@ -6992,9 +2837,13 @@ set xyzw(value): void;
 get y(): number;
 ```
 
+Gets the y-component of the vector.
+
 ###### Returns
 
 `number`
+
+The y-component.
 
 ###### Set Signature
 
@@ -7002,11 +2851,13 @@ get y(): number;
 set y(y): void;
 ```
 
+Sets the y-component of the vector.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `y` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `y` | `number` | The new y-component. |
 
 ###### Returns
 
@@ -7014,7 +2865,7 @@ set y(y): void;
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`y`](#property-y-2)
+[`Vec4Like`](#vec4like).[`y`](#property-y-5)
 
 ##### z
 
@@ -7024,9 +2875,13 @@ set y(y): void;
 get z(): number;
 ```
 
+Gets the z-component of the vector.
+
 ###### Returns
 
 `number`
+
+The z-component.
 
 ###### Set Signature
 
@@ -7034,11 +2889,13 @@ get z(): number;
 set z(z): void;
 ```
 
+Sets the z-component of the vector.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `z` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `z` | `number` | The new z-component. |
 
 ###### Returns
 
@@ -7046,7 +2903,7 @@ set z(z): void;
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`z`](#property-z-1)
+[`Vec4Like`](#vec4like).[`z`](#property-z-3)
 
 #### Methods
 
@@ -7056,7 +2913,7 @@ set z(z): void;
 [iterator](): IterableIterator<number>;
 ```
 
-Makes the Vec4 instance iterable.
+Iterator over this vector's components.
 
 ###### Returns
 
@@ -7064,708 +2921,56 @@ Makes the Vec4 instance iterable.
 
 ###### Yields
 
-The x, y, z and w components of the vector.
+The x, y, z, and w components of the vector.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`[iterator]`](#iterator-11)
 
-##### add()
+##### apply()
 
 ```ts
-add(v): ProxyVec4;
+apply<TArgs>(fn, ...args): this;
 ```
 
-Adds another vector to this vector.
+Applies a 4D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-5"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to add. |
-
-###### Returns
-
-[`ProxyVec4`](#proxyvec4)
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`add`](#add-14)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`angleBetween`](#anglebetween-14)
-
-##### clamp()
-
-```ts
-clamp(min, max): ProxyVec4;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-[`ProxyVec4`](#proxyvec4)
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`clamp`](#clamp-11)
-
-##### clone()
-
-```ts
-clone(): Vec4;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance with the same components.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`clone`](#clone-11)
-
-##### copy()
-
-```ts
-copy(v): ProxyVec4;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to copy from. |
-
-###### Returns
-
-[`ProxyVec4`](#proxyvec4)
-
-This Vec2 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`copy`](#copy-11)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distance`](#distance-14)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceChebyshev`](#distancechebyshev-14)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceManhattan`](#distancemanhattan-14)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceMinkowski`](#distanceminkowski-14)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceSq`](#distancesq-14)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to divide with. |
+| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
 `this`
 
-This Vec4 instance for method chaining.
+`this` instance for method chaining.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`divide`](#divide-14)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`dot`](#dot-14)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are equal within epsilon, false otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`equals`](#equals-14)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-True if the vector has infinite components, false otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isInfinite`](#isinfinite-14)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-True if the vector has NaN components, false otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isNaN`](#isnan-14)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-True if the vector is zero, false otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isZero`](#iszero-14)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-This Vec2 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`limitMax`](#limitmax-11)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`limitMin`](#limitmin-11)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`lookAt`](#lookat-11)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`multiply`](#multiply-14)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`negate`](#negate-14)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-This Ve4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`normalize`](#normalize-14)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`project`](#project-14)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`random`](#random-14)
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-Reflects this vector across a normal vector.
-The normal vector should be normalized (unit length).
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec4Like`](#vec4like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`reflect`](#reflect-14)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are equal, false otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`satisfyEquality`](#satisfyequality-14)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-True if the vectors are opposite, false otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`satisfyOpposition`](#satisfyopposition-14)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`scale`](#scale-14)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`subtract`](#subtract-14)
+[`Vec4Like`](#vec4like).[`apply`](#apply-11)
 
 ##### toJSON()
 
 ```ts
-toJSON(): {
-  w: number;
-  x: number;
-  y: number;
-  z: number;
-};
+toJSON(): XYZWObject;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-```ts
-{
-  w: number;
-  x: number;
-  y: number;
-  z: number;
-}
-```
+[`XYZWObject`](#xyzwobject)
 
-A JSON-friendly object representation of the vector.
-
-| Name | Type |
-| ------ | ------ |
-| `w` | `number` |
-| `x` | `number` |
-| `y` | `number` |
-| `z` | `number` |
+A plain object with `x`, `y`, `z`, and `w` properties.
 
 ###### Implementation of
 
@@ -7774,35 +2979,16 @@ A JSON-friendly object representation of the vector.
 ##### toObject()
 
 ```ts
-toObject(): {
-  w: number;
-  x: number;
-  y: number;
-  z: number;
-};
+toObject(): XYZWObject;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-```ts
-{
-  w: number;
-  x: number;
-  y: number;
-  z: number;
-}
-```
+[`XYZWObject`](#xyzwobject)
 
-An object with x, y, z and w properties.
-
-| Name | Type |
-| ------ | ------ |
-| `w` | `number` |
-| `x` | `number` |
-| `y` | `number` |
-| `z` | `number` |
+An object with `x`, `y`, `z`, and `w` properties.
 
 ###### Implementation of
 
@@ -7820,35 +3006,17 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "Vec4(x, y, z, w)".
+A string in the format `"ProxyVec4(x, y, z, w)"`.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`toString`](#tostring-11)
 
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-This Vec4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`zero`](#zero-14)
-
 ***
 
 ### Vec2
 
-2D vector.
+2D vector container.
 
 #### Implements
 
@@ -7862,18 +3030,25 @@ This Vec4 instance for method chaining.
 new Vec2(x?, y?): Vec2;
 ```
 
-Creates a new Vec2 instance.
+Creates a new `Vec2` instance.
 
 ###### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `x` | The y-coordinate of the vector. |
+| `y?` | `number` | `x` | The y-coordinate of the vector (defaults to `x`). |
 
 ###### Returns
 
 [`Vec2`](#vec2)
+
+#### Properties
+
+| Property | Modifier | Type | Description |
+| ------ | ------ | ------ | ------ |
+| <a id="property-x"></a> `x` | `public` | `number` | The x-component of the vector. |
+| <a id="property-y"></a> `y` | `public` | `number` | The y-component of the vector. |
 
 #### Accessors
 
@@ -7891,7 +3066,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians, always in the range `[0, 2π)`.
 
 ###### Set Signature
 
@@ -7929,7 +3104,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians, always in the range `[0, 2π)`.
 
 ###### Set Signature
 
@@ -8011,44 +3186,6 @@ The squared magnitude of the vector.
 
 [`Vec2Like`](#vec2like).[`magnitudeSq`](#property-magnitudesq)
 
-##### x
-
-###### Get Signature
-
-```ts
-get x(): number;
-```
-
-Gets the x-component of the vector.
-
-###### Returns
-
-`number`
-
-The x-component.
-
-###### Set Signature
-
-```ts
-set x(x): void;
-```
-
-Sets the x-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `x` | `number` | The new x-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`x`](#property-x)
-
 ##### xy
 
 ###### Get Signature
@@ -8057,13 +3194,13 @@ Sets the x-component of the vector.
 get xy(): ArrayVector2D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 2-element array.
 
 ###### Returns
 
 [`ArrayVector2D`](#arrayvector2d)
 
-An array containing the x and y components of the vector.
+A tuple `[x, y]`.
 
 ###### Set Signature
 
@@ -8087,44 +3224,6 @@ Sets both components of the vector at once.
 
 [`Vec2Like`](#vec2like).[`xy`](#property-xy)
 
-##### y
-
-###### Get Signature
-
-```ts
-get y(): number;
-```
-
-Gets the y-component of the vector.
-
-###### Returns
-
-`number`
-
-The y-component.
-
-###### Set Signature
-
-```ts
-set y(y): void;
-```
-
-Sets the y-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `y` | `number` | The new y-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`y`](#property-y)
-
 #### Methods
 
 ##### \[iterator\]()
@@ -8147,19 +3246,26 @@ The x and y components of the vector.
 
 [`Vec2Like`](#vec2like).[`[iterator]`](#iterator-9)
 
-##### add()
+##### apply()
 
 ```ts
-add(v): this;
+apply<TArgs>(fn, ...args): this;
 ```
 
-Adds another vector to this vector.
+Applies a 2D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-6"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to add. |
+| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -8169,694 +3275,7 @@ Adds another vector to this vector.
 
 ###### Implementation of
 
-[`Vec2Like`](#vec2like).[`add`](#add-12)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`angleBetween`](#anglebetween-12)
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`clamp`](#clamp-9)
-
-##### clone()
-
-```ts
-clone(): Vec2;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance with the same components.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`clone`](#clone-9)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to copy from. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`copy`](#copy-9)
-
-##### cross()
-
-```ts
-cross(v): number;
-```
-
-Calculates the cross product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The cross product of the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`cross`](#cross-8)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distance`](#distance-12)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceChebyshev`](#distancechebyshev-12)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceManhattan`](#distancemanhattan-12)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceMinkowski`](#distanceminkowski-12)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`distanceSq`](#distancesq-12)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`divide`](#divide-12)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`dot`](#dot-12)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`equals`](#equals-12)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isInfinite`](#isinfinite-12)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isNaN`](#isnan-12)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`isZero`](#iszero-12)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`limitMax`](#limitmax-9)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`limitMin`](#limitmin-9)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`lookAt`](#lookat-9)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`multiply`](#multiply-12)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`negate`](#negate-12)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`normalize`](#normalize-12)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`project`](#project-12)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`random`](#random-12)
-
-##### reflect()
-
-```ts
-reflect(normal): Vec2;
-```
-
-Reflects this vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec2Like`](#vec2like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the reflected vector.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`reflect`](#reflect-12)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-Rotates this vector around the Z-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`rotateZ`](#rotatez-6)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`satisfyEquality`](#satisfyequality-12)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`satisfyOpposition`](#satisfyopposition-12)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`scale`](#scale-12)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`subtract`](#subtract-12)
+[`Vec2Like`](#vec2like).[`apply`](#apply-9)
 
 ##### toJSON()
 
@@ -8870,7 +3289,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYObject`](#xyobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x` and `y` properties.
 
 ###### Implementation of
 
@@ -8888,7 +3307,7 @@ Converts the vector to a plain object.
 
 [`XYObject`](#xyobject)
 
-An object with x and y properties.
+An object with `x` and `y` properties.
 
 ###### Implementation of
 
@@ -8906,555 +3325,11 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "Vec2(x, y)".
+A string in the format `"Vec2(x, y)"`.
 
 ###### Implementation of
 
 [`Vec2Like`](#vec2like).[`toString`](#tostring-9)
-
-##### turnLeft()
-
-```ts
-turnLeft(): this;
-```
-
-Rotates this vector 90 degrees to the left.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`turnLeft`](#turnleft-3)
-
-##### turnRight()
-
-```ts
-turnRight(): this;
-```
-
-Rotates this vector 90 degrees to the right.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`turnRight`](#turnright-3)
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec2Like`](#vec2like).[`zero`](#zero-12)
-
-##### add()
-
-```ts
-static add(v, w): Vec2;
-```
-
-Adds two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the sum.
-
-##### angleBetween()
-
-```ts
-static angleBetween(v, w): number;
-```
-
-Calculates the angle between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-##### cross()
-
-```ts
-static cross(v, w): number;
-```
-
-Calculates the cross product of two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The cross product scalar value.
-
-##### distance()
-
-```ts
-static distance(v, w): number;
-```
-
-Calculates the Euclidean distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-##### distanceChebyshev()
-
-```ts
-static distanceChebyshev(v, w): number;
-```
-
-Calculates the Chebyshev distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-##### distanceManhattan()
-
-```ts
-static distanceManhattan(v, w): number;
-```
-
-Calculates the Manhattan distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-##### distanceMinkowski()
-
-```ts
-static distanceMinkowski(
-   v, 
-   w, 
-   p
-): number;
-```
-
-Calculates the Minkowski distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-##### distanceSq()
-
-```ts
-static distanceSq(v, w): number;
-```
-
-Calculates the squared Euclidean distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-##### divide()
-
-```ts
-static divide(v, w): Vec2;
-```
-
-Divides one vector with another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | Divident. |
-| `w` | [`Vec2Like`](#vec2like) | Divisor. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the divided value.
-
-##### dot()
-
-```ts
-static dot(v, w): number;
-```
-
-Calculates the dot product of two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-##### equals()
-
-```ts
-static equals(
-   v, 
-   w, 
-   epsilon?
-): boolean;
-```
-
-Compares a vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | `undefined` | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | `undefined` | The second vector. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-##### fromArray()
-
-```ts
-static fromArray(arr): Vec2;
-```
-
-Creates a Vec2 from an array.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `arr` | [`ArrayVector2D`](#arrayvector2d) \| `number`[] | An array containing the x and y coordinates. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance.
-
-##### fromJSON()
-
-```ts
-static fromJSON(json): Vec2;
-```
-
-Creates a Vec2 instance from a JSON-parsed object.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `json` | [`XYObject`](#xyobject) | The JSON-parsed object containing x and y properties. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance.
-
-##### fromObject()
-
-```ts
-static fromObject(obj): Vec2;
-```
-
-Creates a Vec2 from an object with x and y properties.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `obj` | [`XYObject`](#xyobject) | An object with x and y properties. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance.
-
-##### fromPolarCoords()
-
-```ts
-static fromPolarCoords(r, theta): Vec2;
-```
-
-Creates a Vec2 instance from polar coordinates.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The radius. |
-| `theta` | `number` | The angle in radians. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance.
-
-##### immutable()
-
-```ts
-static immutable(x?, y?): Readonly<Vec2>;
-```
-
-Creates an immutable Vec2 instance.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `0` | The y-coordinate of the vector. |
-
-###### Returns
-
-`Readonly`\<[`Vec2`](#vec2)\>
-
-A read-only Vec2 instance.
-
-##### isInfinite()
-
-```ts
-static isInfinite(v): boolean;
-```
-
-Checks if a vector has infinite components.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-##### isNaN()
-
-```ts
-static isNaN(v): boolean;
-```
-
-Checks if a vector has NaN components.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-##### isZero()
-
-```ts
-static isZero(v): boolean;
-```
-
-Checks if a vector is zero.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-##### lerp()
-
-```ts
-static lerp(
-   v, 
-   w, 
-   t
-): Vec2;
-```
-
-Performs linear interpolation between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-| `t` | `number` | The interpolation parameter (0 to 1). |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the interpolated vector.
-
-##### multiply()
-
-```ts
-static multiply(v, w): Vec2;
-```
-
-Multiplies one vector with another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the multiplied value.
-
-##### negate()
-
-```ts
-static negate(v): Vec2;
-```
-
-Negates a vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to negate. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the negated vector.
-
-##### normalize()
-
-```ts
-static normalize(v): Vec2;
-```
-
-Normalizes a vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to normalize. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the normalized vector.
 
 ##### one()
 
@@ -9462,159 +3337,13 @@ A new Vec2 instance representing the normalized vector.
 static one(): Vec2;
 ```
 
-Creates a vector with all components set to 1.0.
+Creates a vector with all components set to `1`.
 
 ###### Returns
 
 [`Vec2`](#vec2)
 
-A new Vec2 instance representing a vector with all components set to 1.0.
-
-##### project()
-
-```ts
-static project(v, w): Vec2;
-```
-
-Projects one vector onto another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to project. |
-| `w` | [`Vec2Like`](#vec2like) | The vector to project onto. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the projected vector.
-
-##### random()
-
-```ts
-static random(random?): Vec2;
-```
-
-Creates a random unit vector.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing a random unit vector.
-
-##### reflect()
-
-```ts
-static reflect(v, normal): Vec2;
-```
-
-Reflects the vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to reflect. |
-| `normal` | [`Vec2Like`](#vec2like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the reflected vector.
-
-##### satisfyEquality()
-
-```ts
-static satisfyEquality(v, w): boolean;
-```
-
-Checks if two vectors are equal.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-##### satisfyOpposition()
-
-```ts
-static satisfyOpposition(v, w): boolean;
-```
-
-Checks if two vectors are opposite.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The first vector. |
-| `w` | [`Vec2Like`](#vec2like) | The second vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-##### scale()
-
-```ts
-static scale(v, c): Vec2;
-```
-
-Scales a vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to scale. |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the scaled vector.
-
-##### subtract()
-
-```ts
-static subtract(v, w): Vec2;
-```
-
-Subtracts one vector from another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) | The vector to subtract from. |
-| `w` | [`Vec2Like`](#vec2like) | The vector to subtract. |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-A new Vec2 instance representing the difference.
+A new `Vec2` instance representing `(1, 1)`.
 
 ##### zero()
 
@@ -9622,19 +3351,19 @@ A new Vec2 instance representing the difference.
 static zero(): Vec2;
 ```
 
-Creates a zero vector.
+Creates a zero vector `(0, 0)`.
 
 ###### Returns
 
 [`Vec2`](#vec2)
 
-A new Vec2 instance representing a zero vector.
+A new `Vec2` instance representing a zero vector.
 
 ***
 
 ### Vec3
 
-3D vector.
+3D vector container.
 
 #### Implements
 
@@ -9652,19 +3381,27 @@ new Vec3(
 ): Vec3;
 ```
 
-Creates a new Vec3 instance.
+Creates a new `Vec3` instance.
 
 ###### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `0` | The y-coordinate of the vector. |
-| `z?` | `number` | `0` | The z-coordinate of the vector. |
+| `x?` | `number` | `0` | The x-coordinate of the vector (default: `0`). |
+| `y?` | `number` | `0` | The y-coordinate of the vector (default: `0`). |
+| `z?` | `number` | `0` | The z-coordinate of the vector (default: `0`). |
 
 ###### Returns
 
 [`Vec3`](#vec3)
+
+#### Properties
+
+| Property | Modifier | Type | Description |
+| ------ | ------ | ------ | ------ |
+| <a id="property-x-1"></a> `x` | `public` | `number` | The x-component of the vector. |
+| <a id="property-y-1"></a> `y` | `public` | `number` | The y-component of the vector. |
+| <a id="property-z"></a> `z` | `public` | `number` | The z-component of the vector. |
 
 #### Accessors
 
@@ -9682,7 +3419,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -9702,7 +3439,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -9722,87 +3459,11 @@ Gets the angle between the vector and the positive z-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`angleZ`](#property-anglez)
-
-##### b
-
-###### Get Signature
-
-```ts
-get b(): number;
-```
-
-Gets the Blue-component of the color.
-
-###### Returns
-
-`number`
-
-The Blue-component.
-
-###### Set Signature
-
-```ts
-set b(b): void;
-```
-
-Sets the Blue-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `b` | `number` | The new Blue-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`b`](#property-b)
-
-##### g
-
-###### Get Signature
-
-```ts
-get g(): number;
-```
-
-Gets the Green-component of a Color.
-
-###### Returns
-
-`number`
-
-The Green-component.
-
-###### Set Signature
-
-```ts
-set g(g): void;
-```
-
-Sets the Green-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `g` | `number` | The new Green-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`g`](#property-g)
 
 ##### magnitude
 
@@ -9817,6 +3478,8 @@ Gets the magnitude (length) of the vector.
 ###### Returns
 
 `number`
+
+The magnitude of the vector.
 
 ###### Set Signature
 
@@ -9848,8 +3511,7 @@ Sets the magnitude (length) of the vector, maintaining its direction.
 get magnitudeSq(): number;
 ```
 
-Gets the squared magnitude of the vector.
-This is faster to compute than the actual magnitude and is useful for comparisons.
+Gets the squared magnitude (length) of the vector.
 
 ###### Returns
 
@@ -9861,120 +3523,6 @@ The squared magnitude of the vector.
 
 [`Vec3Like`](#vec3like).[`magnitudeSq`](#property-magnitudesq-1)
 
-##### r
-
-###### Get Signature
-
-```ts
-get r(): number;
-```
-
-Gets the Red-component of a Color.
-
-###### Returns
-
-`number`
-
-The Red-component.
-
-###### Set Signature
-
-```ts
-set r(r): void;
-```
-
-Sets the Red-component of a Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The new Red-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`r`](#property-r)
-
-##### rgb
-
-###### Get Signature
-
-```ts
-get rgb(): ArrayVector3D;
-```
-
-Gets a copy of the vector's components as an array.
-
-###### Returns
-
-[`ArrayVector3D`](#arrayvector3d)
-
-An array containing the x, y and z components of the vector.
-
-###### Set Signature
-
-```ts
-set rgb(rgb): void;
-```
-
-Sets all components of the Color at once.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `rgb` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new Red, Green and Blue components. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rgb`](#property-rgb)
-
-##### x
-
-###### Get Signature
-
-```ts
-get x(): number;
-```
-
-Gets the x-component of the vector.
-
-###### Returns
-
-`number`
-
-The x-component.
-
-###### Set Signature
-
-```ts
-set x(x): void;
-```
-
-Sets the x-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `x` | `number` | The new x-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`x`](#property-x-1)
-
 ##### xyz
 
 ###### Get Signature
@@ -9983,13 +3531,13 @@ Sets the x-component of the vector.
 get xyz(): ArrayVector3D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 3-element array.
 
 ###### Returns
 
 [`ArrayVector3D`](#arrayvector3d)
 
-An array containing the x, y and z components of the vector.
+A tuple `[x, y, z]`.
 
 ###### Set Signature
 
@@ -10003,7 +3551,7 @@ Sets all components of the vector at once.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new x, y and z components. |
+| `xyz` | [`ArrayVector3D`](#arrayvector3d) | An array containing the new x, y, and z components. |
 
 ###### Returns
 
@@ -10012,82 +3560,6 @@ Sets all components of the vector at once.
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`xyz`](#property-xyz)
-
-##### y
-
-###### Get Signature
-
-```ts
-get y(): number;
-```
-
-Gets the y-component of the vector.
-
-###### Returns
-
-`number`
-
-The y-component.
-
-###### Set Signature
-
-```ts
-set y(y): void;
-```
-
-Sets the y-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `y` | `number` | The new y-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`y`](#property-y-1)
-
-##### z
-
-###### Get Signature
-
-```ts
-get z(): number;
-```
-
-Gets the z-component of the vector.
-
-###### Returns
-
-`number`
-
-The z-component.
-
-###### Set Signature
-
-```ts
-set z(z): void;
-```
-
-Sets the z-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `z` | `number` | The new z-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`z`](#property-z)
 
 #### Methods
 
@@ -10105,25 +3577,32 @@ Iterator over this vector's components.
 
 ###### Yields
 
-The x, y and z components of the vector.
+The x, y, and z components of the vector.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`[iterator]`](#iterator-10)
 
-##### add()
+##### apply()
 
 ```ts
-add(v): this;
+apply<TArgs>(fn, ...args): this;
 ```
 
-Adds another vector to this vector.
+Applies a 3D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-7"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to add. |
+| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -10133,742 +3612,7 @@ Adds another vector to this vector.
 
 ###### Implementation of
 
-[`Vec3Like`](#vec3like).[`add`](#add-13)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`angleBetween`](#anglebetween-13)
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`clamp`](#clamp-10)
-
-##### clone()
-
-```ts
-clone(): Vec3;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance with the same components.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`clone`](#clone-10)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to copy from. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`copy`](#copy-10)
-
-##### cross()
-
-```ts
-cross(v): this;
-```
-
-Calculates cross product between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`cross`](#cross-9)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distance`](#distance-13)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceChebyshev`](#distancechebyshev-13)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceManhattan`](#distancemanhattan-13)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceMinkowski`](#distanceminkowski-13)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`distanceSq`](#distancesq-13)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to divide with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`divide`](#divide-13)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`dot`](#dot-13)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`equals`](#equals-13)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isInfinite`](#isinfinite-13)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isNaN`](#isnan-13)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`isZero`](#iszero-13)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`limitMax`](#limitmax-10)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`limitMin`](#limitmin-10)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`lookAt`](#lookat-10)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`multiply`](#multiply-13)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`negate`](#negate-13)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`normalize`](#normalize-13)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`project`](#project-13)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`random`](#random-13)
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-Reflects this vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec3Like`](#vec3like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`reflect`](#reflect-13)
-
-##### rotateX()
-
-```ts
-rotateX(phi): this;
-```
-
-Rotates this vector around the x-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateX`](#rotatex-3)
-
-##### rotateY()
-
-```ts
-rotateY(phi): this;
-```
-
-Rotates this vector around the y-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateY`](#rotatey-3)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-Rotates this vector around the z-axis.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `phi` | `number` | The angle of rotation in radians. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`rotateZ`](#rotatez-7)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`satisfyEquality`](#satisfyequality-13)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`satisfyOpposition`](#satisfyopposition-13)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`scale`](#scale-13)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`subtract`](#subtract-13)
+[`Vec3Like`](#vec3like).[`apply`](#apply-10)
 
 ##### toJSON()
 
@@ -10882,7 +3626,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYZObject`](#xyzobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x`, `y`, and `z` properties.
 
 ###### Implementation of
 
@@ -10900,7 +3644,7 @@ Converts the vector to a plain object.
 
 [`XYZObject`](#xyzobject)
 
-An object with x, y and z properties.
+An object with `x`, `y`, and `z` properties.
 
 ###### Implementation of
 
@@ -10918,555 +3662,11 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "Vec3(x, y, z)".
+A string in the format `"Vec3(x, y, z)"`.
 
 ###### Implementation of
 
 [`Vec3Like`](#vec3like).[`toString`](#tostring-10)
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec3Like`](#vec3like).[`zero`](#zero-13)
-
-##### add()
-
-```ts
-static add(v, w): Vec3;
-```
-
-Adds two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the sum.
-
-##### angleBetween()
-
-```ts
-static angleBetween(v, w): number;
-```
-
-Calculates the angle between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-##### cross()
-
-```ts
-static cross(v, w): Vec3;
-```
-
-Calculates the cross product of two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-The cross product of the two vectors.
-
-##### distance()
-
-```ts
-static distance(v, w): number;
-```
-
-Calculates the Euclidean distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-##### distanceChebyshev()
-
-```ts
-static distanceChebyshev(v, w): number;
-```
-
-Calculates the Chebyshev distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-##### distanceManhattan()
-
-```ts
-static distanceManhattan(v, w): number;
-```
-
-Calculates the Manhattan distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-##### distanceMinkowski()
-
-```ts
-static distanceMinkowski(
-   v, 
-   w, 
-   p
-): number;
-```
-
-Calculates the Minkowski distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-##### distanceSq()
-
-```ts
-static distanceSq(v, w): number;
-```
-
-Calculates the squared Euclidean distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-##### divide()
-
-```ts
-static divide(v, w): Vec3;
-```
-
-Divides one vector with another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | Divident. |
-| `w` | [`Vec3`](#vec3) | Divisor. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the divided value.
-
-##### dot()
-
-```ts
-static dot(v, w): number;
-```
-
-Calculates the dot product of two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the two vectors.
-
-##### equals()
-
-```ts
-static equals(
-   v, 
-   w, 
-   epsilon?
-): boolean;
-```
-
-Compares a vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | `undefined` | The first vector. |
-| `w` | [`Vec3`](#vec3) | `undefined` | The second vector. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-##### fromArray()
-
-```ts
-static fromArray(arr): Vec3;
-```
-
-Creates a Vec3 from an array.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `arr` | `number`[] \| [`ArrayVector3D`](#arrayvector3d) | An array containing the x, y, and z coordinates. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance.
-
-##### fromCylindricalCoords()
-
-```ts
-static fromCylindricalCoords(
-   r, 
-   phi, 
-   z
-): Vec3;
-```
-
-Creates a Vec3 from cylindrical coordinates.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | Radial distance from the z-axis |
-| `phi` | `number` | Azimuthal angle in the x-y plane from the x-axis |
-| `z` | `number` | Height above the x-y plane |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-New Vec3 instance
-
-##### fromJSON()
-
-```ts
-static fromJSON(json): Vec3;
-```
-
-Creates a Vec3 instance from a JSON-parsed object.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `json` | [`XYZObject`](#xyzobject) | The JSON-parsed object containing x and y properties. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance.
-
-##### fromObject()
-
-```ts
-static fromObject(obj): Vec3;
-```
-
-Creates a Vec3 from an object with x, y and z properties.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `obj` | [`XYZObject`](#xyzobject) | An object with x, y, and z properties. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance.
-
-##### fromSphericalCoords()
-
-```ts
-static fromSphericalCoords(
-   r, 
-   theta, 
-   phi
-): Vec3;
-```
-
-Creates a Vec3 from spherical coordinates.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | Radial distance from origin |
-| `theta` | `number` | Polar angle from the z-axis |
-| `phi` | `number` | Azimuthal angle in the x-y plane from the x-axis |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-New Vec3 instance
-
-##### immutable()
-
-```ts
-static immutable(
-   x?, 
-   y?, 
-   z?
-): Readonly<Vec3>;
-```
-
-Creates an immutable Vec3 instance.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `0` | The y-coordinate of the vector. |
-| `z?` | `number` | `0` | The z-coordinate of the vector. |
-
-###### Returns
-
-`Readonly`\<[`Vec3`](#vec3)\>
-
-A read-only Vec3 instance.
-
-##### isInfinite()
-
-```ts
-static isInfinite(v): boolean;
-```
-
-Checks if a vector has infinite components.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-##### isNaN()
-
-```ts
-static isNaN(v): boolean;
-```
-
-Checks if a vector has NaN components.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-##### isZero()
-
-```ts
-static isZero(v): boolean;
-```
-
-Checks if a vector is zero.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-##### lerp()
-
-```ts
-static lerp(
-   v, 
-   w, 
-   t
-): Vec3;
-```
-
-Performs linear interpolation between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-| `t` | `number` | The interpolation parameter (0 to 1). |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the interpolated vector.
-
-##### multiply()
-
-```ts
-static multiply(v, w): Vec3;
-```
-
-Multiplies one vector with another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the multiplied value.
-
-##### negate()
-
-```ts
-static negate(v): Vec3;
-```
-
-Negates a vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to negate. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the negated vector.
-
-##### normalize()
-
-```ts
-static normalize(v): Vec3;
-```
-
-Normalizes a vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to normalize. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the normalized vector.
 
 ##### one()
 
@@ -11474,159 +3674,13 @@ A new Vec3 instance representing the normalized vector.
 static one(): Vec3;
 ```
 
-Creates a vector with all components set to 1.0.
+Creates a vector with all components set to `1`.
 
 ###### Returns
 
 [`Vec3`](#vec3)
 
-A new Vec3 instance representing a vector with all components set to 1.0.
-
-##### project()
-
-```ts
-static project(v, w): Vec3;
-```
-
-Projects one vector onto another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to project. |
-| `w` | [`Vec3`](#vec3) | The vector to project onto. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the projected vector.
-
-##### random()
-
-```ts
-static random(random?): Vec3;
-```
-
-Creates a random unit vector.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing a random unit vector.
-
-##### reflect()
-
-```ts
-static reflect(v, normal): Vec3;
-```
-
-Reflects a vector across a normal vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to reflect. |
-| `normal` | [`Vec3Like`](#vec3like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the reflected vector.
-
-##### satisfyEquality()
-
-```ts
-static satisfyEquality(v, w): boolean;
-```
-
-Checks if two vectors are equal.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-##### satisfyOpposition()
-
-```ts
-static satisfyOpposition(v, w): boolean;
-```
-
-Checks if two vectors are opposite.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The first vector. |
-| `w` | [`Vec3`](#vec3) | The second vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-##### scale()
-
-```ts
-static scale(v, c): Vec3;
-```
-
-Scales a vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to scale. |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the scaled vector.
-
-##### subtract()
-
-```ts
-static subtract(v, w): Vec3;
-```
-
-Subtracts one vector from another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) | The vector to subtract from. |
-| `w` | [`Vec3`](#vec3) | The vector to subtract. |
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-A new Vec3 instance representing the difference.
+A new `Vec3` instance representing `(1, 1, 1)`.
 
 ##### zero()
 
@@ -11634,19 +3688,19 @@ A new Vec3 instance representing the difference.
 static zero(): Vec3;
 ```
 
-Creates a zero vector.
+Creates a zero vector `(0, 0, 0)`.
 
 ###### Returns
 
 [`Vec3`](#vec3)
 
-A new Vec3 instance representing a zero vector.
+A new `Vec3` instance representing a zero vector.
 
 ***
 
 ### Vec4
 
-Represents a 4D vector with various operations.
+4D vector container.
 
 #### Implements
 
@@ -11665,60 +3719,31 @@ new Vec4(
 ): Vec4;
 ```
 
-Creates a new Vec4 instance.
+Creates a new `Vec4` instance.
 
 ###### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `0` | The y-coordinate of the vector. |
-| `z?` | `number` | `0` | The z-coordinate of the vector. |
-| `w?` | `number` | `0` | The w-coordinate of the vector. |
+| `x?` | `number` | `0` | The x-coordinate of the vector (default: `0`). |
+| `y?` | `number` | `0` | The y-coordinate of the vector (default: `0`). |
+| `z?` | `number` | `0` | The z-coordinate of the vector (default: `0`). |
+| `w?` | `number` | `0` | The w-coordinate of the vector (default: `0`). |
 
 ###### Returns
 
 [`Vec4`](#vec4)
 
+#### Properties
+
+| Property | Modifier | Type | Description |
+| ------ | ------ | ------ | ------ |
+| <a id="property-w"></a> `w` | `public` | `number` | The w-component of the vector. |
+| <a id="property-x-2"></a> `x` | `public` | `number` | The x-component of the vector. |
+| <a id="property-y-2"></a> `y` | `public` | `number` | The y-component of the vector. |
+| <a id="property-z-1"></a> `z` | `public` | `number` | The z-component of the vector. |
+
 #### Accessors
-
-##### a
-
-###### Get Signature
-
-```ts
-get a(): number;
-```
-
-Gets the Alpha-component of the color.
-
-###### Returns
-
-`number`
-
-The Alpha-component.
-
-###### Set Signature
-
-```ts
-set a(a): void;
-```
-
-Sets the Alpha-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `a` | `number` | The new Alpha-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`a`](#property-a)
 
 ##### angleW
 
@@ -11734,7 +3759,7 @@ Gets the angle between the vector and the positive w-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -11754,7 +3779,7 @@ Gets the angle between the vector and the positive x-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -11774,7 +3799,7 @@ Gets the angle between the vector and the positive y-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
@@ -11794,87 +3819,11 @@ Gets the angle between the vector and the positive z-axis in radians.
 
 `number`
 
-The angle in radians, always in the range [0, 2π).
+The angle in radians in the range `[0, π]`.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`angleZ`](#property-anglez-1)
-
-##### b
-
-###### Get Signature
-
-```ts
-get b(): number;
-```
-
-Gets the Blue-component of the color.
-
-###### Returns
-
-`number`
-
-The Blue-component.
-
-###### Set Signature
-
-```ts
-set b(b): void;
-```
-
-Sets the Blue-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `b` | `number` | The new Blue-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`b`](#property-b-1)
-
-##### g
-
-###### Get Signature
-
-```ts
-get g(): number;
-```
-
-Gets the Green-component of a Color.
-
-###### Returns
-
-`number`
-
-The Green-component.
-
-###### Set Signature
-
-```ts
-set g(g): void;
-```
-
-Sets the Green-component of the Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `g` | `number` | The new Green-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`g`](#property-g-1)
 
 ##### magnitude
 
@@ -11884,11 +3833,13 @@ Sets the Green-component of the Color.
 get magnitude(): number;
 ```
 
-Sets the magnitude (length) of the vector, maintaining its direction.
+Gets the magnitude (length) of the vector.
 
 ###### Returns
 
 `number`
+
+The magnitude of the vector.
 
 ###### Set Signature
 
@@ -11920,8 +3871,7 @@ Sets the magnitude (length) of the vector, maintaining its direction.
 get magnitudeSq(): number;
 ```
 
-Gets the squared magnitude of the vector.
-This is faster to compute than the actual magnitude and is useful for comparisons.
+Gets the squared magnitude (length) of the vector.
 
 ###### Returns
 
@@ -11933,158 +3883,6 @@ The squared magnitude of the vector.
 
 [`Vec4Like`](#vec4like).[`magnitudeSq`](#property-magnitudesq-2)
 
-##### r
-
-###### Get Signature
-
-```ts
-get r(): number;
-```
-
-Gets the Red-component of a Color.
-
-###### Returns
-
-`number`
-
-The Red-component.
-
-###### Set Signature
-
-```ts
-set r(r): void;
-```
-
-Sets the Red-component of a Color.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `r` | `number` | The new Red-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`r`](#property-r-1)
-
-##### rgba
-
-###### Get Signature
-
-```ts
-get rgba(): ArrayVector4D;
-```
-
-Gets a copy of the vector's components as an array.
-
-###### Returns
-
-[`ArrayVector4D`](#arrayvector4d)
-
-An array containing the Red, Green, Blue and Alpha components of the Color.
-
-###### Set Signature
-
-```ts
-set rgba(rgba): void;
-```
-
-Sets all components of the Color at once.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `rgba` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new Red, Green, Blue and Alpha components. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`rgba`](#property-rgba)
-
-##### w
-
-###### Get Signature
-
-```ts
-get w(): number;
-```
-
-Gets the w-component of the vector.
-
-###### Returns
-
-`number`
-
-The w-component.
-
-###### Set Signature
-
-```ts
-set w(w): void;
-```
-
-Sets the w-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `w` | `number` | The new w-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`w`](#property-w)
-
-##### x
-
-###### Get Signature
-
-```ts
-get x(): number;
-```
-
-Gets the x-component of the vector.
-
-###### Returns
-
-`number`
-
-The x-component.
-
-###### Set Signature
-
-```ts
-set x(x): void;
-```
-
-Sets the x-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `x` | `number` | The new x-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`x`](#property-x-2)
-
 ##### xyzw
 
 ###### Get Signature
@@ -12093,13 +3891,13 @@ Sets the x-component of the vector.
 get xyzw(): ArrayVector4D;
 ```
 
-Gets a copy of the vector's components as an array.
+Gets a copy of the vector's components as a 4-element array.
 
 ###### Returns
 
 [`ArrayVector4D`](#arrayvector4d)
 
-An array containing the x, y, z and w components of the vector.
+A tuple `[x, y, z, w]`.
 
 ###### Set Signature
 
@@ -12107,13 +3905,13 @@ An array containing the x, y, z and w components of the vector.
 set xyzw(xyzw): void;
 ```
 
-Sets both components of the vector at once.
+Sets all components of the vector at once.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new x, y, z and w components. |
+| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | An array containing the new x, y, z, and w components. |
 
 ###### Returns
 
@@ -12123,82 +3921,6 @@ Sets both components of the vector at once.
 
 [`Vec4Like`](#vec4like).[`xyzw`](#property-xyzw)
 
-##### y
-
-###### Get Signature
-
-```ts
-get y(): number;
-```
-
-Gets the y-component of the vector.
-
-###### Returns
-
-`number`
-
-The y-component.
-
-###### Set Signature
-
-```ts
-set y(y): void;
-```
-
-Sets the z-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `y` | `number` | The new z-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`y`](#property-y-2)
-
-##### z
-
-###### Get Signature
-
-```ts
-get z(): number;
-```
-
-Gets the z-component of the vector.
-
-###### Returns
-
-`number`
-
-The z-component.
-
-###### Set Signature
-
-```ts
-set z(z): void;
-```
-
-Sets the z-component of the vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `z` | `number` | The new z-component. |
-
-###### Returns
-
-`void`
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`z`](#property-z-1)
-
 #### Methods
 
 ##### \[iterator\]()
@@ -12207,7 +3929,7 @@ Sets the z-component of the vector.
 [iterator](): IterableIterator<number>;
 ```
 
-Makes the Vec4 instance iterable.
+Iterator over this vector's components.
 
 ###### Returns
 
@@ -12215,261 +3937,32 @@ Makes the Vec4 instance iterable.
 
 ###### Yields
 
-The x, y, z and w components of the vector.
+The x, y, z, and w components of the vector.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`[iterator]`](#iterator-11)
 
-##### add()
+##### apply()
 
 ```ts
-add(v): Vec4;
+apply<TArgs>(fn, ...args): this;
 ```
 
-Adds another vector to this vector.
+Applies a 4D vector operation in-place, passing `this` as both the input and `out` argument.
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-8"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to add. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`add`](#add-14)
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-Calculates the angle between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`angleBetween`](#anglebetween-14)
-
-##### clamp()
-
-```ts
-clamp(min, max): Vec4;
-```
-
-Clamps the magnitude of this vector between a minimum and maximum value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`clamp`](#clamp-11)
-
-##### clone()
-
-```ts
-clone(): Vec4;
-```
-
-Creates a copy of this vector.
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance with the same components.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`clone`](#clone-11)
-
-##### copy()
-
-```ts
-copy(v): Vec4;
-```
-
-Copies the components of another vector to this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to copy from. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-This Vec2 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`copy`](#copy-11)
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-Calculates the distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distance`](#distance-14)
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-Calculates the Chebyshev distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceChebyshev`](#distancechebyshev-14)
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-Calculates the Manhattan distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceManhattan`](#distancemanhattan-14)
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-Calculates the Minkowski distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceMinkowski`](#distanceminkowski-14)
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-Calculates the squared distance between this vector and another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`distanceSq`](#distancesq-14)
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-Divides this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to divide with. |
+| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) | The vector operation function to apply. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments required by `fn` (excluding `out`). |
 
 ###### Returns
 
@@ -12479,411 +3972,7 @@ Divides this vector with another vector.
 
 ###### Implementation of
 
-[`Vec4Like`](#vec4like).[`divide`](#divide-14)
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-Calculates the dot product of this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the vectors.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`dot`](#dot-14)
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-Compares this vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | `undefined` | The vector to compare with. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`equals`](#equals-14)
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-Checks if this vector has infinite components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isInfinite`](#isinfinite-14)
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-Checks if this vector has NaN components.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isNaN`](#isnan-14)
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-Checks if this vector is zero.
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`isZero`](#iszero-14)
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-Limits the maximum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `max` | `number` | The maximum magnitude. |
-
-###### Returns
-
-`this`
-
-This Vec2 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`limitMax`](#limitmax-11)
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-Limits the minimum magnitude of this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `min` | `number` | The minimum magnitude. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`limitMin`](#limitmin-11)
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-Sets this vector to point towards another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to look at. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`lookAt`](#lookat-11)
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-Multiplies this vector with another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to multiply with. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`multiply`](#multiply-14)
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-Negates this vector.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`negate`](#negate-14)
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-Normalizes this vector.
-
-###### Returns
-
-`this`
-
-This Ve4 instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`normalize`](#normalize-14)
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-Projects this vector onto another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to project onto. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`project`](#project-14)
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-Sets this vector to a random direction with the same magnitude.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`random`](#random-14)
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-Reflects this vector across a normal vector.
-The normal vector should be normalized (unit length).
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `normal` | [`Vec4Like`](#vec4like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`reflect`](#reflect-14)
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-Checks if this vector is equal to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`satisfyEquality`](#satisfyequality-14)
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-Checks if this vector is opposite to another vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The other vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`satisfyOpposition`](#satisfyopposition-14)
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-Scales this vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`scale`](#scale-14)
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-Subtracts another vector from this vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to subtract. |
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`subtract`](#subtract-14)
+[`Vec4Like`](#vec4like).[`apply`](#apply-11)
 
 ##### toJSON()
 
@@ -12897,7 +3986,7 @@ Serializes the vector to a JSON-friendly format.
 
 [`XYZWObject`](#xyzwobject)
 
-A JSON-friendly object representation of the vector.
+A plain object with `x`, `y`, `z`, and `w` properties.
 
 ###### Implementation of
 
@@ -12915,7 +4004,7 @@ Converts the vector to a plain object.
 
 [`XYZWObject`](#xyzwobject)
 
-An object with x, y, z and w properties.
+An object with `x`, `y`, `z`, and `w` properties.
 
 ###### Implementation of
 
@@ -12933,484 +4022,11 @@ Returns a string representation of the vector.
 
 `string`
 
-A string in the format "Vec4(x, y, z, w)".
+A string in the format `"Vec4(x, y, z, w)"`.
 
 ###### Implementation of
 
 [`Vec4Like`](#vec4like).[`toString`](#tostring-11)
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-Sets this vector to zero.
-
-###### Returns
-
-`this`
-
-`this` instance for method chaining.
-
-###### Implementation of
-
-[`Vec4Like`](#vec4like).[`zero`](#zero-14)
-
-##### add()
-
-```ts
-static add(v, w): Vec4;
-```
-
-Adds two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the sum.
-
-##### angleBetween()
-
-```ts
-static angleBetween(v, w): number;
-```
-
-Calculates the angle between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The angle between the vectors in radians.
-
-##### distance()
-
-```ts
-static distance(v, w): number;
-```
-
-Calculates the Euclidean distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The distance between the vectors.
-
-##### distanceChebyshev()
-
-```ts
-static distanceChebyshev(v, w): number;
-```
-
-Calculates the Chebyshev distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The Chebyshev distance between the vectors.
-
-##### distanceManhattan()
-
-```ts
-static distanceManhattan(v, w): number;
-```
-
-Calculates the Manhattan distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The Manhattan distance between the vectors.
-
-##### distanceMinkowski()
-
-```ts
-static distanceMinkowski(
-   v, 
-   w, 
-   p
-): number;
-```
-
-Calculates the Minkowski distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-| `p` | `number` | The order of the Minkowski distance. |
-
-###### Returns
-
-`number`
-
-The Minkowski distance between the vectors.
-
-##### distanceSq()
-
-```ts
-static distanceSq(v, w): number;
-```
-
-Calculates the squared Euclidean distance between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The squared distance between the vectors.
-
-##### divide()
-
-```ts
-static divide(v, w): Vec4;
-```
-
-Divides one vector with another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | Divident. |
-| `w` | [`Vec4Like`](#vec4like) | Divisor. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the divided value.
-
-##### dot()
-
-```ts
-static dot(v, w): number;
-```
-
-Calculates the dot product of two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`number`
-
-The dot product of the two vectors.
-
-##### equals()
-
-```ts
-static equals(
-   v, 
-   w, 
-   epsilon?
-): boolean;
-```
-
-Compares a vector with another vector using an epsilon value for floating-point comparison.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | `undefined` | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | `undefined` | The second vector. |
-| `epsilon?` | `number` | `Number.EPSILON` | The maximum difference between components to consider them equal. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal within epsilon, `false` otherwise.
-
-##### fromArray()
-
-```ts
-static fromArray(arr): Vec4;
-```
-
-Creates a Vec4 from an array.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `arr` | `number`[] \| [`ArrayVector4D`](#arrayvector4d) | An array containing the x, y, z, and w coordinates. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance.
-
-##### fromJSON()
-
-```ts
-static fromJSON(json): Vec4;
-```
-
-Creates a Vec4 instance from a JSON-parsed object.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `json` | [`XYZWObject`](#xyzwobject) | The JSON-parsed object containing x and y properties. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance.
-
-##### fromObject()
-
-```ts
-static fromObject(obj): Vec4;
-```
-
-Creates a Vec4 from an object with x, y, z and w properties.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `obj` | [`XYZWObject`](#xyzwobject) | An object with x, y, z, and w properties. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance.
-
-##### immutable()
-
-```ts
-static immutable(
-   x?, 
-   y?, 
-   z?, 
-   w?
-): Readonly<Vec4>;
-```
-
-Creates an immutable Vec4 instance.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `0` | The y-coordinate of the vector. |
-| `z?` | `number` | `0` | The z-coordinate of the vector. |
-| `w?` | `number` | `0` | The w-coordinate of the vector. |
-
-###### Returns
-
-`Readonly`\<[`Vec4`](#vec4)\>
-
-A read-only Vec4 instance.
-
-##### isInfinite()
-
-```ts
-static isInfinite(v): boolean;
-```
-
-Checks if a vector has infinite components.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has infinite components, `false` otherwise.
-
-##### isNaN()
-
-```ts
-static isNaN(v): boolean;
-```
-
-Checks if a vector has NaN components.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector has NaN components, `false` otherwise.
-
-##### isZero()
-
-```ts
-static isZero(v): boolean;
-```
-
-Checks if a vector is zero.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to check. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vector is zero, `false` otherwise.
-
-##### lerp()
-
-```ts
-static lerp(
-   v, 
-   w, 
-   t
-): Vec4;
-```
-
-Performs linear interpolation between two vectors.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-| `t` | `number` | The interpolation parameter (0 to 1). |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the interpolated vector.
-
-##### multiply()
-
-```ts
-static multiply(v, w): Vec4;
-```
-
-Multiplies one vector with another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the multiplied value.
-
-##### negate()
-
-```ts
-static negate(v): Vec4;
-```
-
-Negates a vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to negate. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the negated vector.
-
-##### normalize()
-
-```ts
-static normalize(v): Vec4;
-```
-
-Normalizes a vector.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to normalize. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the normalized vector.
 
 ##### one()
 
@@ -13418,160 +4034,13 @@ A new Vec4 instance representing the normalized vector.
 static one(): Vec4;
 ```
 
-Creates a vector with all components set to 1.0.
+Creates a vector with all components set to `1`.
 
 ###### Returns
 
 [`Vec4`](#vec4)
 
-A new Vec4 instance representing a vector with all components set to 1.0.
-
-##### project()
-
-```ts
-static project(v, w): Vec4;
-```
-
-Projects one vector onto another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to project. |
-| `w` | [`Vec4Like`](#vec4like) | The vector to project onto. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the projected vector.
-
-##### random()
-
-```ts
-static random(random?): Vec4;
-```
-
-Creates a random unit vector.
-
-###### Parameters
-
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing a random unit vector.
-
-##### reflect()
-
-```ts
-static reflect(v, normal): Vec4;
-```
-
-Reflects a vector across a normal vector.
-The normal vector should be normalized (unit length).
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to reflect. |
-| `normal` | [`Vec4Like`](#vec4like) | The normal vector to reflect across (must be normalized). |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the reflected vector.
-
-##### satisfyEquality()
-
-```ts
-static satisfyEquality(v, w): boolean;
-```
-
-Checks if two vectors are equal.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are equal, `false` otherwise.
-
-##### satisfyOpposition()
-
-```ts
-static satisfyOpposition(v, w): boolean;
-```
-
-Checks if two vectors are opposite.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The first vector. |
-| `w` | [`Vec4Like`](#vec4like) | The second vector. |
-
-###### Returns
-
-`boolean`
-
-`true` if the vectors are opposite, `false` otherwise.
-
-##### scale()
-
-```ts
-static scale(v, c): Vec4;
-```
-
-Scales a vector by a scalar value.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to scale. |
-| `c` | `number` | The scalar value. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the scaled vector.
-
-##### subtract()
-
-```ts
-static subtract(v, w): Vec4;
-```
-
-Subtracts one vector from another.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) | The vector to subtract from. |
-| `w` | [`Vec4Like`](#vec4like) | The vector to subtract. |
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-A new Vec4 instance representing the difference.
+A new `Vec4` instance representing `(1, 1, 1, 1)`.
 
 ##### zero()
 
@@ -13579,17 +4048,19 @@ A new Vec4 instance representing the difference.
 static zero(): Vec4;
 ```
 
-Creates a zero vector.
+Creates a zero vector `(0, 0, 0, 0)`.
 
 ###### Returns
 
 [`Vec4`](#vec4)
 
-A new Vec4 instance representing a zero vector.
+A new `Vec4` instance representing a zero vector.
 
 ## Interfaces
 
 ### ArrayProxyVec2Options
+
+Configuration options for `ArrayProxyVec2`.
 
 #### Type Parameters
 
@@ -13599,14 +4070,16 @@ A new Vec4 instance representing a zero vector.
 
 #### Properties
 
-| Property | Type |
-| ------ | ------ |
-| <a id="property-defaultvalue"></a> `defaultValue?` | [`ArrayVector2D`](#arrayvector2d) \| [`Vec2Like`](#vec2like) |
-| <a id="property-onchange-3"></a> `onChange?` | (`v`) => `void` |
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-defaultvalue"></a> `defaultValue?` | [`Vec2DLike`](#vec2dlike) | Initial values written into the target array upon construction. |
+| <a id="property-onchange-3"></a> `onChange?` | (`v`) => `void` | Callback invoked whenever the vector's components or binding change. |
 
 ***
 
 ### ArrayProxyVec3Options
+
+Configuration options for `ArrayProxyVec3`.
 
 #### Type Parameters
 
@@ -13616,14 +4089,16 @@ A new Vec4 instance representing a zero vector.
 
 #### Properties
 
-| Property | Type |
-| ------ | ------ |
-| <a id="property-defaultvalue-1"></a> `defaultValue?` | [`ArrayVector3D`](#arrayvector3d) \| [`Vec3Like`](#vec3like) |
-| <a id="property-onchange-4"></a> `onChange?` | (`v`) => `void` |
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-defaultvalue-1"></a> `defaultValue?` | [`Vec3DLike`](#vec3dlike) | Initial values written into the target array upon construction. |
+| <a id="property-onchange-4"></a> `onChange?` | (`v`) => `void` | Callback invoked whenever the vector's components or binding change. |
 
 ***
 
 ### ArrayProxyVec4Options
+
+Configuration options for `ArrayProxyVec4`.
 
 #### Type Parameters
 
@@ -13633,497 +4108,150 @@ A new Vec4 instance representing a zero vector.
 
 #### Properties
 
-| Property | Type |
+| Property | Type | Description |
+| ------ | ------ | ------ |
+| <a id="property-defaultvalue-2"></a> `defaultValue?` | [`Vec4DLike`](#vec4dlike) | Initial values written into the target array upon construction. |
+| <a id="property-onchange-5"></a> `onChange?` | (`v`) => `void` | Callback invoked whenever the vector's components or binding change. |
+
+***
+
+### Settable2D
+
+Internal interface for containers supporting atomic 2D component assignment.
+
+#### Methods
+
+##### \[SET\_2D\]()
+
+```ts
+[SET_2D](x, y): void;
+```
+
+###### Parameters
+
+| Parameter | Type |
 | ------ | ------ |
-| <a id="property-defaultvalue-2"></a> `defaultValue?` | [`ArrayVector4D`](#arrayvector4d) \| [`Vec4Like`](#vec4like) |
-| <a id="property-onchange-5"></a> `onChange?` | (`v`) => `void` |
+| `x` | `number` |
+| `y` | `number` |
+
+###### Returns
+
+`void`
+
+***
+
+### Settable3D
+
+Internal interface for containers supporting atomic 3D component assignment.
+
+#### Methods
+
+##### \[SET\_3D\]()
+
+```ts
+[SET_3D](
+   x, 
+   y, 
+   z
+): void;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `x` | `number` |
+| `y` | `number` |
+| `z` | `number` |
+
+###### Returns
+
+`void`
+
+***
+
+### Settable4D
+
+Internal interface for containers supporting atomic 4D component assignment.
+
+#### Methods
+
+##### \[SET\_4D\]()
+
+```ts
+[SET_4D](
+   x, 
+   y, 
+   z, 
+   w
+): void;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `x` | `number` |
+| `y` | `number` |
+| `z` | `number` |
+| `w` | `number` |
+
+###### Returns
+
+`void`
 
 ***
 
 ### Vec2Like
 
+Common interface for 2D vector container classes.
+
+#### Extends
+
+- [`XYObject`](#xyobject)
+
 #### Properties
 
-| Property | Modifier | Type |
-| ------ | ------ | ------ |
-| <a id="property-anglex"></a> `angleX` | `public` | `number` |
-| <a id="property-angley"></a> `angleY` | `public` | `number` |
-| <a id="property-magnitude"></a> `magnitude` | `public` | `number` |
-| <a id="property-magnitudesq"></a> `magnitudeSq` | `readonly` | `number` |
-| <a id="property-x"></a> `x` | `public` | `number` |
-| <a id="property-xy"></a> `xy` | `public` | [`ArrayVector2D`](#arrayvector2d) |
-| <a id="property-y"></a> `y` | `public` | `number` |
+| Property | Modifier | Type | Inherited from |
+| ------ | ------ | ------ | ------ |
+| <a id="property-anglex"></a> `angleX` | `public` | `number` | - |
+| <a id="property-angley"></a> `angleY` | `public` | `number` | - |
+| <a id="property-magnitude"></a> `magnitude` | `public` | `number` | - |
+| <a id="property-magnitudesq"></a> `magnitudeSq` | `readonly` | `number` | - |
+| <a id="property-x-3"></a> `x` | `public` | `number` | [`XYObject`](#xyobject).[`x`](#property-x-6) |
+| <a id="property-xy"></a> `xy` | `public` | [`ArrayVector2D`](#arrayvector2d) | - |
+| <a id="property-y-3"></a> `y` | `public` | `number` | [`XYObject`](#xyobject).[`y`](#property-y-6) |
 
 #### Methods
 
 ##### \[iterator\]()
 
 ```ts
-[iterator](): Iterable<number>;
+[iterator](): IterableIterator<number>;
 ```
 
 ###### Returns
 
-`Iterable`\<`number`\>
+`IterableIterator`\<`number`\>
 
-##### add()
+##### apply()
 
 ```ts
-add(v): this;
+apply<TArgs>(fn, ...args): this;
 ```
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-9"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`this`
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `min` | `number` |
-| `max` | `number` |
-
-###### Returns
-
-`this`
-
-##### clone()
-
-```ts
-clone(): Vec2;
-```
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`this`
-
-##### cross()
-
-```ts
-cross(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-| `p` | `number` |
-
-###### Returns
-
-`number`
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`this`
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`number`
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-| `epsilon?` | `number` |
-
-###### Returns
-
-`boolean`
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `max` | `number` |
-
-###### Returns
-
-`this`
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `min` | `number` |
-
-###### Returns
-
-`this`
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`this`
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`this`
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-###### Returns
-
-`this`
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-###### Returns
-
-`this`
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`this`
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `random?` | () => `number` |
-
-###### Returns
-
-`this`
-
-##### reflect()
-
-```ts
-reflect(normal): Vec2;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `normal` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-[`Vec2`](#vec2)
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `phi` | `number` |
-
-###### Returns
-
-`this`
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`boolean`
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
-
-###### Returns
-
-`boolean`
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `c` | `number` |
-
-###### Returns
-
-`this`
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec2Like`](#vec2like) |
+| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) |
+| ...`args` | `NoInfer`\<`TArgs`\> |
 
 ###### Returns
 
@@ -14155,61 +4283,35 @@ toObject(): XYObject;
 toString(): string;
 ```
 
+Returns a string representation of an object.
+
 ###### Returns
 
 `string`
-
-##### turnLeft()
-
-```ts
-turnLeft(): this;
-```
-
-###### Returns
-
-`this`
-
-##### turnRight()
-
-```ts
-turnRight(): this;
-```
-
-###### Returns
-
-`this`
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-###### Returns
-
-`this`
 
 ***
 
 ### Vec3Like
 
+Common interface for 3D vector container classes.
+
+#### Extends
+
+- [`XYZObject`](#xyzobject)
+
 #### Properties
 
-| Property | Modifier | Type |
-| ------ | ------ | ------ |
-| <a id="property-anglex-1"></a> `angleX` | `readonly` | `number` |
-| <a id="property-angley-1"></a> `angleY` | `readonly` | `number` |
-| <a id="property-anglez"></a> `angleZ` | `readonly` | `number` |
-| <a id="property-b"></a> `b` | `public` | `number` |
-| <a id="property-g"></a> `g` | `public` | `number` |
-| <a id="property-magnitude-1"></a> `magnitude` | `public` | `number` |
-| <a id="property-magnitudesq-1"></a> `magnitudeSq` | `readonly` | `number` |
-| <a id="property-r"></a> `r` | `public` | `number` |
-| <a id="property-rgb"></a> `rgb` | `public` | [`ArrayVector3D`](#arrayvector3d) |
-| <a id="property-x-1"></a> `x` | `public` | `number` |
-| <a id="property-xyz"></a> `xyz` | `public` | [`ArrayVector3D`](#arrayvector3d) |
-| <a id="property-y-1"></a> `y` | `public` | `number` |
-| <a id="property-z"></a> `z` | `public` | `number` |
+| Property | Modifier | Type | Inherited from |
+| ------ | ------ | ------ | ------ |
+| <a id="property-anglex-1"></a> `angleX` | `readonly` | `number` | - |
+| <a id="property-angley-1"></a> `angleY` | `readonly` | `number` | - |
+| <a id="property-anglez"></a> `angleZ` | `readonly` | `number` | - |
+| <a id="property-magnitude-1"></a> `magnitude` | `public` | `number` | - |
+| <a id="property-magnitudesq-1"></a> `magnitudeSq` | `readonly` | `number` | - |
+| <a id="property-x-4"></a> `x` | `public` | `number` | [`XYZObject`](#xyzobject).[`x`](#property-x-7) |
+| <a id="property-xyz"></a> `xyz` | `public` | [`ArrayVector3D`](#arrayvector3d) | - |
+| <a id="property-y-4"></a> `y` | `public` | `number` | [`XYZObject`](#xyzobject).[`y`](#property-y-7) |
+| <a id="property-z-2"></a> `z` | `public` | `number` | [`XYZObject`](#xyzobject).[`z`](#property-z-4) |
 
 #### Methods
 
@@ -14223,496 +4325,24 @@ zero(): this;
 
 `IterableIterator`\<`number`\>
 
-##### add()
+##### apply()
 
 ```ts
-add(v): this;
+apply<TArgs>(fn, ...args): this;
 ```
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-10"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`number`
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `min` | `number` |
-| `max` | `number` |
-
-###### Returns
-
-`this`
-
-##### clone()
-
-```ts
-clone(): Vec3;
-```
-
-###### Returns
-
-[`Vec3`](#vec3)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### cross()
-
-```ts
-cross(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`number`
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`number`
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`number`
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-| `p` | `number` |
-
-###### Returns
-
-`number`
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`number`
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`number`
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-| `epsilon?` | `number` |
-
-###### Returns
-
-`boolean`
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `max` | `number` |
-
-###### Returns
-
-`this`
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `min` | `number` |
-
-###### Returns
-
-`this`
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-###### Returns
-
-`this`
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-###### Returns
-
-`this`
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `random?` | () => `number` |
-
-###### Returns
-
-`this`
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `normal` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`this`
-
-##### rotateX()
-
-```ts
-rotateX(phi): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `phi` | `number` |
-
-###### Returns
-
-`this`
-
-##### rotateY()
-
-```ts
-rotateY(phi): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `phi` | `number` |
-
-###### Returns
-
-`this`
-
-##### rotateZ()
-
-```ts
-rotateZ(phi): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `phi` | `number` |
-
-###### Returns
-
-`this`
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`boolean`
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
-
-###### Returns
-
-`boolean`
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `c` | `number` |
-
-###### Returns
-
-`this`
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec3Like`](#vec3like) |
+| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) |
+| ...`args` | `NoInfer`\<`TArgs`\> |
 
 ###### Returns
 
@@ -14744,44 +4374,37 @@ toObject(): XYZObject;
 toString(): string;
 ```
 
+Returns a string representation of an object.
+
 ###### Returns
 
 `string`
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-###### Returns
-
-`this`
 
 ***
 
 ### Vec4Like
 
+Common interface for 4D vector container classes.
+
+#### Extends
+
+- [`XYZWObject`](#xyzwobject)
+
 #### Properties
 
-| Property | Modifier | Type |
-| ------ | ------ | ------ |
-| <a id="property-a"></a> `a` | `public` | `number` |
-| <a id="property-anglew"></a> `angleW` | `readonly` | `number` |
-| <a id="property-anglex-2"></a> `angleX` | `readonly` | `number` |
-| <a id="property-angley-2"></a> `angleY` | `readonly` | `number` |
-| <a id="property-anglez-1"></a> `angleZ` | `readonly` | `number` |
-| <a id="property-b-1"></a> `b` | `public` | `number` |
-| <a id="property-g-1"></a> `g` | `public` | `number` |
-| <a id="property-magnitude-2"></a> `magnitude` | `public` | `number` |
-| <a id="property-magnitudesq-2"></a> `magnitudeSq` | `readonly` | `number` |
-| <a id="property-r-1"></a> `r` | `public` | `number` |
-| <a id="property-rgba"></a> `rgba` | `public` | [`ArrayVector4D`](#arrayvector4d) |
-| <a id="property-w"></a> `w` | `public` | `number` |
-| <a id="property-x-2"></a> `x` | `public` | `number` |
-| <a id="property-xyzw"></a> `xyzw` | `public` | [`ArrayVector4D`](#arrayvector4d) |
-| <a id="property-y-2"></a> `y` | `public` | `number` |
-| <a id="property-z-1"></a> `z` | `public` | `number` |
+| Property | Modifier | Type | Inherited from |
+| ------ | ------ | ------ | ------ |
+| <a id="property-anglew"></a> `angleW` | `readonly` | `number` | - |
+| <a id="property-anglex-2"></a> `angleX` | `readonly` | `number` | - |
+| <a id="property-angley-2"></a> `angleY` | `readonly` | `number` | - |
+| <a id="property-anglez-1"></a> `angleZ` | `readonly` | `number` | - |
+| <a id="property-magnitude-2"></a> `magnitude` | `public` | `number` | - |
+| <a id="property-magnitudesq-2"></a> `magnitudeSq` | `readonly` | `number` | - |
+| <a id="property-w-1"></a> `w` | `public` | `number` | [`XYZWObject`](#xyzwobject).[`w`](#property-w-2) |
+| <a id="property-x-5"></a> `x` | `public` | `number` | [`XYZWObject`](#xyzwobject).[`x`](#property-x-8) |
+| <a id="property-xyzw"></a> `xyzw` | `public` | [`ArrayVector4D`](#arrayvector4d) | - |
+| <a id="property-y-5"></a> `y` | `public` | `number` | [`XYZWObject`](#xyzwobject).[`y`](#property-y-8) |
+| <a id="property-z-3"></a> `z` | `public` | `number` | [`XYZWObject`](#xyzwobject).[`z`](#property-z-5) |
 
 #### Methods
 
@@ -14795,432 +4418,24 @@ zero(): this;
 
 `IterableIterator`\<`number`\>
 
-##### add()
+##### apply()
 
 ```ts
-add(v): this;
+apply<TArgs>(fn, ...args): this;
 ```
+
+###### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-targs-11"></a> `TArgs` *extends* `unknown`[] |
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### angleBetween()
-
-```ts
-angleBetween(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`number`
-
-##### clamp()
-
-```ts
-clamp(min, max): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `min` | `number` |
-| `max` | `number` |
-
-###### Returns
-
-`this`
-
-##### clone()
-
-```ts
-clone(): Vec4;
-```
-
-###### Returns
-
-[`Vec4`](#vec4)
-
-##### copy()
-
-```ts
-copy(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### distance()
-
-```ts
-distance(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`number`
-
-##### distanceChebyshev()
-
-```ts
-distanceChebyshev(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`number`
-
-##### distanceManhattan()
-
-```ts
-distanceManhattan(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`number`
-
-##### distanceMinkowski()
-
-```ts
-distanceMinkowski(v, p): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-| `p` | `number` |
-
-###### Returns
-
-`number`
-
-##### distanceSq()
-
-```ts
-distanceSq(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`number`
-
-##### divide()
-
-```ts
-divide(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### dot()
-
-```ts
-dot(v): number;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`number`
-
-##### equals()
-
-```ts
-equals(v, epsilon?): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-| `epsilon?` | `number` |
-
-###### Returns
-
-`boolean`
-
-##### isInfinite()
-
-```ts
-isInfinite(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### isNaN()
-
-```ts
-isNaN(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### isZero()
-
-```ts
-isZero(): boolean;
-```
-
-###### Returns
-
-`boolean`
-
-##### limitMax()
-
-```ts
-limitMax(max): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `max` | `number` |
-
-###### Returns
-
-`this`
-
-##### limitMin()
-
-```ts
-limitMin(min): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `min` | `number` |
-
-###### Returns
-
-`this`
-
-##### lookAt()
-
-```ts
-lookAt(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### multiply()
-
-```ts
-multiply(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### negate()
-
-```ts
-negate(): this;
-```
-
-###### Returns
-
-`this`
-
-##### normalize()
-
-```ts
-normalize(): this;
-```
-
-###### Returns
-
-`this`
-
-##### project()
-
-```ts
-project(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### random()
-
-```ts
-random(random?): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `random?` | () => `number` |
-
-###### Returns
-
-`this`
-
-##### reflect()
-
-```ts
-reflect(normal): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `normal` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`this`
-
-##### satisfyEquality()
-
-```ts
-satisfyEquality(v): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`boolean`
-
-##### satisfyOpposition()
-
-```ts
-satisfyOpposition(v): boolean;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
-
-###### Returns
-
-`boolean`
-
-##### scale()
-
-```ts
-scale(c): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `c` | `number` |
-
-###### Returns
-
-`this`
-
-##### subtract()
-
-```ts
-subtract(v): this;
-```
-
-###### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `v` | [`Vec4Like`](#vec4like) |
+| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) |
+| ...`args` | `NoInfer`\<`TArgs`\> |
 
 ###### Returns
 
@@ -15252,55 +4467,59 @@ toObject(): XYZWObject;
 toString(): string;
 ```
 
+Returns a string representation of an object.
+
 ###### Returns
 
 `string`
-
-##### zero()
-
-```ts
-zero(): this;
-```
-
-###### Returns
-
-`this`
 
 ***
 
 ### XYObject
 
+#### Extended by
+
+- [`Vec2Like`](#vec2like)
+
 #### Properties
 
 | Property | Type |
 | ------ | ------ |
-| <a id="property-x-3"></a> `x` | `number` |
-| <a id="property-y-3"></a> `y` | `number` |
+| <a id="property-x-6"></a> `x` | `number` |
+| <a id="property-y-6"></a> `y` | `number` |
 
 ***
 
 ### XYZObject
 
+#### Extended by
+
+- [`Vec3Like`](#vec3like)
+
 #### Properties
 
 | Property | Type |
 | ------ | ------ |
-| <a id="property-x-4"></a> `x` | `number` |
-| <a id="property-y-4"></a> `y` | `number` |
-| <a id="property-z-2"></a> `z` | `number` |
+| <a id="property-x-7"></a> `x` | `number` |
+| <a id="property-y-7"></a> `y` | `number` |
+| <a id="property-z-4"></a> `z` | `number` |
 
 ***
 
 ### XYZWObject
 
+#### Extended by
+
+- [`Vec4Like`](#vec4like)
+
 #### Properties
 
 | Property | Type |
 | ------ | ------ |
-| <a id="property-w-1"></a> `w` | `number` |
-| <a id="property-x-5"></a> `x` | `number` |
-| <a id="property-y-5"></a> `y` | `number` |
-| <a id="property-z-3"></a> `z` | `number` |
+| <a id="property-w-2"></a> `w` | `number` |
+| <a id="property-x-8"></a> `x` | `number` |
+| <a id="property-y-8"></a> `y` | `number` |
+| <a id="property-z-5"></a> `z` | `number` |
 
 ## Type Aliases
 
@@ -15310,7 +4529,7 @@ zero(): this;
 type ArrayVector2D = [number, number];
 ```
 
-2D vector as an array.
+2D vector as a 2-element tuple.
 
 ***
 
@@ -15320,7 +4539,7 @@ type ArrayVector2D = [number, number];
 type ArrayVector3D = [number, number, number];
 ```
 
-3DArrayVector as an array.
+3D vector as a 3-element tuple.
 
 ***
 
@@ -15330,599 +4549,1150 @@ type ArrayVector3D = [number, number, number];
 type ArrayVector4D = [number, number, number, number];
 ```
 
-4D vector as an array.
+4D vector as a 4-element tuple.
 
 ***
 
 ### ProxyArrayVectorTarget
 
 ```ts
-type ProxyArrayVectorTarget = number[] | Float16Array | Float32Array | Float64Array;
+type ProxyArrayVectorTarget = number[] | Float32Array | Float64Array;
 ```
 
 Valid target for a ProxyVectorArray.
+
+***
+
+### TypedArray2D
+
+```ts
+type TypedArray2D = Float32Array | Float64Array;
+```
+
+2D vector backed by a floating-point TypedArray.
+
+***
+
+### TypedArray3D
+
+```ts
+type TypedArray3D = Float32Array | Float64Array;
+```
+
+3D vector backed by a floating-point TypedArray.
+
+***
+
+### TypedArray4D
+
+```ts
+type TypedArray4D = Float32Array | Float64Array;
+```
+
+4D vector backed by a floating-point TypedArray.
+
+***
+
+### Vec2DLike
+
+```ts
+type Vec2DLike = 
+  | XYObject
+  | ArrayVector2D
+  | TypedArray2D;
+```
+
+Any 2D vector-like representation accepted by 2D vector operations.
+
+***
+
+### Vec2Operation
+
+```ts
+type Vec2Operation<TSelf, TArgs> = (v, ...args) => Vec2DLike;
+```
+
+Function signature for a 2D vector operation compatible with `.apply()`.
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tself"></a> `TSelf` *extends* [`Vec2DLike`](#vec2dlike) | - |
+| <a id="type-parameter-targs-12"></a> `TArgs` *extends* `unknown`[] | `any`[] |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `v` | `TSelf` |
+| ...`args` | \[`...TArgs`, `out`: `TSelf`\] |
+
+#### Returns
+
+[`Vec2DLike`](#vec2dlike)
+
+***
+
+### Vec3DLike
+
+```ts
+type Vec3DLike = 
+  | XYZObject
+  | ArrayVector3D
+  | TypedArray3D;
+```
+
+Any 3D vector-like representation accepted by 3D vector operations.
+
+***
+
+### Vec3Operation
+
+```ts
+type Vec3Operation<TSelf, TArgs> = (v, ...args) => Vec3DLike;
+```
+
+Function signature for a 3D vector operation compatible with `.apply()`.
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tself-1"></a> `TSelf` *extends* [`Vec3DLike`](#vec3dlike) | - |
+| <a id="type-parameter-targs-13"></a> `TArgs` *extends* `unknown`[] | `any`[] |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `v` | `TSelf` |
+| ...`args` | \[`...TArgs`, `out`: `TSelf`\] |
+
+#### Returns
+
+[`Vec3DLike`](#vec3dlike)
+
+***
+
+### Vec4DLike
+
+```ts
+type Vec4DLike = 
+  | XYZWObject
+  | ArrayVector4D
+  | TypedArray4D;
+```
+
+Any 4D vector-like representation accepted by 4D vector operations.
+
+***
+
+### Vec4Operation
+
+```ts
+type Vec4Operation<TSelf, TArgs> = (v, ...args) => Vec4DLike;
+```
+
+Function signature for a 4D vector operation compatible with `.apply()`.
+
+#### Type Parameters
+
+| Type Parameter | Default type |
+| ------ | ------ |
+| <a id="type-parameter-tself-2"></a> `TSelf` *extends* [`Vec4DLike`](#vec4dlike) | - |
+| <a id="type-parameter-targs-14"></a> `TArgs` *extends* `unknown`[] | `any`[] |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `v` | `TSelf` |
+| ...`args` | \[`...TArgs`, `out`: `TSelf`\] |
+
+#### Returns
+
+[`Vec4DLike`](#vec4dlike)
 
 ## Functions
 
 ### add2D()
 
+#### Call Signature
+
 ```ts
-function add2D(xy1, xy2): ArrayVector2D;
+function add2D(a, b): Vec2;
 ```
 
-Adds one 2D vectors.
+Adds two 2D vectors (`a + b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The sum of the vectors
+A new `Vec2` containing the sum.
+
+#### Call Signature
+
+```ts
+function add2D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Adds two 2D vectors (`a + b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the sum. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### add3D()
 
+#### Call Signature
+
 ```ts
-function add3D(xyz1, xyz2): ArrayVector3D;
+function add3D(a, b): Vec3;
 ```
 
-Adds two 3D vectors.
+Adds two 3D vectors (`a + b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The sum of the vectors
+A new `Vec3` containing the sum.
+
+#### Call Signature
+
+```ts
+function add3D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Adds two 3D vectors (`a + b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-1"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the sum. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### add4D()
 
+#### Call Signature
+
 ```ts
-function add4D(xyzw1, xyzw2): ArrayVector4D;
+function add4D(a, b): Vec4;
 ```
 
-Adds two 4D vectors.
+Adds two 4D vectors (`a + b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The sum of the vectors
+A new `Vec4` containing the sum.
+
+#### Call Signature
+
+```ts
+function add4D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Adds two 4D vectors (`a + b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-2"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the sum. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### angleBetween2D()
 
 ```ts
-function angleBetween2D(xy1, xy2): number;
+function angleBetween2D(a, b): number;
 ```
 
-Calculates the angle between two 2D vectors.
+Calculates the signed angle between two 2D vectors in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Angle between the vectors in radians
+Angle between the vectors in radians.
 
 ***
 
 ### angleBetween3D()
 
 ```ts
-function angleBetween3D(
-   xyz1, 
-   xyz2, 
-   m1?, 
-   m2?
-): number;
+function angleBetween3D(a, b): number;
 ```
 
-Calculates the angle between two 3D vectors.
+Calculates the angle between two 3D vectors in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
-| `m1?` | `number` | Optional first vector magnitude (default: `magnitude3D(xyz1)`) |
-| `m2?` | `number` | Optional second vector magnitude (default: `magnitude3D(xyz2)`) |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Angle between the vectors in radians
+Angle between the vectors in radians in the range `[0, π]`.
 
 ***
 
 ### angleBetween4D()
 
 ```ts
-function angleBetween4D(
-   xyzw1, 
-   xyzw2, 
-   m1?, 
-   m2?
-): number;
+function angleBetween4D(a, b): number;
 ```
 
-Calculates the angle between two 4D vectors.
+Calculates the angle between two 4D vectors in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
-| `m1?` | `number` | Optional magnitude of the first vector (default: `magnitude4D(xyzw1)`) |
-| `m2?` | `number` | Optional magnitude of the second vector (default: `magnitude4D(xyzw2)`) |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-The angle in radians
+Angle between the vectors in radians in the range `[0, π]`.
 
 ***
 
 ### angleW4D()
 
 ```ts
-function angleW4D(xyzw): number;
+function angleW4D(v): number;
 ```
 
-Calculates the angle between a 4DArrayVector and the positive w-axis.
+Gets the angle between a 4D vector and the positive w-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-The angle in radians
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### angleX2D()
 
 ```ts
-function angleX2D(xy): number;
+function angleX2D(v): number;
 ```
 
-Gets the angle between a 2DArrayVector and the positive x-axis in radians.
+Gets the angle between a 2D vector and the positive x-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Angle in radians, always in the range [0, 2π)
+Angle in radians, always in the range `[0, 2π)`.
 
 ***
 
 ### angleX3D()
 
 ```ts
-function angleX3D(xyz): number;
+function angleX3D(v): number;
 ```
 
-Gets the angle between a 3DArrayVector and the positive x-axis in radians.
+Gets the angle between a 3D vector and the positive x-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Angle in radians, always in the range [0, 2π)
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### angleX4D()
 
 ```ts
-function angleX4D(xyzw): number;
+function angleX4D(v): number;
 ```
 
-Calculates the angle between a 4DArrayVector and the positive x-axis.
+Gets the angle between a 4D vector and the positive x-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-The angle in radians
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### angleY2D()
 
 ```ts
-function angleY2D(xy): number;
+function angleY2D(v): number;
 ```
 
-Gets the angle between a 2DArrayVector and the positive y-axis in radians.
+Gets the angle between a 2D vector and the positive y-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Angle in radians, always in the range [0, 2π)
+Angle in radians, always in the range `[0, 2π)`.
 
 ***
 
 ### angleY3D()
 
 ```ts
-function angleY3D(xyz): number;
+function angleY3D(v): number;
 ```
 
-Gets the angle between a 3DArrayVector and the positive y-axis in radians.
+Gets the angle between a 3D vector and the positive y-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Angle in radians, always in the range [0, 2π)
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### angleY4D()
 
 ```ts
-function angleY4D(xyzw): number;
+function angleY4D(v): number;
 ```
 
-Calculates the angle between a 4DArrayVector and the positive y-axis.
+Gets the angle between a 4D vector and the positive y-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-The angle in radians
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### angleZ3D()
 
 ```ts
-function angleZ3D(xyz): number;
+function angleZ3D(v): number;
 ```
 
-Gets the angle between a 3DArrayVector and the positive z-axis in radians.
+Gets the angle between a 3D vector and the positive z-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Angle in radians, always in the range [0, 2π)
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### angleZ4D()
 
 ```ts
-function angleZ4D(xyzw): number;
+function angleZ4D(v): number;
 ```
 
-Calculates the angle between a 4DArrayVector and the positive z-axis.
+Gets the angle between a 4D vector and the positive z-axis in radians.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-The angle in radians
+Angle in radians in the range `[0, π]`.
 
 ***
 
 ### clamp2D()
 
+#### Call Signature
+
 ```ts
 function clamp2D(
-   xy, 
+   v, 
    min, 
-   max, 
-   m?
-): ArrayVector2D;
+   max
+): Vec2;
 ```
 
-Clamps the magnitude of a 2DArrayVector between a minimum and maximum value.
+Clamps the magnitude of a 2D vector between `min` and `max`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
-| `min` | `number` | Minimum magnitude |
-| `max` | `number` | Maximum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude2D(xy)`) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `min` | `number` | Minimum magnitude. |
+| `max` | `number` | Maximum magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The clamped vector
+A new `Vec2` containing the clamped vector.
+
+#### Call Signature
+
+```ts
+function clamp2D<TOut>(
+   v, 
+   min, 
+   max, 
+   out
+): TOut;
+```
+
+Clamps the magnitude of a 2D vector between `min` and `max` and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-3"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `min` | `number` | Minimum magnitude. |
+| `max` | `number` | Maximum magnitude. |
+| `out` | `TOut` | Target vector to receive the clamped vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### clamp3D()
 
+#### Call Signature
+
 ```ts
 function clamp3D(
-   xyz, 
+   v, 
    min, 
-   max, 
-   m?
-): ArrayVector3D;
+   max
+): Vec3;
 ```
 
-Clamps the magnitude of a vector between min and max.
+Clamps the magnitude of a 3D vector between `min` and `max`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `min` | `number` | Minimum magnitude |
-| `max` | `number` | Maximum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude3D(xyz)`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `min` | `number` | Minimum magnitude. |
+| `max` | `number` | Maximum magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The clamped vector
+A new `Vec3` containing the clamped vector.
+
+#### Call Signature
+
+```ts
+function clamp3D<TOut>(
+   v, 
+   min, 
+   max, 
+   out
+): TOut;
+```
+
+Clamps the magnitude of a 3D vector between `min` and `max` and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-4"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `min` | `number` | Minimum magnitude. |
+| `max` | `number` | Maximum magnitude. |
+| `out` | `TOut` | Target vector to receive the clamped vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### clamp4D()
 
+#### Call Signature
+
 ```ts
 function clamp4D(
-   xyzw, 
+   v, 
    min, 
-   max, 
-   m?
-): ArrayVector4D;
+   max
+): Vec4;
 ```
 
-Clamps the magnitude of a 4DArrayVector between min and max.
+Clamps the magnitude of a 4D vector between `min` and `max`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
-| `min` | `number` | Minimum magnitude |
-| `max` | `number` | Maximum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw)`) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `min` | `number` | Minimum magnitude. |
+| `max` | `number` | Maximum magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The clamped vector
+A new `Vec4` containing the clamped vector.
+
+#### Call Signature
+
+```ts
+function clamp4D<TOut>(
+   v, 
+   min, 
+   max, 
+   out
+): TOut;
+```
+
+Clamps the magnitude of a 4D vector between `min` and `max` and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-5"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `min` | `number` | Minimum magnitude. |
+| `max` | `number` | Maximum magnitude. |
+| `out` | `TOut` | Target vector to receive the clamped vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### clone2D()
 
+#### Call Signature
+
 ```ts
-function clone2D(xy): ArrayVector2D;
+function clone2D(v): Vec2;
 ```
 
-Clone a 2DArrayVector.
+Clones a 2D vector into a new `Vec2` instance.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Vector to clone. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The cloned vector
+A new `Vec2` with the same components.
+
+#### Call Signature
+
+```ts
+function clone2D<TOut>(v, out): TOut;
+```
+
+Copies the components of `v` into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-6"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Vector to clone. |
+| `out` | `TOut` | Target vector to receive the cloned components. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### clone3D()
 
+#### Call Signature
+
 ```ts
-function clone3D(xyz): ArrayVector3D;
+function clone3D(v): Vec3;
 ```
 
-Clone a 3DArrayVector.
+Clones a 3D vector into a new `Vec3` instance.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Vector to clone. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The cloned vector
+A new `Vec3` with the same components.
+
+#### Call Signature
+
+```ts
+function clone3D<TOut>(v, out): TOut;
+```
+
+Copies the components of `v` into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-7"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Vector to clone. |
+| `out` | `TOut` | Target vector to receive the cloned components. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### clone4D()
 
+#### Call Signature
+
 ```ts
-function clone4D(xyzw): ArrayVector4D;
+function clone4D(v): Vec4;
 ```
 
-Clone a 4DArrayVector.
+Clones a 4D vector into a new `Vec4` instance.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Vector to clone. |
+
+##### Returns
+
+[`Vec4`](#vec4)
+
+A new `Vec4` with the same components.
+
+#### Call Signature
+
+```ts
+function clone4D<TOut>(v, out): TOut;
+```
+
+Copies the components of `v` into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-8"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Vector to clone. |
+| `out` | `TOut` | Target vector to receive the cloned components. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### copy2D()
+
+```ts
+function copy2D<TOut>(target, source): TOut;
+```
+
+Copies the components of `source` into `target`.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-9"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `target` | `TOut` | Destination vector to mutate. |
+| `source` | [`Vec2DLike`](#vec2dlike) | Source vector to copy from. |
 
 #### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+`TOut`
 
-The cloned vector
+The `target` vector.
+
+***
+
+### copy3D()
+
+```ts
+function copy3D<TOut>(target, source): TOut;
+```
+
+Copies the components of `source` into `target`.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-10"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `target` | `TOut` | Destination vector to mutate. |
+| `source` | [`Vec3DLike`](#vec3dlike) | Source vector to copy from. |
+
+#### Returns
+
+`TOut`
+
+The `target` vector.
+
+***
+
+### copy4D()
+
+```ts
+function copy4D<TOut>(target, source): TOut;
+```
+
+Copies the components of `source` into `target`.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-11"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `target` | `TOut` | Destination vector to mutate. |
+| `source` | [`Vec4DLike`](#vec4dlike) | Source vector to copy from. |
+
+#### Returns
+
+`TOut`
+
+The `target` vector.
 
 ***
 
 ### cross2D()
 
 ```ts
-function cross2D(xy1, xy2): number;
+function cross2D(a, b): number;
 ```
 
-Calculates the cross product of two 2D vectors.
+Calculates the 2D cross product (scalar z-component) of two 2D vectors.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Cross product
+Cross product (`ax * by - ay * bx`).
 
 ***
 
 ### cross3D()
 
+#### Call Signature
+
 ```ts
-function cross3D(xyz1, xyz2): ArrayVector3D;
+function cross3D(a, b): Vec3;
 ```
 
-Calculates the cross product of two 3D vectors.
+Calculates the cross product of two 3D vectors (`a × b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The cross product
+A new `Vec3` containing the cross product.
+
+#### Call Signature
+
+```ts
+function cross3D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Calculates the cross product of two 3D vectors (`a × b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-12"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the cross product. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### distance2D()
 
 ```ts
-function distance2D(xy1, xy2): number;
+function distance2D(a, b): number;
 ```
 
-Calculate the Euclidean distance between two 2D vectors.
+Calculates the Euclidean distance between two 2D vectors.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Euclidean distance
+Euclidean distance.
 
 ***
 
 ### distance3D()
 
 ```ts
-function distance3D(xyz1, xyz2): number;
+function distance3D(a, b): number;
 ```
 
 Calculates the Euclidean distance between two 3D vectors.
@@ -15931,21 +5701,21 @@ Calculates the Euclidean distance between two 3D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Euclidian distance
+Euclidean distance.
 
 ***
 
 ### distance4D()
 
 ```ts
-function distance4D(xyzw1, xyzw2): number;
+function distance4D(a, b): number;
 ```
 
 Calculates the Euclidean distance between two 4D vectors.
@@ -15954,21 +5724,21 @@ Calculates the Euclidean distance between two 4D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-The distance
+Euclidean distance.
 
 ***
 
 ### distanceChebyshev2D()
 
 ```ts
-function distanceChebyshev2D(xy1, xy2): number;
+function distanceChebyshev2D(a, b): number;
 ```
 
 Calculates the Chebyshev distance between two 2D vectors.
@@ -15977,21 +5747,21 @@ Calculates the Chebyshev distance between two 2D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Chebyshev distance
+Chebyshev distance.
 
 ***
 
 ### distanceChebyshev3D()
 
 ```ts
-function distanceChebyshev3D(xyz1, xyz2): number;
+function distanceChebyshev3D(a, b): number;
 ```
 
 Calculates the Chebyshev distance between two 3D vectors.
@@ -16000,21 +5770,21 @@ Calculates the Chebyshev distance between two 3D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` as |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` as |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Chebyshev distance
+Chebyshev distance.
 
 ***
 
 ### distanceChebyshev4D()
 
 ```ts
-function distanceChebyshev4D(xyzw1, xyzw2): number;
+function distanceChebyshev4D(a, b): number;
 ```
 
 Calculates the Chebyshev distance between two 4D vectors.
@@ -16023,21 +5793,21 @@ Calculates the Chebyshev distance between two 4D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-The Chebyshev distance
+Chebyshev distance.
 
 ***
 
 ### distanceManhattan2D()
 
 ```ts
-function distanceManhattan2D(xy1, xy2): number;
+function distanceManhattan2D(a, b): number;
 ```
 
 Calculates the Manhattan distance between two 2D vectors.
@@ -16046,21 +5816,21 @@ Calculates the Manhattan distance between two 2D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Manhattan distance
+Manhattan distance.
 
 ***
 
 ### distanceManhattan3D()
 
 ```ts
-function distanceManhattan3D(xyz1, xyz2): number;
+function distanceManhattan3D(a, b): number;
 ```
 
 Calculates the Manhattan distance between two 3D vectors.
@@ -16069,21 +5839,21 @@ Calculates the Manhattan distance between two 3D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Manhattan distance
+Manhattan distance.
 
 ***
 
 ### distanceManhattan4D()
 
 ```ts
-function distanceManhattan4D(xyzw1, xyzw2): number;
+function distanceManhattan4D(a, b): number;
 ```
 
 Calculates the Manhattan distance between two 4D vectors.
@@ -16092,14 +5862,14 @@ Calculates the Manhattan distance between two 4D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-The Manhattan distance
+Manhattan distance.
 
 ***
 
@@ -16107,27 +5877,27 @@ The Manhattan distance
 
 ```ts
 function distanceMinkowski2D(
-   xy1, 
-   xy2, 
+   a, 
+   b, 
    p
 ): number;
 ```
 
-Calculates the Minkowski distance between two 2D vectors.
+Calculates the Minkowski distance of order `p` between two 2D vectors.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
-| `p` | `number` | Order of the Minkowski distance |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
+| `p` | `number` | Order of the Minkowski distance. |
 
 #### Returns
 
 `number`
 
-Minkowski distance
+Minkowski distance.
 
 ***
 
@@ -16135,27 +5905,27 @@ Minkowski distance
 
 ```ts
 function distanceMinkowski3D(
-   xyz1, 
-   xyz2, 
+   a, 
+   b, 
    p
 ): number;
 ```
 
-Calculates the Minkowski distance between two 3D vectors.
+Calculates the Minkowski distance of order `p` between two 3D vectors.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
-| `p` | `number` | Order of the Minkowski distance |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
+| `p` | `number` | Order of the Minkowski distance. |
 
 #### Returns
 
 `number`
 
-Minkowski distance
+Minkowski distance.
 
 ***
 
@@ -16163,34 +5933,34 @@ Minkowski distance
 
 ```ts
 function distanceMinkowski4D(
-   xyzw1, 
-   xyzw2, 
+   a, 
+   b, 
    p
 ): number;
 ```
 
-Calculates the Minkowski distance between two 4D vectors.
+Calculates the Minkowski distance of order `p` between two 4D vectors.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
-| `p` | `number` | The order of the Minkowski distance |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
+| `p` | `number` | Order of the Minkowski distance. |
 
 #### Returns
 
 `number`
 
-The Minkowski distance
+Minkowski distance.
 
 ***
 
 ### distanceSq2D()
 
 ```ts
-function distanceSq2D(xy1, xy2): number;
+function distanceSq2D(a, b): number;
 ```
 
 Calculates the squared Euclidean distance between two 2D vectors.
@@ -16199,21 +5969,21 @@ Calculates the squared Euclidean distance between two 2D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Squared distance
+Squared Euclidean distance.
 
 ***
 
 ### distanceSq3D()
 
 ```ts
-function distanceSq3D(xyz1, xyz2): number;
+function distanceSq3D(a, b): number;
 ```
 
 Calculates the squared Euclidean distance between two 3D vectors.
@@ -16222,137 +5992,238 @@ Calculates the squared Euclidean distance between two 3D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Squared Euclidian distance
+Squared Euclidean distance.
 
 ***
 
 ### distanceSq4D()
 
 ```ts
-function distanceSq4D(xyzw1, xyzw2): number;
+function distanceSq4D(a, b): number;
 ```
 
 Calculates the squared Euclidean distance between two 4D vectors.
-Faster than distance for comparisons.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-The squared distance
+Squared Euclidean distance.
 
 ***
 
 ### divide2D()
 
+#### Call Signature
+
 ```ts
-function divide2D(xy1, xy2): ArrayVector2D;
+function divide2D(a, b): Vec2;
 ```
 
-Divides one 2DArrayVector with another.
+Divides vector `a` by vector `b` component-wise (`a / b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | Dividend vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Divisor vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The divided value
+A new `Vec2` containing the component-wise quotient.
+
+#### Call Signature
+
+```ts
+function divide2D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Divides vector `a` by vector `b` component-wise (`a / b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-13"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec2DLike`](#vec2dlike) | Dividend vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Divisor vector. |
+| `out` | `TOut` | Target vector to receive the quotient. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### divide3D()
 
+#### Call Signature
+
 ```ts
-function divide3D(xyz1, xyz2): ArrayVector3D;
+function divide3D(a, b): Vec3;
 ```
 
-Divides one 3DArrayVector with another.
+Divides vector `a` by vector `b` component-wise (`a / b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | Dividend vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Divisor vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The divided vector
+A new `Vec3` containing the component-wise quotient.
+
+#### Call Signature
+
+```ts
+function divide3D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Divides vector `a` by vector `b` component-wise (`a / b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-14"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | Dividend vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Divisor vector. |
+| `out` | `TOut` | Target vector to receive the quotient. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### divide4D()
 
+#### Call Signature
+
 ```ts
-function divide4D(xyzw1, xyzw2): ArrayVector4D;
+function divide4D(a, b): Vec4;
 ```
 
-Divides two 4D vectors component-wise.
+Divides vector `a` by vector `b` component-wise (`a / b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | Dividend vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Divisor vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The divided vector
+A new `Vec4` containing the component-wise quotient.
+
+#### Call Signature
+
+```ts
+function divide4D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Divides vector `a` by vector `b` component-wise (`a / b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-15"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec4DLike`](#vec4dlike) | Dividend vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Divisor vector. |
+| `out` | `TOut` | Target vector to receive the quotient. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### dot2D()
 
 ```ts
-function dot2D(xy1, xy2): number;
+function dot2D(a, b): number;
 ```
 
-Calculates the dot product of two vectors.
+Calculates the dot product of two 2D vectors.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Dot product
+Dot product.
 
 ***
 
 ### dot3D()
 
 ```ts
-function dot3D(xyz1, xyz2): number;
+function dot3D(a, b): number;
 ```
 
 Calculates the dot product of two 3D vectors.
@@ -16361,21 +6232,21 @@ Calculates the dot product of two 3D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-Dot product
+Dot product.
 
 ***
 
 ### dot4D()
 
 ```ts
-function dot4D(xyzw1, xyzw2): number;
+function dot4D(a, b): number;
 ```
 
 Calculates the dot product of two 4D vectors.
@@ -16384,349 +6255,448 @@ Calculates the dot product of two 4D vectors.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `number`
 
-The dot product
+Dot product.
 
 ***
 
 ### fromAngleX2D()
 
+#### Call Signature
+
 ```ts
-function fromAngleX2D(phi, magnitude?): ArrayVector2D;
+function fromAngleX2D(phi, magnitude?): Vec2;
 ```
 
-Creates an ArrayVector2D from x-axis angle.
+Creates a 2D vector from an angle relative to the positive x-axis.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `phi` | `number` | `undefined` | Angle in radians |
-| `magnitude?` | `number` | `1` | Optional magnitude of the vector (default: `1`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `phi` | `number` | Angle in radians. |
+| `magnitude?` | `number` | Vector magnitude (default: `1`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Vector
+A new `Vec2`.
+
+#### Call Signature
+
+```ts
+function fromAngleX2D<TOut>(
+   phi, 
+   magnitude, 
+   out
+): TOut;
+```
+
+Writes a 2D vector computed from an x-axis angle and magnitude into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-16"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `phi` | `number` | Angle in radians. |
+| `magnitude` | `number` \| `undefined` | Vector magnitude (defaults to `1` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### fromAngleY2D()
 
+#### Call Signature
+
 ```ts
-function fromAngleY2D(phi, magnitude?): ArrayVector2D;
+function fromAngleY2D(phi, magnitude?): Vec2;
 ```
 
-Creates an ArrayVector2D from y-axis angle.
+Creates a 2D vector from an angle relative to the positive y-axis.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `phi` | `number` | `undefined` | Angle in radians |
-| `magnitude?` | `number` | `1` | Optional magnitude of the vector (default: `1`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `phi` | `number` | Angle in radians. |
+| `magnitude?` | `number` | Vector magnitude (default: `1`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Vector
+A new `Vec2`.
+
+#### Call Signature
+
+```ts
+function fromAngleY2D<TOut>(
+   phi, 
+   magnitude, 
+   out
+): TOut;
+```
+
+Writes a 2D vector computed from a y-axis angle and magnitude into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-17"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `phi` | `number` | Angle in radians. |
+| `magnitude` | `number` \| `undefined` | Vector magnitude (defaults to `1` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
-### fromCylindricalCoords()
+### fromCylindricalCoords3D()
+
+#### Call Signature
 
 ```ts
-function fromCylindricalCoords(
+function fromCylindricalCoords3D(
    r, 
    phi, 
    z
-): ArrayVector3D;
+): Vec3;
 ```
 
-Creates a vector from cylindrical coordinates.
+Creates a 3D vector from cylindrical coordinates `(r, phi, z)`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `r` | `number` | Radius |
-| `phi` | `number` | Angle in radians |
-| `z` | `number` | Vector z axis |
+| `r` | `number` | Radial distance in the xy-plane. |
+| `phi` | `number` | Azimuthal angle in radians. |
+| `z` | `number` | Height along the z-axis. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-Vector
+A new `Vec3`.
 
-***
-
-### fromObject2D()
+#### Call Signature
 
 ```ts
-function fromObject2D(vector2D): ArrayVector2D;
+function fromCylindricalCoords3D<TOut>(
+   r, 
+   phi, 
+   z, 
+   out
+): TOut;
 ```
 
-Creates an `ArrayVector2D` from an object with x and y properties.
+Writes a 3D vector computed from cylindrical coordinates `(r, phi, z)` into `out`.
 
-#### Parameters
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-18"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `vector2D` | \{ `x`: `number`; `y`: `number`; \} | Object with x and y properties |
-| `vector2D.x` | `number` | - |
-| `vector2D.y` | `number` | - |
+| `r` | `number` | Radial distance in the xy-plane. |
+| `phi` | `number` | Azimuthal angle in radians. |
+| `z` | `number` | Height along the z-axis. |
+| `out` | `TOut` | Target vector to receive the result. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+`TOut`
 
-2DArrayVector as an array
-
-***
-
-### fromObject3D()
-
-```ts
-function fromObject3D(vector3D): ArrayVector3D;
-```
-
-Creates an ArrayVector3D from an object with x, y and z properties.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `vector3D` | \{ `x`: `number`; `y`: `number`; `z`: `number`; \} | Object with x, y and z properties |
-| `vector3D.x` | `number` | - |
-| `vector3D.y` | `number` | - |
-| `vector3D.z` | `number` | - |
-
-#### Returns
-
-[`ArrayVector3D`](#arrayvector3d)
-
-Vector
-
-***
-
-### fromObject4D()
-
-```ts
-function fromObject4D(obj): ArrayVector4D;
-```
-
-Creates a 4DArrayVector from an object with x, y, z, w properties.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `obj` | \{ `w`: `number`; `x`: `number`; `y`: `number`; `z`: `number`; \} | Object with x, y, z, w properties |
-| `obj.w` | `number` | - |
-| `obj.x` | `number` | - |
-| `obj.y` | `number` | - |
-| `obj.z` | `number` | - |
-
-#### Returns
-
-[`ArrayVector4D`](#arrayvector4d)
-
-4DArrayVector
+The `out` vector.
 
 ***
 
 ### fromPolarCoords2D()
 
+#### Call Signature
+
 ```ts
-function fromPolarCoords2D(phi, m?): ArrayVector2D;
+function fromPolarCoords2D(phi, magnitude?): Vec2;
 ```
 
-Creates an `ArrayVector2D` from polar coordinates.
+Creates a 2D vector from polar coordinates `(phi, magnitude)`.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `phi` | `number` | `undefined` | Angle in radians |
-| `m?` | `number` | `1` | Optional magnitude (default: `1`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `phi` | `number` | Angle in radians. |
+| `magnitude?` | `number` | Radius / magnitude (default: `1`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Vector
+A new `Vec2`.
+
+#### Call Signature
+
+```ts
+function fromPolarCoords2D<TOut>(
+   phi, 
+   magnitude, 
+   out
+): TOut;
+```
+
+Writes a 2D vector computed from polar coordinates `(phi, magnitude)` into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-19"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `phi` | `number` | Angle in radians. |
+| `magnitude` | `number` \| `undefined` | Radius / magnitude (defaults to `1` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### fromSphericalCoords3D()
 
+#### Call Signature
+
 ```ts
 function fromSphericalCoords3D(
    theta, 
    phi, 
-   m?
-): ArrayVector3D;
+   magnitude?
+): Vec3;
 ```
 
-Creates a 3DArrayVector from spherical coordinates.
+Creates a 3D vector from spherical coordinates `(theta, phi, magnitude)`.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `theta` | `number` | `undefined` | First angle |
-| `phi` | `number` | `undefined` | Second angle |
-| `m?` | `number` | `1` | Optional magnitude (default: `1`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `theta` | `number` | Polar angle from the positive z-axis in radians. |
+| `phi` | `number` | Azimuthal angle in the xy-plane in radians. |
+| `magnitude?` | `number` | Vector magnitude / radius (default: `1`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-Vector
+A new `Vec3`.
+
+#### Call Signature
+
+```ts
+function fromSphericalCoords3D<TOut>(
+   theta, 
+   phi, 
+   magnitude, 
+   out
+): TOut;
+```
+
+Writes a 3D vector computed from spherical coordinates `(theta, phi, magnitude)` into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-20"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `theta` | `number` | Polar angle from the positive z-axis in radians. |
+| `phi` | `number` | Azimuthal angle in the xy-plane in radians. |
+| `magnitude` | `number` \| `undefined` | Vector magnitude / radius (defaults to `1` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### immutable2D()
 
 ```ts
-function immutable2D(xy): readonly [number, number];
+function immutable2D(v): Readonly<Vec2>;
 ```
 
-Create an immutable 2DArrayVector.
+Creates a frozen, immutable `Vec2` from any 2D vector-like value.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
-readonly \[`number`, `number`\]
+`Readonly`\<[`Vec2`](#vec2)\>
 
-The immutable vector
+A frozen `Readonly<Vec2>`.
 
 ***
 
 ### immutable3D()
 
 ```ts
-function immutable3D(xyz): readonly [number, number, number];
+function immutable3D(v): Readonly<Vec3>;
 ```
 
-Create an immutable 3DArrayVector.
+Creates a frozen, immutable `Vec3` from any 3D vector-like value.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
-readonly \[`number`, `number`, `number`\]
+`Readonly`\<[`Vec3`](#vec3)\>
 
-The immutable vector
+A frozen `Readonly<Vec3>`.
 
 ***
 
 ### immutable4D()
 
 ```ts
-function immutable4D(xyzw): readonly [number, number, number, number];
+function immutable4D(v): Readonly<Vec4>;
 ```
 
-Create an immutable 4DArrayVector.
+Creates a frozen, immutable `Vec4` from any 4D vector-like value.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
-readonly \[`number`, `number`, `number`, `number`\]
+`Readonly`\<[`Vec4`](#vec4)\>
 
-The immutable vector
+A frozen `Readonly<Vec4>`.
 
 ***
 
 ### isEqual2D()
 
 ```ts
-function isEqual2D(xy1, xy2): boolean;
+function isEqual2D(a, b): boolean;
 ```
 
-Checks if two 2D vectors are equal.
+Checks if two 2D vectors have strictly equal components.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vectors are equal, `false` otherwise
+`true` if `a` and `b` are strictly equal, `false` otherwise.
 
 ***
 
 ### isEqual3D()
 
 ```ts
-function isEqual3D(xyz1, xyz2): boolean;
+function isEqual3D(a, b): boolean;
 ```
 
-Checks if two 3D vectors are equal.
+Checks if two 3D vectors have strictly equal components.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vectors are equal, `false` otherwise
+`true` if `a` and `b` are strictly equal, `false` otherwise.
 
 ***
 
 ### isEqual4D()
 
 ```ts
-function isEqual4D(xyzw1, xyzw2): boolean;
+function isEqual4D(a, b): boolean;
 ```
 
-Checks if two 4D vectors are exactly equal.
+Checks if two 4D vectors have strictly equal components.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if vectors are equal, `false` otherwse
+`true` if `a` and `b` are strictly equal, `false` otherwise.
 
 ***
 
@@ -16734,27 +6704,27 @@ Checks if two 4D vectors are exactly equal.
 
 ```ts
 function isEqualApprox2D(
-   xy1, 
-   xy2, 
+   a, 
+   b, 
    epsilon?
 ): boolean;
 ```
 
-Compares a 2DArrayVector with another vector using an epsilon value for floating-point comparison.
+Compares two 2D vectors within an epsilon tolerance per component.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | `undefined` | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | `undefined` | Second vector as `[x, y]` |
-| `epsilon?` | `number` | `Number.EPSILON` | Maximum difference between components to consider them equal (default: `Number.EPSILON`) |
+| `a` | [`Vec2DLike`](#vec2dlike) | `undefined` | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | `undefined` | Second vector. |
+| `epsilon?` | `number` | `Number.EPSILON` | Maximum component-wise difference allowed (default: `Number.EPSILON`). |
 
 #### Returns
 
 `boolean`
 
-`true` if the vectors are equal, `false` otherwise
+`true` if the vectors are approximately equal, `false` otherwise.
 
 ***
 
@@ -16762,27 +6732,27 @@ Compares a 2DArrayVector with another vector using an epsilon value for floating
 
 ```ts
 function isEqualApprox3D(
-   xyz1, 
-   xyz2, 
+   a, 
+   b, 
    epsilon?
 ): boolean;
 ```
 
-Compares two 3D vectors using an epsilon value for floating-point comparison.
+Compares two 3D vectors within an epsilon tolerance per component.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | `undefined` | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | `undefined` | Second vector as `[x, y, z]` |
-| `epsilon?` | `number` | `Number.EPSILON` | Tolerance for comparison (default: `Number.EPSILON`) |
+| `a` | [`Vec3DLike`](#vec3dlike) | `undefined` | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | `undefined` | Second vector. |
+| `epsilon?` | `number` | `Number.EPSILON` | Maximum component-wise difference allowed (default: `Number.EPSILON`). |
 
 #### Returns
 
 `boolean`
 
-`true` if the vectors are approximately equal, `false` otherwise
+`true` if the vectors are approximately equal, `false` otherwise.
 
 ***
 
@@ -16790,1616 +6760,3529 @@ Compares two 3D vectors using an epsilon value for floating-point comparison.
 
 ```ts
 function isEqualApprox4D(
-   xyzw1, 
-   xyzw2, 
+   a, 
+   b, 
    epsilon?
 ): boolean;
 ```
 
-Checks if two 4D vectors are approximately equal within epsilon.
+Compares two 4D vectors within an epsilon tolerance per component.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | `undefined` | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | `undefined` | Second vector as `[x, y, z, w]` |
-| `epsilon?` | `number` | `Number.EPSILON` | Maximum difference (default: `Number.EPSILON`) |
+| `a` | [`Vec4DLike`](#vec4dlike) | `undefined` | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | `undefined` | Second vector. |
+| `epsilon?` | `number` | `Number.EPSILON` | Maximum component-wise difference allowed (default: `Number.EPSILON`). |
 
 #### Returns
 
 `boolean`
 
-`true` if vectors are approximately equal, `false` otherwise
+`true` if the vectors are approximately equal, `false` otherwise.
 
 ***
 
 ### isInfinite2D()
 
 ```ts
-function isInfinite2D(xy): boolean;
+function isInfinite2D(v): boolean;
 ```
 
-Checks if a vector has infinite components.
+Checks if a 2D vector has any infinite (`±Infinity`) component.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vector has infinite components, `false` otherwise
+`true` if either component is infinite, `false` otherwise.
 
 ***
 
 ### isInfinite3D()
 
 ```ts
-function isInfinite3D(xyz): boolean;
+function isInfinite3D(v): boolean;
 ```
 
-Checks if a vector has infinite components.
+Checks if a 3D vector has any infinite (`±Infinity`) component.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vector has infinite components, `false` otherwise
+`true` if any component is infinite, `false` otherwise.
 
 ***
 
 ### isInfinite4D()
 
 ```ts
-function isInfinite4D(xyzw): boolean;
+function isInfinite4D(v): boolean;
 ```
 
-Checks if a 4DArrayVector has infinite components.
+Checks if a 4D vector has any infinite (`±Infinity`) component.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if vector has infinite components, `false` otherwise
+`true` if any component is infinite, `false` otherwise.
 
 ***
 
 ### isNaN2D()
 
 ```ts
-function isNaN2D(xy): boolean;
+function isNaN2D(v): boolean;
 ```
 
-Checks if a vector has NaN components.
+Checks if a 2D vector has any `NaN` component.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vector has `NaN` components, `false` otherwise.
+`true` if either component is `NaN`, `false` otherwise.
 
 ***
 
 ### isNaN3D()
 
 ```ts
-function isNaN3D(xyz): boolean;
+function isNaN3D(v): boolean;
 ```
 
-Checks if a 3DArrayVector has NaN components.
+Checks if a 3D vector has any `NaN` component.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vector has `NaN` components, `false` otherwise.
+`true` if any component is `NaN`, `false` otherwise.
 
 ***
 
-### isNan4D()
+### isNaN4D()
 
 ```ts
-function isNan4D(xyzw): boolean;
+function isNaN4D(v): boolean;
 ```
 
-Checks if a 4DArrayVector has NaN components.
+Checks if a 4D vector has any `NaN` component.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if vector has `NaN` components, `false` otherwise
+`true` if any component is `NaN`, `false` otherwise.
 
 ***
 
 ### isOpposite2D()
 
 ```ts
-function isOpposite2D(xy1, xy2): boolean;
+function isOpposite2D(a, b): boolean;
 ```
 
-Checks if two 2D vectors are opposite.
+Checks if two 2D vectors are exact opposites (`a === -b`).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vectors are opposite, `false` otherwise
+`true` if `a` and `b` are opposite, `false` otherwise.
 
 ***
 
 ### isOpposite3D()
 
 ```ts
-function isOpposite3D(xyz1, xyz2): boolean;
+function isOpposite3D(a, b): boolean;
 ```
 
-Checks if two 3D vectors are opposite.
+Checks if two 3D vectors are exact opposites (`a === -b`).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vectors are opposite, `false` otherwise
+`true` if `a` and `b` are opposite, `false` otherwise.
 
 ***
 
 ### isOpposite4D()
 
 ```ts
-function isOpposite4D(xyzw1, xyzw2): boolean;
+function isOpposite4D(a, b): boolean;
 ```
 
-Checks if two 4D vectors are opposite.
+Checks if two 4D vectors are exact opposites (`a === -b`).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if vectors are opposite
+`true` if `a` and `b` are opposite, `false` otherwise.
+
+***
+
+### isVec2Like()
+
+```ts
+function isVec2Like(obj): obj is Vec2Like;
+```
+
+Checks if an object is a [Vec2Like](#vec2like).
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `obj` | `unknown` | The object to check. |
+
+#### Returns
+
+`obj is Vec2Like`
+
+`true` if the object is a [Vec2Like](#vec2like), `false` otherwise.
+
+***
+
+### isVec3Like()
+
+```ts
+function isVec3Like(obj): obj is Vec3Like;
+```
+
+Checks if an object is a [Vec3Like](#vec3like).
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `obj` | `unknown` | The object to check. |
+
+#### Returns
+
+`obj is Vec3Like`
+
+`true` if the object is a [Vec3Like](#vec3like), `false` otherwise.
+
+***
+
+### isVec4Like()
+
+```ts
+function isVec4Like(obj): obj is Vec4Like;
+```
+
+Checks if an object is a [Vec4Like](#vec4like).
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `obj` | `unknown` | The object to check. |
+
+#### Returns
+
+`obj is Vec4Like`
+
+`true` if the object is a [Vec4Like](#vec4like), `false` otherwise.
 
 ***
 
 ### isZero2D()
 
 ```ts
-function isZero2D(xy): boolean;
+function isZero2D(v): boolean;
 ```
 
-Checks if a vector is zero.
+Checks if a 2D vector is strictly zero `(0, 0)`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vector is zero, `false` otherwise
+`true` if both components are `0`, `false` otherwise.
 
 ***
 
 ### isZero3D()
 
 ```ts
-function isZero3D(xyz): boolean;
+function isZero3D(v): boolean;
 ```
 
-Checks if a 3DArrayVector is zero.
+Checks if a 3D vector is strictly zero `(0, 0, 0)`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if the vector is zero, `false` otherwise
+`true` if all components are `0`, `false` otherwise.
 
 ***
 
 ### isZero4D()
 
 ```ts
-function isZero4D(xyzw): boolean;
+function isZero4D(v): boolean;
 ```
 
-Checks if a 4DArrayVector is zero.
+Checks if a 4D vector is strictly zero `(0, 0, 0, 0)`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `boolean`
 
-`true` if vector is zero, `false` otherwise
+`true` if all components are `0`, `false` otherwise.
 
 ***
 
 ### lerp2D()
 
+#### Call Signature
+
 ```ts
 function lerp2D(
-   xy1, 
-   xy2, 
+   a, 
+   b, 
    t
-): ArrayVector2D;
+): Vec2;
 ```
 
-Performs linear interpolation between two 2D vectors.
+Performs unclamped linear interpolation between two 2D vectors.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
-| `t` | `number` | Interpolation parameter |
+| `a` | [`Vec2DLike`](#vec2dlike) | Start vector (`t = 0`). |
+| `b` | [`Vec2DLike`](#vec2dlike) | End vector (`t = 1`). |
+| `t` | `number` | Interpolation parameter. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The interpolated vector
+A new `Vec2` containing the interpolated vector.
+
+#### Call Signature
+
+```ts
+function lerp2D<TOut>(
+   a, 
+   b, 
+   t, 
+   out
+): TOut;
+```
+
+Performs unclamped linear interpolation between two 2D vectors and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-21"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec2DLike`](#vec2dlike) | Start vector (`t = 0`). |
+| `b` | [`Vec2DLike`](#vec2dlike) | End vector (`t = 1`). |
+| `t` | `number` | Interpolation parameter. |
+| `out` | `TOut` | Target vector to receive the interpolated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### lerp3D()
 
+#### Call Signature
+
 ```ts
 function lerp3D(
-   xyz1, 
-   xyz2, 
+   a, 
+   b, 
    t
-): ArrayVector3D;
+): Vec3;
 ```
 
-Performs linear interpolation between two vectors.
+Performs unclamped linear interpolation between two 3D vectors.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
-| `t` | `number` | Interpolation parameter |
+| `a` | [`Vec3DLike`](#vec3dlike) | Start vector (`t = 0`). |
+| `b` | [`Vec3DLike`](#vec3dlike) | End vector (`t = 1`). |
+| `t` | `number` | Interpolation parameter. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The interpolated vector
+A new `Vec3` containing the interpolated vector.
+
+#### Call Signature
+
+```ts
+function lerp3D<TOut>(
+   a, 
+   b, 
+   t, 
+   out
+): TOut;
+```
+
+Performs unclamped linear interpolation between two 3D vectors and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-22"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | Start vector (`t = 0`). |
+| `b` | [`Vec3DLike`](#vec3dlike) | End vector (`t = 1`). |
+| `t` | `number` | Interpolation parameter. |
+| `out` | `TOut` | Target vector to receive the interpolated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### lerp4D()
 
+#### Call Signature
+
 ```ts
 function lerp4D(
-   xyzw1, 
-   xyzw2, 
+   a, 
+   b, 
    t
-): ArrayVector4D;
+): Vec4;
 ```
 
-Performs linear interpolation between two 4D vectors.
+Performs unclamped linear interpolation between two 4D vectors.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
-| `t` | `number` | Interpolation parameter |
+| `a` | [`Vec4DLike`](#vec4dlike) | Start vector (`t = 0`). |
+| `b` | [`Vec4DLike`](#vec4dlike) | End vector (`t = 1`). |
+| `t` | `number` | Interpolation parameter. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The interpolated vector
+A new `Vec4` containing the interpolated vector.
+
+#### Call Signature
+
+```ts
+function lerp4D<TOut>(
+   a, 
+   b, 
+   t, 
+   out
+): TOut;
+```
+
+Performs unclamped linear interpolation between two 4D vectors and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-23"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec4DLike`](#vec4dlike) | Start vector (`t = 0`). |
+| `b` | [`Vec4DLike`](#vec4dlike) | End vector (`t = 1`). |
+| `t` | `number` | Interpolation parameter. |
+| `out` | `TOut` | Target vector to receive the interpolated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### limitMax2D()
 
+#### Call Signature
+
 ```ts
-function limitMax2D(
-   xy, 
-   max, 
-   m?
-): ArrayVector2D;
+function limitMax2D(v, max): Vec2;
 ```
 
-Limits the maximum magnitude of a 2DArrayVector.
+Limits the maximum magnitude of a 2D vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
-| `max` | `number` | Maximum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude2D(xy)`) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `max` | `number` | Maximum allowed magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The limited vector
+A new `Vec2` containing the limited vector.
+
+#### Call Signature
+
+```ts
+function limitMax2D<TOut>(
+   v, 
+   max, 
+   out
+): TOut;
+```
+
+Limits the maximum magnitude of a 2D vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-24"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `max` | `number` | Maximum allowed magnitude. |
+| `out` | `TOut` | Target vector to receive the limited vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### limitMax3D()
 
+#### Call Signature
+
 ```ts
-function limitMax3D(
-   xyz, 
-   max, 
-   m?
-): ArrayVector3D;
+function limitMax3D(v, max): Vec3;
 ```
 
-Limits the maximum magnitude of a 3DArrayVector.
+Limits the maximum magnitude of a 3D vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `max` | `number` | Maximum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude3D(xyz)`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `max` | `number` | Maximum allowed magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The adjusted vector
+A new `Vec3` containing the limited vector.
+
+#### Call Signature
+
+```ts
+function limitMax3D<TOut>(
+   v, 
+   max, 
+   out
+): TOut;
+```
+
+Limits the maximum magnitude of a 3D vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-25"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `max` | `number` | Maximum allowed magnitude. |
+| `out` | `TOut` | Target vector to receive the limited vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### limitMax4D()
 
+#### Call Signature
+
 ```ts
-function limitMax4D(
-   xyzw, 
-   max, 
-   m?
-): ArrayVector4D;
+function limitMax4D(v, max): Vec4;
 ```
 
-Limits the maximum magnitude of a 4DArrayVector.
+Limits the maximum magnitude of a 4D vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
-| `max` | `number` | Maximum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw)`) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `max` | `number` | Maximum allowed magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-Vector with limited magnitude
+A new `Vec4` containing the limited vector.
+
+#### Call Signature
+
+```ts
+function limitMax4D<TOut>(
+   v, 
+   max, 
+   out
+): TOut;
+```
+
+Limits the maximum magnitude of a 4D vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-26"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `max` | `number` | Maximum allowed magnitude. |
+| `out` | `TOut` | Target vector to receive the limited vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### limitMin2D()
 
+#### Call Signature
+
 ```ts
-function limitMin2D(
-   xy, 
-   min, 
-   m?
-): ArrayVector2D;
+function limitMin2D(v, min): Vec2;
 ```
 
-Limits the maximum magnitude of a 2DArrayVector.
+Limits the minimum magnitude of a 2D vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
-| `min` | `number` | Minimum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude2D(xy)`) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `min` | `number` | Minimum allowed magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The limited vector
+A new `Vec2` containing the limited vector.
+
+#### Call Signature
+
+```ts
+function limitMin2D<TOut>(
+   v, 
+   min, 
+   out
+): TOut;
+```
+
+Limits the minimum magnitude of a 2D vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-27"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `min` | `number` | Minimum allowed magnitude. |
+| `out` | `TOut` | Target vector to receive the limited vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### limitMin3D()
 
+#### Call Signature
+
 ```ts
-function limitMin3D(
-   xyz, 
-   min, 
-   m?
-): ArrayVector3D;
+function limitMin3D(v, min): Vec3;
 ```
 
-Limits the minimum magnitude of a 3DArrayVector.
+Limits the minimum magnitude of a 3D vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `min` | `number` | Minimum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude3D(xyz)`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `min` | `number` | Minimum allowed magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The adjusted vector
+A new `Vec3` containing the limited vector.
+
+#### Call Signature
+
+```ts
+function limitMin3D<TOut>(
+   v, 
+   min, 
+   out
+): TOut;
+```
+
+Limits the minimum magnitude of a 3D vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-28"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `min` | `number` | Minimum allowed magnitude. |
+| `out` | `TOut` | Target vector to receive the limited vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### limitMin4D()
 
+#### Call Signature
+
 ```ts
-function limitMin4D(
-   xyzw, 
-   min, 
-   m?
-): ArrayVector4D;
+function limitMin4D(v, min): Vec4;
 ```
 
-Limits the minimum magnitude of a 4DArrayVector.
+Limits the minimum magnitude of a 4D vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
-| `min` | `number` | Minimum magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw)`) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `min` | `number` | Minimum allowed magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-Vector with limited magnitude
+A new `Vec4` containing the limited vector.
+
+#### Call Signature
+
+```ts
+function limitMin4D<TOut>(
+   v, 
+   min, 
+   out
+): TOut;
+```
+
+Limits the minimum magnitude of a 4D vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-29"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `min` | `number` | Minimum allowed magnitude. |
+| `out` | `TOut` | Target vector to receive the limited vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### lookAt2D()
 
+#### Call Signature
+
 ```ts
-function lookAt2D(
-   xy1, 
-   xy2, 
-   m1?, 
-   m2?
-): ArrayVector2D;
+function lookAt2D(v, target): Vec2;
 ```
 
-Calculates the 2DArrayVector angle of a vector pointing at another.
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` (target to look at) |
-| `m1?` | `number` | Optional current magnitude of the first vector (default: magnitude2D(xy1)) |
-| `m2?` | `number` | Optional current magnitude of the second vector (default: magnitude2D(xy2)) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `target` | [`Vec2DLike`](#vec2dlike) | Target direction vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Vector pointing at the target with the magnitude of xy1
+A new `Vec2` pointing towards `target` with the magnitude of `v`.
+
+#### Call Signature
+
+```ts
+function lookAt2D<TOut>(
+   v, 
+   target, 
+   out
+): TOut;
+```
+
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-30"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `target` | [`Vec2DLike`](#vec2dlike) | Target direction vector. |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### lookAt3D()
 
+#### Call Signature
+
 ```ts
-function lookAt3D(
-   xyz1, 
-   xyz2, 
-   m1?, 
-   m2?
-): ArrayVector3D;
+function lookAt3D(v, target): Vec3;
 ```
 
-Creates a vector pointing from the first vector to the second vector, maintaining the magnitude of the first vector.
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` (source direction) |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` (target direction) |
-| `m1?` | `number` | Optional current magnitude of the first vector (default: `magnitude3D(xyz1)`) |
-| `m2?` | `number` | Optional current magnitude of the second vector (default: `magnitude3D(xyz2)`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `target` | [`Vec3DLike`](#vec3dlike) | Target direction vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The look-at vector
+A new `Vec3` pointing towards `target` with the magnitude of `v`.
+
+#### Call Signature
+
+```ts
+function lookAt3D<TOut>(
+   v, 
+   target, 
+   out
+): TOut;
+```
+
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-31"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `target` | [`Vec3DLike`](#vec3dlike) | Target direction vector. |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### lookAt4D()
 
+#### Call Signature
+
 ```ts
-function lookAt4D(
-   xyzw1, 
-   xyzw2, 
-   m1?, 
-   m2?
-): ArrayVector4D;
+function lookAt4D(v, target): Vec4;
 ```
 
-Makes a 4DArrayVector point towards another vector.
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` (target to look at) |
-| `m1?` | `number` | Optional current magnitude of the first vector (default: `magnitude4D(xyzw1)`) |
-| `m2?` | `number` | Optional current magnitude of the second vector (default: `magnitude4D(xyzw2)`) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `target` | [`Vec4DLike`](#vec4dlike) | Target direction vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-Vector pointing at the target with the magnitude of xyzw1
+A new `Vec4` pointing towards `target` with the magnitude of `v`.
+
+#### Call Signature
+
+```ts
+function lookAt4D<TOut>(
+   v, 
+   target, 
+   out
+): TOut;
+```
+
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-32"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `target` | [`Vec4DLike`](#vec4dlike) | Target direction vector. |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### magnitude2D()
 
 ```ts
-function magnitude2D(xy): number;
+function magnitude2D(v): number;
 ```
 
-Calculates the magnitude of a 2DArrayVector.
+Calculates the magnitude (length) of a 2D vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Magnitude of the vector
+Magnitude of the vector.
 
 ***
 
 ### magnitude3D()
 
 ```ts
-function magnitude3D(xyz): number;
+function magnitude3D(v): number;
 ```
 
-Calculates the magnitude of a 3DArrayVector.
+Calculates the magnitude (length) of a 3D vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Magnitude of the vector
+Magnitude of the vector.
 
 ***
 
 ### magnitude4D()
 
 ```ts
-function magnitude4D(xyzw): number;
+function magnitude4D(v): number;
 ```
 
-Calculates the magnitude (length) of a 4DArrayVector.
+Calculates the magnitude (length) of a 4D vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-The magnitude
+Magnitude of the vector.
 
 ***
 
 ### magnitudeSq2D()
 
 ```ts
-function magnitudeSq2D(xy): number;
+function magnitudeSq2D(v): number;
 ```
 
-Calculate the squared magnitude of a 2DArrayVector.
+Calculates the squared magnitude of a 2D vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Squared magnitude
+Squared magnitude of the vector.
 
 ***
 
 ### magnitudeSq3D()
 
 ```ts
-function magnitudeSq3D(xyz): number;
+function magnitudeSq3D(v): number;
 ```
 
-Calculate the squared magnitude of a 3DArrayVector.
+Calculates the squared magnitude of a 3D vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-Squared magnitude
+Squared magnitude of the vector.
 
 ***
 
 ### magnitudeSq4D()
 
 ```ts
-function magnitudeSq4D(xyzw): number;
+function magnitudeSq4D(v): number;
 ```
 
-Calculates the squared magnitude of a 4DArrayVector.
-Faster than magnitude for comparisons.
+Calculates the squared magnitude of a 4D vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
 #### Returns
 
 `number`
 
-The squared magnitude
+Squared magnitude of the vector.
 
 ***
 
 ### multiply2D()
 
+#### Call Signature
+
 ```ts
-function multiply2D(xy1, xy2): ArrayVector2D;
+function multiply2D(a, b): Vec2;
 ```
 
-Multiplies one 2DArrayVector with another component-wise.
+Multiplies two 2D vectors component-wise (`a * b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The multiplied vector
+A new `Vec2` containing the component-wise product.
+
+#### Call Signature
+
+```ts
+function multiply2D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Multiplies two 2D vectors component-wise (`a * b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-33"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the product. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### multiply3D()
 
+#### Call Signature
+
 ```ts
-function multiply3D(xyz1, xyz2): ArrayVector3D;
+function multiply3D(a, b): Vec3;
 ```
 
-Multiplies one 3DArrayVector with another component-wise.
+Multiplies two 3D vectors component-wise (`a * b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The multiplied value
+A new `Vec3` containing the component-wise product.
+
+#### Call Signature
+
+```ts
+function multiply3D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Multiplies two 3D vectors component-wise (`a * b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-34"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the product. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### multiply4D()
 
+#### Call Signature
+
 ```ts
-function multiply4D(xyzw1, xyzw2): ArrayVector4D;
+function multiply4D(a, b): Vec4;
 ```
 
-Multiplies two 4D vectors component-wise.
+Multiplies two 4D vectors component-wise (`a * b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The multiplied vector
+A new `Vec4` containing the component-wise product.
+
+#### Call Signature
+
+```ts
+function multiply4D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Multiplies two 4D vectors component-wise (`a * b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-35"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the product. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### negate2D()
 
+#### Call Signature
+
 ```ts
-function negate2D(xy): ArrayVector2D;
+function negate2D(v): Vec2;
 ```
 
-Negates a 2DArrayVector.
+Negates a 2D vector (`-v`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The negated vector
+A new `Vec2` containing the negated vector.
+
+#### Call Signature
+
+```ts
+function negate2D<TOut>(v, out): TOut;
+```
+
+Negates a 2D vector (`-v`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-36"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the negated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### negate3D()
 
+#### Call Signature
+
 ```ts
-function negate3D(xyz): ArrayVector3D;
+function negate3D(v): Vec3;
 ```
 
-Negates a 3DArrayVector.
+Negates a 3D vector (`-v`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The negated vector
+A new `Vec3` containing the negated vector.
+
+#### Call Signature
+
+```ts
+function negate3D<TOut>(v, out): TOut;
+```
+
+Negates a 3D vector (`-v`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-37"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the negated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### negate4D()
 
+#### Call Signature
+
 ```ts
-function negate4D(xyzw): ArrayVector4D;
+function negate4D(v): Vec4;
 ```
 
-Negates a 4DArrayVector.
+Negates a 4D vector (`-v`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The negated vector
+A new `Vec4` containing the negated vector.
+
+#### Call Signature
+
+```ts
+function negate4D<TOut>(v, out): TOut;
+```
+
+Negates a 4D vector (`-v`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-38"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the negated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### normalize2D()
 
+#### Call Signature
+
 ```ts
-function normalize2D(xy, m?): ArrayVector2D;
+function normalize2D(v): Vec2;
 ```
 
-Normalize a 2DArrayVector.
+Normalizes a 2D vector to unit length (returns `(0, 0)` for a zero vector).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
-| `m?` | `number` | Optional current magnitude (default: `magnitude2D(xy)`) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The normalized vector
+A new `Vec2` containing the normalized vector.
+
+#### Call Signature
+
+```ts
+function normalize2D<TOut>(v, out): TOut;
+```
+
+Normalizes a 2D vector to unit length and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-39"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the normalized vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### normalize3D()
 
+#### Call Signature
+
 ```ts
-function normalize3D(xyz, m?): ArrayVector3D;
+function normalize3D(v): Vec3;
 ```
 
-Normalize a 3DArrayVector.
+Normalizes a 3D vector to unit length (returns `(0, 0, 0)` for a zero vector).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `m?` | `number` | Optional current magnitude (default: `magnitude3D(xyz)`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The normalized vector
+A new `Vec3` containing the normalized vector.
+
+#### Call Signature
+
+```ts
+function normalize3D<TOut>(v, out): TOut;
+```
+
+Normalizes a 3D vector to unit length and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-40"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the normalized vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### normalize4D()
 
+#### Call Signature
+
 ```ts
-function normalize4D(xyzw, m?): ArrayVector4D;
+function normalize4D(v): Vec4;
 ```
 
-Normalizes a 4DArrayVector to unit length.
+Normalizes a 4D vector to unit length (returns `(0, 0, 0, 0)` for a zero vector).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
-| `m?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw)`) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The normalized vector
+A new `Vec4` containing the normalized vector.
+
+#### Call Signature
+
+```ts
+function normalize4D<TOut>(v, out): TOut;
+```
+
+Normalizes a 4D vector to unit length and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-41"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the normalized vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### one2D()
 
+#### Call Signature
+
 ```ts
-function one2D(): ArrayVector2D;
+function one2D(): Vec2;
 ```
 
-Creates a 2DArrayVector with all components set to 1.0.
+Creates a 2D vector with all components set to `1`.
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Vector `[1, 1]`
+A new `Vec2` initialized to `(1, 1)`.
+
+#### Call Signature
+
+```ts
+function one2D<TOut>(out): TOut;
+```
+
+Sets all components of `out` to `1`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-42"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `out` | `TOut` | Target vector to fill with `1`. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### one3D()
 
+#### Call Signature
+
 ```ts
-function one3D(): ArrayVector3D;
+function one3D(): Vec3;
 ```
 
-Creates a 3DArrayVector with all components to to 1.0.
+Creates a 3D vector with all components set to `1`.
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-Vector `[1, 1, 1]`
+A new `Vec3` initialized to `(1, 1, 1)`.
+
+#### Call Signature
+
+```ts
+function one3D<TOut>(out): TOut;
+```
+
+Sets all components of `out` to `1`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-43"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `out` | `TOut` | Target vector to fill with `1`. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### one4D()
 
+#### Call Signature
+
 ```ts
-function one4D(): ArrayVector4D;
+function one4D(): Vec4;
 ```
 
-Creates a 4DArrayVector with all components set to 1.
+Creates a 4D vector with all components set to `1`.
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-A vector `[1, 1, 1, 1]`
+A new `Vec4` initialized to `(1, 1, 1, 1)`.
+
+#### Call Signature
+
+```ts
+function one4D<TOut>(out): TOut;
+```
+
+Sets all components of `out` to `1`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-44"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `out` | `TOut` | Target vector to fill with `1`. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### project2D()
 
+#### Call Signature
+
 ```ts
-function project2D(
-   xy1, 
-   xy2, 
-   m1?, 
-   m2?
-): ArrayVector2D;
+function project2D(a, b): Vec2;
 ```
 
-Projects one 2DArrayVector onto another.
+Projects vector `a` onto vector `b`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | Vector to project |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Vector to project onto |
-| `m1?` | `number` | Optional magnitude of the first vector (default: `magnitude2D(xy1)`) |
-| `m2?` | `number` | Optional magnitude of the second vector (default: `magnitude2D(xy2)`) |
+| `a` | [`Vec2DLike`](#vec2dlike) | Vector to project. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Vector to project onto. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The projected vector
+A new `Vec2` containing the projected vector.
+
+#### Call Signature
+
+```ts
+function project2D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Projects vector `a` onto vector `b` and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-45"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec2DLike`](#vec2dlike) | Vector to project. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Vector to project onto. |
+| `out` | `TOut` | Target vector to receive the projected vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### project3D()
 
+#### Call Signature
+
 ```ts
-function project3D(
-   xyz1, 
-   xyz2, 
-   m1?, 
-   m2?
-): ArrayVector3D;
+function project3D(a, b): Vec3;
 ```
 
-Projects one 3DArrayVector onto the second.
+Projects vector `a` onto vector `b`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | Vector to project |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Vector to project onto |
-| `m1?` | `number` | Optional magnitude of the vector to project (default: `magnitude3D(xyz1)`) |
-| `m2?` | `number` | Optional magnitude of the vector to project onto (default: `magnitude3D(xyz2)`) |
+| `a` | [`Vec3DLike`](#vec3dlike) | Vector to project. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Vector to project onto. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The projected vector
+A new `Vec3` containing the projected vector.
+
+#### Call Signature
+
+```ts
+function project3D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Projects vector `a` onto vector `b` and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-46"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | Vector to project. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Vector to project onto. |
+| `out` | `TOut` | Target vector to receive the projected vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### project4D()
 
+#### Call Signature
+
 ```ts
-function project4D(
-   xyzw1, 
-   xyzw2, 
-   m1?, 
-   m2?
-): ArrayVector4D;
+function project4D(a, b): Vec4;
 ```
 
-Projects one 4DArrayVector onto another.
+Projects vector `a` onto vector `b`.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` to project onto |
-| `m1?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw1)`) |
-| `m2?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw2)`) |
+| `a` | [`Vec4DLike`](#vec4dlike) | Vector to project. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Vector to project onto. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The projected vector
+A new `Vec4` containing the projected vector.
+
+#### Call Signature
+
+```ts
+function project4D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Projects vector `a` onto vector `b` and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-47"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec4DLike`](#vec4dlike) | Vector to project. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Vector to project onto. |
+| `out` | `TOut` | Target vector to receive the projected vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### random2D()
 
+#### Call Signature
+
 ```ts
-function random2D(random?): ArrayVector2D;
+function random2D(random?): Vec2;
 ```
 
-Creates a random unit 2DArrayVector.
+Creates a random unit 2D vector.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1 (default: `Math.random`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `random?` | () => `number` | Random number generator returning values in `[0, 1)` (default: `Math.random`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Random unit vector
+A new unit `Vec2`.
+
+#### Call Signature
+
+```ts
+function random2D<TOut>(random, out): TOut;
+```
+
+Writes a random unit 2D vector into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-48"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `random` | (() => `number`) \| `undefined` | Random number generator returning values in `[0, 1)` (defaults to `Math.random` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the random unit vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### random3D()
 
+#### Call Signature
+
 ```ts
-function random3D(random?): ArrayVector3D;
+function random3D(random?): Vec3;
 ```
 
-Creates a random unit 3DArrayVector.
+Creates a random unit 3D vector uniformly distributed on the unit sphere.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1 (default: `Math.random`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `random?` | () => `number` | Random number generator returning values in `[0, 1)` (default: `Math.random`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-Random unit vector
+A new unit `Vec3`.
+
+#### Call Signature
+
+```ts
+function random3D<TOut>(random, out): TOut;
+```
+
+Writes a random unit 3D vector into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-49"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `random` | (() => `number`) \| `undefined` | Random number generator returning values in `[0, 1)` (defaults to `Math.random` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the random unit vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### random4D()
 
+#### Call Signature
+
 ```ts
-function random4D(random?): ArrayVector4D;
+function random4D(random?): Vec4;
 ```
 
-Creates a random unit 4DArrayVector.
+Creates a random unit 4D vector uniformly distributed on the 3-sphere.
 
-#### Parameters
+##### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `random?` | () => `number` | `Math.random` | A function that returns a random number between 0 and 1 (default: `Math.random`) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `random?` | () => `number` | Random number generator returning values in `(0, 1)` (default: `Math.random`). |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-A random unit vector
+A new unit `Vec4`.
+
+#### Call Signature
+
+```ts
+function random4D<TOut>(random, out): TOut;
+```
+
+Writes a random unit 4D vector into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-50"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `random` | (() => `number`) \| `undefined` | Random number generator returning values in `(0, 1)` (defaults to `Math.random` when `undefined`). |
+| `out` | `TOut` | Target vector to receive the random unit vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### reflect2D()
 
+#### Call Signature
+
 ```ts
-function reflect2D(xy, normal): ArrayVector2D;
+function reflect2D(v, normal): Vec2;
 ```
 
-Reflects the vector across a normal vector.
-The normal vector should be normalized (unit length).
+Reflects a 2D vector across a normalized `normal` vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` to reflect |
-| `normal` | [`ArrayVector2D`](#arrayvector2d) | Normal vector to reflect across (must be normalized) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Vector to reflect. |
+| `normal` | [`Vec2DLike`](#vec2dlike) | Normalized normal vector to reflect across. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The reflected vector
+A new `Vec2` containing the reflected vector.
+
+#### Call Signature
+
+```ts
+function reflect2D<TOut>(
+   v, 
+   normal, 
+   out
+): TOut;
+```
+
+Reflects a 2D vector across a normalized `normal` vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-51"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Vector to reflect. |
+| `normal` | [`Vec2DLike`](#vec2dlike) | Normalized normal vector to reflect across. |
+| `out` | `TOut` | Target vector to receive the reflected vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### reflect3D()
 
+#### Call Signature
+
 ```ts
-function reflect3D(xyz, normal): ArrayVector3D;
+function reflect3D(v, normal): Vec3;
 ```
 
-Reflects a vector across a normal vector.
-The normal vector should be normalized (unit length).
+Reflects a 3D vector across a normalized `normal` vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` to reflect |
-| `normal` | [`ArrayVector3D`](#arrayvector3d) | Normal vector to reflect across (must be normalized) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Vector to reflect. |
+| `normal` | [`Vec3DLike`](#vec3dlike) | Normalized normal vector to reflect across. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The reflected vector
+A new `Vec3` containing the reflected vector.
+
+#### Call Signature
+
+```ts
+function reflect3D<TOut>(
+   v, 
+   normal, 
+   out
+): TOut;
+```
+
+Reflects a 3D vector across a normalized `normal` vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-52"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Vector to reflect. |
+| `normal` | [`Vec3DLike`](#vec3dlike) | Normalized normal vector to reflect across. |
+| `out` | `TOut` | Target vector to receive the reflected vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### reflect4D()
 
+#### Call Signature
+
 ```ts
-function reflect4D(xyzw, normal): ArrayVector4D;
+function reflect4D(v, normal): Vec4;
 ```
 
-Reflects a 4DArrayVector across a normal vector.
-The normal vector should be normalized (unit length).
+Reflects a 4D vector across a normalized `normal` vector.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
-| `normal` | [`ArrayVector4D`](#arrayvector4d) | Normal vector (must be normalized) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Vector to reflect. |
+| `normal` | [`Vec4DLike`](#vec4dlike) | Normalized normal vector to reflect across. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The reflected vector
+A new `Vec4` containing the reflected vector.
+
+#### Call Signature
+
+```ts
+function reflect4D<TOut>(
+   v, 
+   normal, 
+   out
+): TOut;
+```
+
+Reflects a 4D vector across a normalized `normal` vector and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-53"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Vector to reflect. |
+| `normal` | [`Vec4DLike`](#vec4dlike) | Normalized normal vector to reflect across. |
+| `out` | `TOut` | Target vector to receive the reflected vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### rotate2D()
 
+#### Call Signature
+
 ```ts
-function rotate2D(
-   xy, 
-   phi, 
-   axis?
-): ArrayVector2D;
+function rotate2D(v, phi): Vec2;
 ```
 
-Rotates a 2D point around an arbitrary axis point
+Rotates a 2D vector counter-clockwise around the origin by `phi` radians.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Point to rotate |
-| `phi` | `number` | Rotation angle in radians |
-| `axis?` | [`ArrayVector2D`](#arrayvector2d) | Rotation axis point (default: `[0, 0]`) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The rotated vector
+A new `Vec2` containing the rotated vector.
+
+#### Call Signature
+
+```ts
+function rotate2D<TOut>(
+   v, 
+   phi, 
+   out
+): TOut;
+```
+
+Rotates a 2D vector counter-clockwise around the origin by `phi` radians and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-54"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
+| `out` | `TOut` | Target vector to receive the rotated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### rotateAround2D()
+
+#### Call Signature
+
+```ts
+function rotateAround2D(
+   v, 
+   phi, 
+   axis
+): Vec2;
+```
+
+Rotates a 2D point counter-clockwise around an arbitrary `axis` point by `phi` radians.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec2DLike`](#vec2dlike) | Pivot point to rotate around. |
+
+##### Returns
+
+[`Vec2`](#vec2)
+
+A new `Vec2` containing the rotated point.
+
+#### Call Signature
+
+```ts
+function rotateAround2D<TOut>(
+   v, 
+   phi, 
+   axis, 
+   out
+): TOut;
+```
+
+Rotates a 2D point counter-clockwise around an arbitrary `axis` point by `phi` radians, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-55"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec2DLike`](#vec2dlike) | Pivot point to rotate around. |
+| `out` | `TOut` | Target vector to receive the rotated point. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### rotateX3D()
 
+#### Call Signature
+
 ```ts
-function rotateX3D(
-   xyz, 
-   phi, 
-   axis?
-): ArrayVector3D;
+function rotateX3D(v, phi): Vec3;
 ```
 
-Rotates a 3DArrayVector around the x-axis.
+Rotates a 3D vector around the x-axis by `phi` radians.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `phi` | `number` | Angle of rotation in radians |
-| `axis?` | [`ArrayVector3D`](#arrayvector3d) | Rotation axis point (default: `[0, 0, 0]`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The rotated vector
+A new `Vec3` containing the rotated vector.
+
+#### Call Signature
+
+```ts
+function rotateX3D<TOut>(
+   v, 
+   phi, 
+   out
+): TOut;
+```
+
+Rotates a 3D vector around the x-axis by `phi` radians and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-56"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
+| `out` | `TOut` | Target vector to receive the rotated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### rotateXAround3D()
+
+#### Call Signature
+
+```ts
+function rotateXAround3D(
+   v, 
+   phi, 
+   axis
+): Vec3;
+```
+
+Rotates a 3D point around an axis parallel to the x-axis passing through `axis` by `phi` radians.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec3DLike`](#vec3dlike) | Pivot point to rotate around. |
+
+##### Returns
+
+[`Vec3`](#vec3)
+
+A new `Vec3` containing the rotated point.
+
+#### Call Signature
+
+```ts
+function rotateXAround3D<TOut>(
+   v, 
+   phi, 
+   axis, 
+   out
+): TOut;
+```
+
+Rotates a 3D point around an axis parallel to the x-axis passing through `axis` by `phi` radians, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-57"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec3DLike`](#vec3dlike) | Pivot point to rotate around. |
+| `out` | `TOut` | Target vector to receive the rotated point. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### rotateY3D()
 
+#### Call Signature
+
 ```ts
-function rotateY3D(
-   xyz, 
-   phi, 
-   axis?
-): ArrayVector3D;
+function rotateY3D(v, phi): Vec3;
 ```
 
-Rotates a 3DArrayVector around the y-axis.
+Rotates a 3D vector around the y-axis by `phi` radians.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `phi` | `number` | Angle of rotation in radians |
-| `axis?` | [`ArrayVector3D`](#arrayvector3d) | Rotation axis point (default: `[0, 0, 0]`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The rotated vector
+A new `Vec3` containing the rotated vector.
+
+#### Call Signature
+
+```ts
+function rotateY3D<TOut>(
+   v, 
+   phi, 
+   out
+): TOut;
+```
+
+Rotates a 3D vector around the y-axis by `phi` radians and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-58"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
+| `out` | `TOut` | Target vector to receive the rotated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### rotateYAround3D()
+
+#### Call Signature
+
+```ts
+function rotateYAround3D(
+   v, 
+   phi, 
+   axis
+): Vec3;
+```
+
+Rotates a 3D point around an axis parallel to the y-axis passing through `axis` by `phi` radians.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec3DLike`](#vec3dlike) | Pivot point to rotate around. |
+
+##### Returns
+
+[`Vec3`](#vec3)
+
+A new `Vec3` containing the rotated point.
+
+#### Call Signature
+
+```ts
+function rotateYAround3D<TOut>(
+   v, 
+   phi, 
+   axis, 
+   out
+): TOut;
+```
+
+Rotates a 3D point around an axis parallel to the y-axis passing through `axis` by `phi` radians, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-59"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec3DLike`](#vec3dlike) | Pivot point to rotate around. |
+| `out` | `TOut` | Target vector to receive the rotated point. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### rotateZ3D()
 
+#### Call Signature
+
 ```ts
-function rotateZ3D(
-   xyz, 
-   phi, 
-   axis?
-): ArrayVector3D;
+function rotateZ3D(v, phi): Vec3;
 ```
 
-Rotates a 3DArrayVector around the z-axis.
+Rotates a 3D vector around the z-axis by `phi` radians.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `phi` | `number` | Angle of rotation in radians |
-| `axis?` | [`ArrayVector3D`](#arrayvector3d) | Rotation axis point (default: `[0, 0, 0]`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The rotated vector
+A new `Vec3` containing the rotated vector.
+
+#### Call Signature
+
+```ts
+function rotateZ3D<TOut>(
+   v, 
+   phi, 
+   out
+): TOut;
+```
+
+Rotates a 3D vector around the z-axis by `phi` radians and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-60"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `phi` | `number` | Rotation angle in radians. |
+| `out` | `TOut` | Target vector to receive the rotated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### rotateZAround3D()
+
+#### Call Signature
+
+```ts
+function rotateZAround3D(
+   v, 
+   phi, 
+   axis
+): Vec3;
+```
+
+Rotates a 3D point around an axis parallel to the z-axis passing through `axis` by `phi` radians.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec3DLike`](#vec3dlike) | Pivot point to rotate around. |
+
+##### Returns
+
+[`Vec3`](#vec3)
+
+A new `Vec3` containing the rotated point.
+
+#### Call Signature
+
+```ts
+function rotateZAround3D<TOut>(
+   v, 
+   phi, 
+   axis, 
+   out
+): TOut;
+```
+
+Rotates a 3D point around an axis parallel to the z-axis passing through `axis` by `phi` radians, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-61"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Point to rotate. |
+| `phi` | `number` | Rotation angle in radians. |
+| `axis` | [`Vec3DLike`](#vec3dlike) | Pivot point to rotate around. |
+| `out` | `TOut` | Target vector to receive the rotated point. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### scale2D()
+
+#### Call Signature
+
+```ts
+function scale2D(v, scalar): Vec2;
+```
+
+Scales a 2D vector by a scalar value.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `scalar` | `number` | Scalar multiplier. |
+
+##### Returns
+
+[`Vec2`](#vec2)
+
+A new `Vec2` containing the scaled vector.
+
+#### Call Signature
+
+```ts
+function scale2D<TOut>(
+   v, 
+   scalar, 
+   out
+): TOut;
+```
+
+Scales a 2D vector by a scalar value and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-62"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `scalar` | `number` | Scalar multiplier. |
+| `out` | `TOut` | Target vector to receive the scaled vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### scale3D()
+
+#### Call Signature
+
+```ts
+function scale3D(v, scalar): Vec3;
+```
+
+Scales a 3D vector by a scalar value.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `scalar` | `number` | Scalar multiplier. |
+
+##### Returns
+
+[`Vec3`](#vec3)
+
+A new `Vec3` containing the scaled vector.
+
+#### Call Signature
+
+```ts
+function scale3D<TOut>(
+   v, 
+   scalar, 
+   out
+): TOut;
+```
+
+Scales a 3D vector by a scalar value and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-63"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `scalar` | `number` | Scalar multiplier. |
+| `out` | `TOut` | Target vector to receive the scaled vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### scale4D()
+
+#### Call Signature
+
+```ts
+function scale4D(v, scalar): Vec4;
+```
+
+Scales a 4D vector by a scalar value.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `scalar` | `number` | Scalar multiplier. |
+
+##### Returns
+
+[`Vec4`](#vec4)
+
+A new `Vec4` containing the scaled vector.
+
+#### Call Signature
+
+```ts
+function scale4D<TOut>(
+   v, 
+   scalar, 
+   out
+): TOut;
+```
+
+Scales a 4D vector by a scalar value and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-64"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `scalar` | `number` | Scalar multiplier. |
+| `out` | `TOut` | Target vector to receive the scaled vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### setMagnitude2D()
 
+#### Call Signature
+
 ```ts
-function setMagnitude2D(
-   xy, 
-   newMag, 
-   m?
-): ArrayVector2D;
+function setMagnitude2D(v, newMag): Vec2;
 ```
 
-Sets the magnitude (length) of a 2DArrayVector, maintaining its direction.
+Sets the magnitude (length) of a 2D vector while maintaining its direction.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy` | [`ArrayVector2D`](#arrayvector2d) | Vector as `[x, y]` |
-| `newMag` | `number` | New magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude2D(xy)`) |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `newMag` | `number` | Target magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The adjusted vector
+A new `Vec2` with the adjusted magnitude.
+
+#### Call Signature
+
+```ts
+function setMagnitude2D<TOut>(
+   v, 
+   newMag, 
+   out
+): TOut;
+```
+
+Sets the magnitude (length) of a 2D vector while maintaining its direction, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-65"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `newMag` | `number` | Target magnitude. |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### setMagnitude3D()
 
+#### Call Signature
+
 ```ts
-function setMagnitude3D(
-   xyz, 
-   newMagnitude, 
-   m?
-): ArrayVector3D;
+function setMagnitude3D(v, newMag): Vec3;
 ```
 
-Sets the magnitude (length) of a 3DArrayVector, maintaining its direction.
+Sets the magnitude (length) of a 3D vector while maintaining its direction.
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz` | [`ArrayVector3D`](#arrayvector3d) | Vector as `[x, y, z]` |
-| `newMagnitude` | `number` | New magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude3D(xyz)`) |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `newMag` | `number` | Target magnitude. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The adjusted vector
+A new `Vec3` with the adjusted magnitude.
+
+#### Call Signature
+
+```ts
+function setMagnitude3D<TOut>(
+   v, 
+   newMag, 
+   out
+): TOut;
+```
+
+Sets the magnitude (length) of a 3D vector while maintaining its direction, writing into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-66"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec3DLike`](#vec3dlike) | Input vector. |
+| `newMag` | `number` | Target magnitude. |
+| `out` | `TOut` | Target vector to receive the result. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### setMagnitude4D()
 
+#### Call Signature
+
 ```ts
-function setMagnitude4D(
-   xyzw, 
+function setMagnitude4D(v, newMag): Vec4;
+```
+
+Sets the magnitude (length) of a 4D vector while maintaining its direction.
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `newMag` | `number` | Target magnitude. |
+
+##### Returns
+
+[`Vec4`](#vec4)
+
+A new `Vec4` with the adjusted magnitude.
+
+#### Call Signature
+
+```ts
+function setMagnitude4D<TOut>(
+   v, 
    newMag, 
-   m?
-): ArrayVector4D;
+   out
+): TOut;
 ```
 
-Sets the magnitude of a 4DArrayVector while maintaining its direction.
+Sets the magnitude (length) of a 4D vector while maintaining its direction, writing into `out`.
 
-#### Parameters
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-67"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw` | [`ArrayVector4D`](#arrayvector4d) | Vector as `[x, y, z, w]` |
-| `newMag` | `number` | The new magnitude |
-| `m?` | `number` | Optional current magnitude (default: `magnitude4D(xyzw)`) |
+| `v` | [`Vec4DLike`](#vec4dlike) | Input vector. |
+| `newMag` | `number` | Target magnitude. |
+| `out` | `TOut` | Target vector to receive the result. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+`TOut`
 
-Vector with the new magnitude
-
-***
-
-### slerp()
-
-```ts
-function slerp(
-   from, 
-   to, 
-   t
-): number;
-```
-
-Spherical linear interpolation for angles (in radians).
-Handles wrapping around 2π correctly.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `from` | `number` | Start angle in radians |
-| `to` | `number` | End angle in radians |
-| `t` | `number` | Interpolation factor (0-1) |
-
-#### Returns
-
-`number`
-
-Interpolated angle
-
-***
-
-### slerpDegrees()
-
-```ts
-function slerpDegrees(
-   from, 
-   to, 
-   t
-): number;
-```
-
-Spherical linear interpolation for angles (in degrees).
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `from` | `number` | Start angle in degrees |
-| `to` | `number` | End angle in degrees |
-| `t` | `number` | Interpolation factor (0-1) |
-
-#### Returns
-
-`number`
-
-Interpolated angle
+The `out` vector.
 
 ***
 
 ### subtract2D()
 
+#### Call Signature
+
 ```ts
-function subtract2D(xy1, xy2): ArrayVector2D;
+function subtract2D(a, b): Vec2;
 ```
 
-Subtracts a 2DArrayVector from another.
+Subtracts vector `b` from vector `a` (`a - b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xy1` | [`ArrayVector2D`](#arrayvector2d) | First vector as `[x, y]` |
-| `xy2` | [`ArrayVector2D`](#arrayvector2d) | Second vector as `[x, y]` |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-The difference between vectors
+A new `Vec2` containing the difference.
+
+#### Call Signature
+
+```ts
+function subtract2D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Subtracts vector `b` from vector `a` (`a - b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-68"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec2DLike`](#vec2dlike) | First vector. |
+| `b` | [`Vec2DLike`](#vec2dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the difference. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### subtract3D()
 
+#### Call Signature
+
 ```ts
-function subtract3D(xyz1, xyz2): ArrayVector3D;
+function subtract3D(a, b): Vec3;
 ```
 
-Subtracts a 3DArrayVector from another.
+Subtracts vector `b` from vector `a` (`a - b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyz1` | [`ArrayVector3D`](#arrayvector3d) | First vector as `[x, y, z]` |
-| `xyz2` | [`ArrayVector3D`](#arrayvector3d) | Second vector as `[x, y, z]` |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-The difference between the vectors
+A new `Vec3` containing the difference.
+
+#### Call Signature
+
+```ts
+function subtract3D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Subtracts vector `b` from vector `a` (`a - b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-69"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec3DLike`](#vec3dlike) | First vector. |
+| `b` | [`Vec3DLike`](#vec3dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the difference. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### subtract4D()
 
+#### Call Signature
+
 ```ts
-function subtract4D(xyzw1, xyzw2): ArrayVector4D;
+function subtract4D(a, b): Vec4;
 ```
 
-Subtracts two 4D vectors.
+Subtracts vector `b` from vector `a` (`a - b`).
 
-#### Parameters
+##### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `xyzw1` | [`ArrayVector4D`](#arrayvector4d) | First vector as `[x, y, z, w]` |
-| `xyzw2` | [`ArrayVector4D`](#arrayvector4d) | Second vector as `[x, y, z, w]` |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-The difference of the vectors
+A new `Vec4` containing the difference.
+
+#### Call Signature
+
+```ts
+function subtract4D<TOut>(
+   a, 
+   b, 
+   out
+): TOut;
+```
+
+Subtracts vector `b` from vector `a` (`a - b`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-70"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | [`Vec4DLike`](#vec4dlike) | First vector. |
+| `b` | [`Vec4DLike`](#vec4dlike) | Second vector. |
+| `out` | `TOut` | Target vector to receive the difference. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### turnLeft2D()
+
+#### Call Signature
+
+```ts
+function turnLeft2D(v): Vec2;
+```
+
+Rotates a 2D vector 90 degrees counter-clockwise (`(-y, x)`).
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+
+##### Returns
+
+[`Vec2`](#vec2)
+
+A new `Vec2` rotated 90 degrees to the left.
+
+#### Call Signature
+
+```ts
+function turnLeft2D<TOut>(v, out): TOut;
+```
+
+Rotates a 2D vector 90 degrees counter-clockwise (`(-y, x)`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-71"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the rotated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
+
+***
+
+### turnRight2D()
+
+#### Call Signature
+
+```ts
+function turnRight2D(v): Vec2;
+```
+
+Rotates a 2D vector 90 degrees clockwise (`(y, -x)`).
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+
+##### Returns
+
+[`Vec2`](#vec2)
+
+A new `Vec2` rotated 90 degrees to the right.
+
+#### Call Signature
+
+```ts
+function turnRight2D<TOut>(v, out): TOut;
+```
+
+Rotates a 2D vector 90 degrees clockwise (`(y, -x)`) and writes the result into `out`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-72"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `v` | [`Vec2DLike`](#vec2dlike) | Input vector. |
+| `out` | `TOut` | Target vector to receive the rotated vector. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### zero2D()
 
+#### Call Signature
+
 ```ts
-function zero2D(): ArrayVector2D;
+function zero2D(): Vec2;
 ```
 
-Creates a zero 2DArrayVector.
+Creates a zero 2D vector `(0, 0)`.
 
-#### Returns
+##### Returns
 
-[`ArrayVector2D`](#arrayvector2d)
+[`Vec2`](#vec2)
 
-Vector `[0, 0]`
+A new `Vec2` initialized to `(0, 0)`.
+
+#### Call Signature
+
+```ts
+function zero2D<TOut>(out): TOut;
+```
+
+Sets `out` to the zero vector `(0, 0)`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-73"></a> `TOut` *extends* [`Vec2DLike`](#vec2dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `out` | `TOut` | Target vector to zero out. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### zero3D()
 
+#### Call Signature
+
 ```ts
-function zero3D(): ArrayVector3D;
+function zero3D(): Vec3;
 ```
 
-Creates a zero 3DArrayVector.
+Creates a zero 3D vector `(0, 0, 0)`.
 
-#### Returns
+##### Returns
 
-[`ArrayVector3D`](#arrayvector3d)
+[`Vec3`](#vec3)
 
-Vector `[0, 0, 0]`
+A new `Vec3` initialized to `(0, 0, 0)`.
+
+#### Call Signature
+
+```ts
+function zero3D<TOut>(out): TOut;
+```
+
+Sets `out` to the zero vector `(0, 0, 0)`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-74"></a> `TOut` *extends* [`Vec3DLike`](#vec3dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `out` | `TOut` | Target vector to zero out. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.
 
 ***
 
 ### zero4D()
 
+#### Call Signature
+
 ```ts
-function zero4D(): ArrayVector4D;
+function zero4D(): Vec4;
 ```
 
-Creates a zero 4DArrayVector.
+Creates a zero 4D vector `(0, 0, 0, 0)`.
 
-#### Returns
+##### Returns
 
-[`ArrayVector4D`](#arrayvector4d)
+[`Vec4`](#vec4)
 
-A zero vector `[0, 0, 0, 0]`
+A new `Vec4` initialized to `(0, 0, 0, 0)`.
+
+#### Call Signature
+
+```ts
+function zero4D<TOut>(out): TOut;
+```
+
+Sets `out` to the zero vector `(0, 0, 0, 0)`.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-tout-75"></a> `TOut` *extends* [`Vec4DLike`](#vec4dlike) |
+
+##### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `out` | `TOut` | Target vector to zero out. |
+
+##### Returns
+
+`TOut`
+
+The `out` vector.

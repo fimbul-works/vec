@@ -58,46 +58,17 @@
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
-    },
-    "./2d": {
-      "types": "./dist/esm/2d/index.d.ts",
-      "import": "./dist/esm/2d/index.js",
-      "require": "./dist/cjs/2d/index.js"
-    },
-    "./3d": {
-      "types": "./dist/esm/3d/index.d.ts",
-      "import": "./dist/esm/3d/index.js",
-      "require": "./dist/cjs/3d/index.js"
-    },
-    "./4d": {
-      "types": "./dist/esm/4d/index.d.ts",
-      "import": "./dist/esm/4d/index.js",
-      "require": "./dist/cjs/4d/index.js"
-    },
-    "./vec2": {
-      "types": "./dist/esm/vec2.d.ts",
-      "import": "./dist/esm/vec2.js",
-      "require": "./dist/cjs/vec2.js"
-    },
-    "./vec3": {
-      "types": "./dist/esm/vec3.d.ts",
-      "import": "./dist/esm/vec3.js",
-      "require": "./dist/cjs/vec3.js"
-    },
-    "./vec4": {
-      "types": "./dist/esm/vec4.d.ts",
-      "import": "./dist/esm/vec4.js",
-      "require": "./dist/cjs/vec4.js"
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.7",
+    "@biomejs/biome": "^2.6.9",
     "@fimbul-works/bundle-size": "^2.0.0",
+    "@fimbul-works/hvat": "^1.4.0",
     "tsdown": "^0.22.14",
     "tsx": "^4.23.15",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }

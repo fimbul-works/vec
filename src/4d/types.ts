@@ -1,56 +1,53 @@
-import type { ArrayVector4D } from "../array-4d/types.js";
+import { SET_4D } from "../constants.js";
 import type { XYZWObject } from "../types.js";
-import type { Vec4 } from "./vec4.js";
 
-export interface Vec4Like {
-  x: number;
-  y: number;
-  z: number;
-  w: number;
+/**
+ * 4D vector as a 4-element tuple.
+ */
+export type ArrayVector4D = [number, number, number, number];
+
+/**
+ * 4D vector backed by a floating-point TypedArray.
+ */
+export type TypedArray4D = Float32Array | Float64Array;
+
+/**
+ * Any 4D vector-like representation accepted by 4D vector operations.
+ */
+export type Vec4DLike = XYZWObject | ArrayVector4D | TypedArray4D;
+
+/**
+ * Function signature for a 4D vector operation compatible with `.apply()`.
+ */
+export type Vec4Operation<TSelf extends Vec4DLike, TArgs extends unknown[] = any[]> = (
+  v: TSelf,
+  ...args: [...TArgs, out: TSelf]
+) => Vec4DLike;
+
+/**
+ * Common interface for 4D vector container classes.
+ */
+export interface Vec4Like extends XYZWObject {
   xyzw: ArrayVector4D;
   magnitude: number;
   readonly magnitudeSq: number;
-  r: number;
-  g: number;
-  b: number;
-  a: number;
-  rgba: ArrayVector4D;
   readonly angleX: number;
   readonly angleY: number;
   readonly angleZ: number;
   readonly angleW: number;
-  add(v: Vec4Like): this;
-  subtract(v: Vec4Like): this;
-  multiply(v: Vec4Like): this;
-  divide(v: Vec4Like): this;
-  angleBetween(v: Vec4Like): number;
-  clamp(min: number, max: number): this;
-  clone(): Vec4;
-  copy(v: Vec4Like): this;
-  dot(v: Vec4Like): number;
-  reflect(normal: Vec4Like): this;
-  distance(v: Vec4Like): number;
-  distanceChebyshev(v: Vec4Like): number;
-  distanceManhattan(v: Vec4Like): number;
-  distanceMinkowski(v: Vec4Like, p: number): number;
-  distanceSq(v: Vec4Like): number;
-  isInfinite(): boolean;
-  isNaN(): boolean;
-  isZero(): boolean;
-  limitMax(max: number): this;
-  limitMin(min: number): this;
-  lookAt(v: Vec4Like): this;
-  negate(): this;
-  normalize(): this;
-  project(v: Vec4Like): this;
-  random(random?: () => number): this;
-  satisfyEquality(v: Vec4Like): boolean;
-  satisfyOpposition(v: Vec4Like): boolean;
-  equals(v: Vec4Like, epsilon?: number): boolean;
-  scale(c: number): this;
-  zero(): this;
+  apply<TArgs extends unknown[]>(
+    fn: (v: this, ...args: [...TArgs, out: this]) => Vec4DLike,
+    ...args: NoInfer<TArgs>
+  ): this;
   [Symbol.iterator](): IterableIterator<number>;
   toString(): string;
   toObject(): XYZWObject;
   toJSON(): XYZWObject;
+}
+
+/**
+ * Internal interface for containers supporting atomic 4D component assignment.
+ */
+export interface Settable4D {
+  [SET_4D](x: number, y: number, z: number, w: number): void;
 }

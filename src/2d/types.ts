@@ -1,51 +1,51 @@
-import type { ArrayVector2D } from "../array-2d/types.js";
+import { SET_2D } from "../constants.js";
 import type { XYObject } from "../types.js";
-import type { Vec2 } from "./vec2.js";
 
-export interface Vec2Like {
-  x: number;
-  y: number;
+/**
+ * 2D vector as a 2-element tuple.
+ */
+export type ArrayVector2D = [number, number];
+
+/**
+ * 2D vector backed by a floating-point TypedArray.
+ */
+export type TypedArray2D = Float32Array | Float64Array;
+
+/**
+ * Any 2D vector-like representation accepted by 2D vector operations.
+ */
+export type Vec2DLike = XYObject | ArrayVector2D | TypedArray2D;
+
+/**
+ * Function signature for a 2D vector operation compatible with `.apply()`.
+ */
+export type Vec2Operation<TSelf extends Vec2DLike, TArgs extends unknown[] = any[]> = (
+  v: TSelf,
+  ...args: [...TArgs, out: TSelf]
+) => Vec2DLike;
+
+/**
+ * Common interface for 2D vector container classes.
+ */
+export interface Vec2Like extends XYObject {
   xy: ArrayVector2D;
   magnitude: number;
   readonly magnitudeSq: number;
   angleX: number;
   angleY: number;
-  add(v: Vec2Like): this;
-  subtract(v: Vec2Like): this;
-  multiply(v: Vec2Like): this;
-  divide(v: Vec2Like): this;
-  angleBetween(v: Vec2Like): number;
-  clamp(min: number, max: number): this;
-  clone(): Vec2;
-  copy(v: Vec2Like): this;
-  distance(v: Vec2Like): number;
-  distanceChebyshev(v: Vec2Like): number;
-  distanceManhattan(v: Vec2Like): number;
-  distanceMinkowski(v: Vec2Like, p: number): number;
-  distanceSq(v: Vec2Like): number;
-  dot(v: Vec2Like): number;
-  cross(v: Vec2Like): number;
-  reflect(normal: Vec2Like): Vec2;
-  isInfinite(): boolean;
-  isNaN(): boolean;
-  isZero(): boolean;
-  limitMax(max: number): this;
-  limitMin(min: number): this;
-  lookAt(v: Vec2Like): this;
-  negate(): this;
-  normalize(): this;
-  project(v: Vec2Like): this;
-  random(random?: () => number): this;
-  rotateZ(phi: number): this;
-  satisfyEquality(v: Vec2Like): boolean;
-  satisfyOpposition(v: Vec2Like): boolean;
-  equals(v: Vec2Like, epsilon?: number): boolean;
-  scale(c: number): this;
-  turnLeft(): this;
-  turnRight(): this;
-  zero(): this;
-  [Symbol.iterator](): Iterable<number>;
+  apply<TArgs extends unknown[]>(
+    fn: (v: this, ...args: [...TArgs, out: this]) => Vec2DLike,
+    ...args: NoInfer<TArgs>
+  ): this;
+  [Symbol.iterator](): IterableIterator<number>;
   toString(): string;
   toObject(): XYObject;
   toJSON(): XYObject;
+}
+
+/**
+ * Internal interface for containers supporting atomic 2D component assignment.
+ */
+export interface Settable2D {
+  [SET_2D](x: number, y: number): void;
 }

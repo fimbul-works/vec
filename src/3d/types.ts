@@ -1,57 +1,52 @@
-import type { ArrayVector3D } from "../array-3d/index.js";
+import { SET_3D } from "../constants.js";
 import type { XYZObject } from "../types.js";
-import type { Vec3 } from "./vec3.js";
 
-export interface Vec3Like {
-  x: number;
-  y: number;
-  z: number;
+/**
+ * 3D vector as a 3-element tuple.
+ */
+export type ArrayVector3D = [number, number, number];
+
+/**
+ * 3D vector backed by a floating-point TypedArray.
+ */
+export type TypedArray3D = Float32Array | Float64Array;
+
+/**
+ * Any 3D vector-like representation accepted by 3D vector operations.
+ */
+export type Vec3DLike = XYZObject | ArrayVector3D | TypedArray3D;
+
+/**
+ * Function signature for a 3D vector operation compatible with `.apply()`.
+ */
+export type Vec3Operation<TSelf extends Vec3DLike, TArgs extends unknown[] = any[]> = (
+  v: TSelf,
+  ...args: [...TArgs, out: TSelf]
+) => Vec3DLike;
+
+/**
+ * Common interface for 3D vector container classes.
+ */
+export interface Vec3Like extends XYZObject {
   xyz: ArrayVector3D;
   magnitude: number;
   readonly magnitudeSq: number;
-  r: number;
-  g: number;
-  b: number;
-  rgb: ArrayVector3D;
   readonly angleX: number;
   readonly angleY: number;
   readonly angleZ: number;
-  add(v: Vec3Like): this;
-  subtract(v: Vec3Like): this;
-  multiply(v: Vec3Like): this;
-  divide(v: Vec3Like): this;
-  angleBetween(v: Vec3Like): number;
-  clamp(min: number, max: number): this;
-  clone(): Vec3;
-  copy(v: Vec3Like): this;
-  dot(v: Vec3Like): number;
-  cross(v: Vec3Like): this;
-  reflect(normal: Vec3Like): this;
-  distance(v: Vec3Like): number;
-  distanceChebyshev(v: Vec3Like): number;
-  distanceManhattan(v: Vec3Like): number;
-  distanceMinkowski(v: Vec3Like, p: number): number;
-  distanceSq(v: Vec3Like): number;
-  isInfinite(): boolean;
-  isNaN(): boolean;
-  isZero(): boolean;
-  limitMax(max: number): this;
-  limitMin(min: number): this;
-  lookAt(v: Vec3Like): this;
-  negate(): this;
-  normalize(): this;
-  project(v: Vec3Like): this;
-  random(random?: () => number): this;
-  rotateX(phi: number): this;
-  rotateY(phi: number): this;
-  rotateZ(phi: number): this;
-  satisfyEquality(v: Vec3Like): boolean;
-  satisfyOpposition(v: Vec3Like): boolean;
-  equals(v: Vec3Like, epsilon?: number): boolean;
-  scale(c: number): this;
-  zero(): this;
+  apply<TArgs extends unknown[]>(
+    fn: (v: this, ...args: [...TArgs, out: this]) => Vec3DLike,
+    ...args: NoInfer<TArgs>
+  ): this;
   [Symbol.iterator](): IterableIterator<number>;
   toString(): string;
   toObject(): XYZObject;
   toJSON(): XYZObject;
+}
+
+/**
+ * Internal interface for containers supporting atomic 3D component assignment.
+ */
+export interface Settable3D {
+  [SET_3D](x: number, y: number, z: number): void;
 }

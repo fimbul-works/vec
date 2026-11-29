@@ -1,12 +1,10 @@
+import type { BundleSizeOptions } from "@fimbul-works/bundle-size";
+
 export default {
   groups: [
     {
       name: "Bundles",
       include: ["bundles/bundle.js", "bundles/vector*.js"],
-    },
-    {
-      name: "Functional",
-      include: "bundles/array*d.js",
     },
     {
       name: "Base Vec Classes",
@@ -18,4 +16,5 @@ export default {
     },
   ],
   minify: true,
-};
+  json: "bundle_sizes/@date-@time.json",
+} as BundleSizeOptions;
