@@ -29,6 +29,12 @@ export type Vec2Operation<TSelf extends Vec2DLike, TArgs extends unknown[] = any
  */
 export interface Vec2Like extends XYObject {
   xy: ArrayVector2D;
+  r: number;
+  g: number;
+  rg: ArrayVector2D;
+  s: number;
+  t: number;
+  st: ArrayVector2D;
   magnitude: number;
   readonly magnitudeSq: number;
   angleX: number;

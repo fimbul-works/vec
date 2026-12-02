@@ -29,6 +29,14 @@ export type Vec3Operation<TSelf extends Vec3DLike, TArgs extends unknown[] = any
  */
 export interface Vec3Like extends XYZObject {
   xyz: ArrayVector3D;
+  r: number;
+  g: number;
+  b: number;
+  rgb: ArrayVector3D;
+  s: number;
+  t: number;
+  p: number;
+  stp: ArrayVector3D;
   magnitude: number;
   readonly magnitudeSq: number;
   readonly angleX: number;

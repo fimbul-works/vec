@@ -29,6 +29,16 @@ export type Vec4Operation<TSelf extends Vec4DLike, TArgs extends unknown[] = any
  */
 export interface Vec4Like extends XYZWObject {
   xyzw: ArrayVector4D;
+  r: number;
+  g: number;
+  b: number;
+  a: number;
+  rgba: ArrayVector4D;
+  s: number;
+  t: number;
+  p: number;
+  q: number;
+  stpq: ArrayVector4D;
   magnitude: number;
   readonly magnitudeSq: number;
   readonly angleX: number;

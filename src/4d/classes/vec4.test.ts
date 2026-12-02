@@ -3,6 +3,36 @@ import { add4D } from "../add-4d.js";
 import { Vec4 } from "./vec4.js";
 
 describe("Vec4", () => {
+  test("reads and writes color and texture coordinate aliases", () => {
+    const vec = new Vec4(1, 2, 3, 4);
+    expect([vec.r, vec.g, vec.b, vec.a]).toEqual([1, 2, 3, 4]);
+    expect([vec.s, vec.t, vec.p, vec.q]).toEqual([1, 2, 3, 4]);
+
+    vec.r = 5;
+    vec.g = 6;
+    vec.b = 7;
+    vec.a = 8;
+    expect(vec.xyzw).toEqual([5, 6, 7, 8]);
+    vec.s = 9;
+    vec.t = 10;
+    vec.p = 11;
+    vec.q = 12;
+    expect(vec.xyzw).toEqual([9, 10, 11, 12]);
+
+    const color = vec.rgba;
+    const texture = vec.stpq;
+    expect(color).toEqual([9, 10, 11, 12]);
+    expect(texture).toEqual([9, 10, 11, 12]);
+    color[0] = 0;
+    texture[1] = 0;
+    expect(vec.xyzw).toEqual([9, 10, 11, 12]);
+
+    vec.rgba = [13, 14, 15, 16];
+    expect(vec.xyzw).toEqual([13, 14, 15, 16]);
+    vec.stpq = [17, 18, 19, 20];
+    expect(vec.xyzw).toEqual([17, 18, 19, 20]);
+  });
+
   test("constructor variations", () => {
     const v0 = new Vec4();
     expect(v0.xyzw).toEqual([0, 0, 0, 0]);

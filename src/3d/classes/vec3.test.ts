@@ -3,6 +3,34 @@ import { add3D } from "../add-3d.js";
 import { Vec3 } from "./vec3.js";
 
 describe("Vec3", () => {
+  test("reads and writes color and texture coordinate aliases", () => {
+    const vec = new Vec3(1, 2, 3);
+    expect([vec.r, vec.g, vec.b]).toEqual([1, 2, 3]);
+    expect([vec.s, vec.t, vec.p]).toEqual([1, 2, 3]);
+
+    vec.r = 5;
+    vec.g = 6;
+    vec.b = 7;
+    expect(vec.xyz).toEqual([5, 6, 7]);
+    vec.s = 9;
+    vec.t = 10;
+    vec.p = 11;
+    expect(vec.xyz).toEqual([9, 10, 11]);
+
+    const color = vec.rgb;
+    const texture = vec.stp;
+    expect(color).toEqual([9, 10, 11]);
+    expect(texture).toEqual([9, 10, 11]);
+    color[0] = 0;
+    texture[1] = 0;
+    expect(vec.xyz).toEqual([9, 10, 11]);
+
+    vec.rgb = [13, 14, 15];
+    expect(vec.xyz).toEqual([13, 14, 15]);
+    vec.stp = [17, 18, 19];
+    expect(vec.xyz).toEqual([17, 18, 19]);
+  });
+
   test("constructor variations", () => {
     const v0 = new Vec3();
     expect(v0.x).toBe(0);
