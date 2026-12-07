@@ -115,7 +115,7 @@ describe("2D integration", () => {
           arrayProxyChanges += 1;
         },
       });
-      expect(arrayProxyChanges).toBe(1);
+      expect(arrayProxyChanges).toBe(0);
 
       const containers: Vec2Like[] = [new Vec2(1, 2), createCallbackProxy([1, 2]), arrayProxy];
 
@@ -148,8 +148,8 @@ describe("2D integration", () => {
         expect(v.y).toBeCloseTo(0);
       }
 
-      // 1 initial onChange + 17 mutating steps (4 no-op steps skipped) = 18
-      expect(arrayProxyChanges).toBe(18);
+      // 0 initial + 17 mutating steps (4 no-op steps skipped) = 17
+      expect(arrayProxyChanges).toBe(17);
     });
 
     test("rejects invalid .apply() calls at compile time", () => {

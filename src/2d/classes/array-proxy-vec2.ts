@@ -1,7 +1,7 @@
 import { isFn } from "@fimbul-works/hvat";
-import { PI2, SET_2D } from "../../constants.js";
-import type { ProxyArrayVectorTarget, XYObject } from "../../types.js";
-import type { ArrayVector2D, Settable2D, Vec2DLike, Vec2Like } from "../types.js";
+import { SET_2D } from "../../constants.js";
+import type { ProxyArrayVectorTarget } from "../../types.js";
+import type { ArrayVector2D, Settable2D, Vec2DLike, Vec2Like, XYObject } from "../types.js";
 
 /**
  * Configuration options for `ArrayProxyVec2`.
@@ -24,27 +24,27 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
   /**
    * Target array.
    */
-  private target: T;
+  protected target: T;
 
   /**
    * Starting offset in target array.
    */
-  private _offset: number;
+  protected start: number;
 
   /**
    * Gap between components (stride).
    */
-  private gap: number;
+  protected gap: number;
 
   /**
    * Index for the x-component.
    */
-  private ix: number = 0;
+  protected ix: number = 0;
 
   /**
    * Index for the y-component.
    */
-  private iy: number = 1;
+  protected iy: number = 1;
 
   /**
    * Callback to be invoked whenever properties change.
@@ -63,9 +63,13 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
    */
   constructor(target: T, offset: number, gap: number = 0, options: ArrayProxyVec2Options<T> = {}) {
     this.target = target;
-    this._offset = offset;
+    this.start = offset;
     this.gap = gap;
     this.bind(target, offset, gap);
+
+    if (isFn(options.onChange)) {
+      this.onChange = options.onChange;
+    }
 
     if (options.defaultValue) {
       const d = options.defaultValue;
@@ -76,10 +80,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
         this.target[this.ix] = d[0] ?? 0;
         this.target[this.iy] = d[1] ?? 0;
       }
-    }
-    if (isFn(options.onChange)) {
-      this.onChange = options.onChange;
-      this.onChange(this);
+      this.onChange?.(this);
     }
   }
 
@@ -100,7 +101,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
     if (y >= target.length) throw new Error(`Index out of bounds: ${y} >= ${target.length}`);
 
     this.target = target;
-    this._offset = offset;
+    this.start = offset;
     this.gap = gap;
     this.ix = offset;
     this.iy = y;
@@ -110,7 +111,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
    * Get the current offset in the target array.
    */
   get offset(): number {
-    return this._offset;
+    return this.start;
   }
 
   /**
@@ -183,66 +184,6 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
     this[SET_2D](xy[0] ?? 0, xy[1] ?? 0);
   }
 
-  /** Gets the red color channel alias for `x`. */
-  get r(): number {
-    return this.x;
-  }
-
-  /** Sets the red color channel alias for `x`. */
-  set r(r: number) {
-    this.x = r;
-  }
-
-  /** Gets the green color channel alias for `y`. */
-  get g(): number {
-    return this.y;
-  }
-
-  /** Sets the green color channel alias for `y`. */
-  set g(g: number) {
-    this.y = g;
-  }
-
-  /** Gets a copy of the components in `rg` order. */
-  get rg(): ArrayVector2D {
-    return this.xy;
-  }
-
-  /** Sets all components in `rg` order. */
-  set rg(rg: ArrayVector2D) {
-    this.xy = rg;
-  }
-
-  /** Gets the `s` texture coordinate alias for `x`. */
-  get s(): number {
-    return this.x;
-  }
-
-  /** Sets the `s` texture coordinate alias for `x`. */
-  set s(s: number) {
-    this.x = s;
-  }
-
-  /** Gets the `t` texture coordinate alias for `y`. */
-  get t(): number {
-    return this.y;
-  }
-
-  /** Sets the `t` texture coordinate alias for `y`. */
-  set t(t: number) {
-    this.y = t;
-  }
-
-  /** Gets a copy of the components in `st` order. */
-  get st(): ArrayVector2D {
-    return this.xy;
-  }
-
-  /** Sets all components in `st` order. */
-  set st(st: ArrayVector2D) {
-    this.xy = st;
-  }
-
   /**
    * Atomically updates both components and triggers `onChange` once if either changed.
    * @param x - The new x-component.
@@ -276,56 +217,6 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
     if (mag === 0) return;
     const f = m / mag;
     this[SET_2D](x * f, y * f);
-  }
-
-  /**
-   * Gets the squared magnitude of the vector.
-   * @returns The squared magnitude of the vector.
-   */
-  get magnitudeSq(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    return x * x + y * y;
-  }
-
-  /**
-   * Gets the angle between the vector and the positive x-axis in radians.
-   * @returns The angle in radians, always in the range `[0, 2π)`.
-   */
-  get angleX(): number {
-    const a = Math.atan2(this.target[this.iy], this.target[this.ix]);
-    return a < 0 ? a + PI2 : a;
-  }
-
-  /**
-   * Sets the angle between the vector and the positive x-axis, maintaining the vector's magnitude.
-   * @param phi - The new angle in radians.
-   */
-  set angleX(phi: number) {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const m = Math.sqrt(x * x + y * y);
-    this[SET_2D](m * Math.cos(phi), m * Math.sin(phi));
-  }
-
-  /**
-   * Gets the angle between the vector and the positive y-axis in radians.
-   * @returns The angle in radians, always in the range `[0, 2π)`.
-   */
-  get angleY(): number {
-    const a = -Math.atan2(this.target[this.ix], this.target[this.iy]);
-    return a < 0 ? a + PI2 : a;
-  }
-
-  /**
-   * Sets the angle between the vector and the positive y-axis, maintaining the vector's magnitude.
-   * @param phi - The new angle in radians.
-   */
-  set angleY(phi: number) {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const m = Math.sqrt(x * x + y * y);
-    this[SET_2D](m * -Math.sin(phi), m * Math.cos(phi));
   }
 
   /**

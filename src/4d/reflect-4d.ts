@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Reflects a 4D vector across a normalized `normal` vector.
  * @param v - Vector to reflect.
  * @param normal - Normalized normal vector to reflect across.
- * @returns A new `Vec4` containing the reflected vector.
+ * @returns A new `Vec4Like` containing the reflected vector.
  */
-export function reflect4D(v: Vec4DLike, normal: Vec4DLike): Vec4;
+export function reflect4D(v: Vec4DLike, normal: Vec4DLike): Vec4Like;
 /**
  * Reflects a 4D vector across a normalized `normal` vector and writes the result into `out`.
  * @param v - Vector to reflect.
@@ -17,7 +16,7 @@ export function reflect4D(v: Vec4DLike, normal: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function reflect4D<TOut extends Vec4DLike>(v: Vec4DLike, normal: Vec4DLike, out: TOut): TOut;
-export function reflect4D<TOut extends Vec4DLike>(v: Vec4DLike, normal: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function reflect4D<TOut extends Vec4DLike>(v: Vec4DLike, normal: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

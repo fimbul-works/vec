@@ -1,5 +1,4 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write3D } from "./utils/write-3d.js";
  * @param v - Input vector.
  * @param min - Minimum magnitude.
  * @param max - Maximum magnitude.
- * @returns A new `Vec3` containing the clamped vector.
+ * @returns A new `Vec3Like` containing the clamped vector.
  */
-export function clamp3D(v: Vec3DLike, min: number, max: number): Vec3;
+export function clamp3D(v: Vec3DLike, min: number, max: number): Vec3Like;
 /**
  * Clamps the magnitude of a 3D vector between `min` and `max` and writes the result into `out`.
  * @param v - Input vector.
@@ -19,7 +18,7 @@ export function clamp3D(v: Vec3DLike, min: number, max: number): Vec3;
  * @returns The `out` vector.
  */
 export function clamp3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, max: number, out: TOut): TOut;
-export function clamp3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, max: number, out?: TOut): Vec3 | TOut {
+export function clamp3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, max: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

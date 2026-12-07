@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Multiplies two 3D vectors component-wise (`a * b`).
  * @param a - First vector.
  * @param b - Second vector.
- * @returns A new `Vec3` containing the component-wise product.
+ * @returns A new `Vec3Like` containing the component-wise product.
  */
-export function multiply3D(a: Vec3DLike, b: Vec3DLike): Vec3;
+export function multiply3D(a: Vec3DLike, b: Vec3DLike): Vec3Like;
 /**
  * Multiplies two 3D vectors component-wise (`a * b`) and writes the result into `out`.
  * @param a - First vector.
@@ -17,7 +16,7 @@ export function multiply3D(a: Vec3DLike, b: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function multiply3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out: TOut): TOut;
-export function multiply3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function multiply3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

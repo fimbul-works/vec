@@ -1,5 +1,4 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write3D } from "./utils/write-3d.js";
  * @param v - Point to rotate.
  * @param phi - Rotation angle in radians.
  * @param axis - Pivot point to rotate around.
- * @returns A new `Vec3` containing the rotated point.
+ * @returns A new `Vec3Like` containing the rotated point.
  */
-export function rotateXAround3D(v: Vec3DLike, phi: number, axis: Vec3DLike): Vec3;
+export function rotateXAround3D(v: Vec3DLike, phi: number, axis: Vec3DLike): Vec3Like;
 /**
  * Rotates a 3D point around an axis parallel to the x-axis passing through `axis` by `phi` radians, writing into `out`.
  * @param v - Point to rotate.
@@ -24,7 +23,7 @@ export function rotateXAround3D<TOut extends Vec3DLike>(
   phi: number,
   axis: Vec3DLike,
   out?: TOut,
-): Vec3 | TOut {
+): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

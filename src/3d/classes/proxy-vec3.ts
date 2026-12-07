@@ -1,5 +1,4 @@
-import type { XYZObject } from "../../types.js";
-import type { ArrayVector3D, Vec3DLike, Vec3Like } from "../types.js";
+import type { ArrayVector3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
 
 /**
  * Proxying 3D vector backed by getter and setter callbacks.
@@ -15,12 +14,12 @@ export class ProxyVec3 implements Vec3Like {
    * @param setZ - Function to set the z-component of the vector.
    */
   constructor(
-    private getX: () => number,
-    private getY: () => number,
-    private getZ: () => number,
-    private setX: (x: number) => void,
-    private setY: (y: number) => void,
-    private setZ: (z: number) => void,
+    protected getX: () => number,
+    protected getY: () => number,
+    protected getZ: () => number,
+    protected setX: (x: number) => void,
+    protected setY: (y: number) => void,
+    protected setZ: (z: number) => void,
   ) {}
 
   /**
@@ -89,86 +88,6 @@ export class ProxyVec3 implements Vec3Like {
     this.setZ(xyz[2] ?? 0);
   }
 
-  /** Gets the red color channel alias for `x`. */
-  get r(): number {
-    return this.x;
-  }
-
-  /** Sets the red color channel alias for `x`. */
-  set r(r: number) {
-    this.x = r;
-  }
-
-  /** Gets the green color channel alias for `y`. */
-  get g(): number {
-    return this.y;
-  }
-
-  /** Sets the green color channel alias for `y`. */
-  set g(g: number) {
-    this.y = g;
-  }
-
-  /** Gets the blue color channel alias for `z`. */
-  get b(): number {
-    return this.z;
-  }
-
-  /** Sets the blue color channel alias for `z`. */
-  set b(b: number) {
-    this.z = b;
-  }
-
-  /** Gets a copy of the components in `rgb` order. */
-  get rgb(): ArrayVector3D {
-    return this.xyz;
-  }
-
-  /** Sets all components in `rgb` order. */
-  set rgb(rgb: ArrayVector3D) {
-    this.xyz = rgb;
-  }
-
-  /** Gets the `s` texture coordinate alias for `x`. */
-  get s(): number {
-    return this.x;
-  }
-
-  /** Sets the `s` texture coordinate alias for `x`. */
-  set s(s: number) {
-    this.x = s;
-  }
-
-  /** Gets the `t` texture coordinate alias for `y`. */
-  get t(): number {
-    return this.y;
-  }
-
-  /** Sets the `t` texture coordinate alias for `y`. */
-  set t(t: number) {
-    this.y = t;
-  }
-
-  /** Gets the `p` texture coordinate alias for `z`. */
-  get p(): number {
-    return this.z;
-  }
-
-  /** Sets the `p` texture coordinate alias for `z`. */
-  set p(p: number) {
-    this.z = p;
-  }
-
-  /** Gets a copy of the components in `stp` order. */
-  get stp(): ArrayVector3D {
-    return this.xyz;
-  }
-
-  /** Sets all components in `stp` order. */
-  set stp(stp: ArrayVector3D) {
-    this.xyz = stp;
-  }
-
   /**
    * Gets the magnitude (length) of the vector.
    * @returns The magnitude of the vector.
@@ -194,50 +113,6 @@ export class ProxyVec3 implements Vec3Like {
     this.setX(x * f);
     this.setY(y * f);
     this.setZ(z * f);
-  }
-
-  /**
-   * Gets the squared magnitude of the vector.
-   * @returns The squared magnitude of the vector.
-   */
-  get magnitudeSq(): number {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    return x * x + y * y + z * z;
-  }
-
-  /**
-   * Gets the angle between the vector and the positive x-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleX(): number {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    return Math.atan2(Math.sqrt(y * y + z * z), x);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive y-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleY(): number {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    return Math.atan2(Math.sqrt(z * z + x * x), y);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive z-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleZ(): number {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    return Math.atan2(Math.sqrt(x * x + y * y), z);
   }
 
   /**

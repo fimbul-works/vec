@@ -1,5 +1,4 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write3D } from "./utils/write-3d.js";
  * @param r - Radial distance in the xy-plane.
  * @param phi - Azimuthal angle in radians.
  * @param z - Height along the z-axis.
- * @returns A new `Vec3`.
+ * @returns A new `Vec3Like`.
  */
-export function fromCylindricalCoords3D(r: number, phi: number, z: number): Vec3;
+export function fromCylindricalCoords3D(r: number, phi: number, z: number): Vec3Like;
 /**
  * Writes a 3D vector computed from cylindrical coordinates `(r, phi, z)` into `out`.
  * @param r - Radial distance in the xy-plane.
@@ -24,6 +23,6 @@ export function fromCylindricalCoords3D<TOut extends Vec3DLike>(
   phi: number,
   z: number,
   out?: TOut,
-): Vec3 | TOut {
+): Vec3Like | TOut {
   return write3D(r * Math.cos(phi), r * Math.sin(phi), z, out);
 }

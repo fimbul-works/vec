@@ -1,5 +1,13 @@
 import { SET_3D } from "../constants.js";
-import type { XYZObject } from "../types.js";
+
+/**
+ * 3D vector with x, y, and z components.
+ */
+export interface XYZObject {
+  x: number;
+  y: number;
+  z: number;
+}
 
 /**
  * 3D vector as a 3-element tuple.
@@ -25,9 +33,25 @@ export type Vec3Operation<TSelf extends Vec3DLike, TArgs extends unknown[] = any
 ) => Vec3DLike;
 
 /**
- * Common interface for 3D vector container classes.
+ * Interface for 3D vector class.
  */
 export interface Vec3Like extends XYZObject {
+  xyz: ArrayVector3D;
+  magnitude: number;
+  apply<TArgs extends unknown[]>(
+    fn: (v: this, ...args: [...TArgs, out: this]) => Vec3DLike,
+    ...args: NoInfer<TArgs>
+  ): this;
+  [Symbol.iterator](): IterableIterator<number>;
+  toString(): string;
+  toObject(): XYZObject;
+  toJSON(): XYZObject;
+}
+
+/**
+ * Interface for a GLSL-style 3D vector class.
+ */
+export interface GLVec3Like extends Vec3Like {
   xyz: ArrayVector3D;
   r: number;
   g: number;
@@ -37,19 +61,6 @@ export interface Vec3Like extends XYZObject {
   t: number;
   p: number;
   stp: ArrayVector3D;
-  magnitude: number;
-  readonly magnitudeSq: number;
-  readonly angleX: number;
-  readonly angleY: number;
-  readonly angleZ: number;
-  apply<TArgs extends unknown[]>(
-    fn: (v: this, ...args: [...TArgs, out: this]) => Vec3DLike,
-    ...args: NoInfer<TArgs>
-  ): this;
-  [Symbol.iterator](): IterableIterator<number>;
-  toString(): string;
-  toObject(): XYZObject;
-  toJSON(): XYZObject;
 }
 
 /**

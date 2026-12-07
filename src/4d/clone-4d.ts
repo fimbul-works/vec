@@ -1,13 +1,12 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
- * Clones a 4D vector into a new `Vec4` instance.
+ * Clones a 4D vector into a new `Vec4Like` instance.
  * @param v - Vector to clone.
- * @returns A new `Vec4` with the same components.
+ * @returns A new `Vec4Like` with the same components.
  */
-export function clone4D(v: Vec4DLike): Vec4;
+export function clone4D(v: Vec4DLike): Vec4Like;
 /**
  * Copies the components of `v` into `out`.
  * @param v - Vector to clone.
@@ -15,7 +14,7 @@ export function clone4D(v: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function clone4D<TOut extends Vec4DLike>(v: Vec4DLike, out: TOut): TOut;
-export function clone4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function clone4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

@@ -1,5 +1,4 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
@@ -7,9 +6,9 @@ import { write2D } from "./utils/index.js";
  * @param a - Start vector (`t = 0`).
  * @param b - End vector (`t = 1`).
  * @param t - Interpolation parameter.
- * @returns A new `Vec2` containing the interpolated vector.
+ * @returns A new `Vec2Like` containing the interpolated vector.
  */
-export function lerp2D(a: Vec2DLike, b: Vec2DLike, t: number): Vec2;
+export function lerp2D(a: Vec2DLike, b: Vec2DLike, t: number): Vec2Like;
 /**
  * Performs unclamped linear interpolation between two 2D vectors and writes the result into `out`.
  * @param a - Start vector (`t = 0`).
@@ -19,7 +18,7 @@ export function lerp2D(a: Vec2DLike, b: Vec2DLike, t: number): Vec2;
  * @returns The `out` vector.
  */
 export function lerp2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, t: number, out: TOut): TOut;
-export function lerp2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, t: number, out?: TOut): Vec2 | TOut {
+export function lerp2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, t: number, out?: TOut): Vec2Like | TOut {
   let ax: number;
   let ay: number;
   let bx: number;

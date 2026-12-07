@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Limits the maximum magnitude of a 3D vector.
  * @param v - Input vector.
  * @param max - Maximum allowed magnitude.
- * @returns A new `Vec3` containing the limited vector.
+ * @returns A new `Vec3Like` containing the limited vector.
  */
-export function limitMax3D(v: Vec3DLike, max: number): Vec3;
+export function limitMax3D(v: Vec3DLike, max: number): Vec3Like;
 /**
  * Limits the maximum magnitude of a 3D vector and writes the result into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function limitMax3D(v: Vec3DLike, max: number): Vec3;
  * @returns The `out` vector.
  */
 export function limitMax3D<TOut extends Vec3DLike>(v: Vec3DLike, max: number, out: TOut): TOut;
-export function limitMax3D<TOut extends Vec3DLike>(v: Vec3DLike, max: number, out?: TOut): Vec3 | TOut {
+export function limitMax3D<TOut extends Vec3DLike>(v: Vec3DLike, max: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

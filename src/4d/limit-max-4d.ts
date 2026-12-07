@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Limits the maximum magnitude of a 4D vector.
  * @param v - Input vector.
  * @param max - Maximum allowed magnitude.
- * @returns A new `Vec4` containing the limited vector.
+ * @returns A new `Vec4Like` containing the limited vector.
  */
-export function limitMax4D(v: Vec4DLike, max: number): Vec4;
+export function limitMax4D(v: Vec4DLike, max: number): Vec4Like;
 /**
  * Limits the maximum magnitude of a 4D vector and writes the result into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function limitMax4D(v: Vec4DLike, max: number): Vec4;
  * @returns The `out` vector.
  */
 export function limitMax4D<TOut extends Vec4DLike>(v: Vec4DLike, max: number, out: TOut): TOut;
-export function limitMax4D<TOut extends Vec4DLike>(v: Vec4DLike, max: number, out?: TOut): Vec4 | TOut {
+export function limitMax4D<TOut extends Vec4DLike>(v: Vec4DLike, max: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

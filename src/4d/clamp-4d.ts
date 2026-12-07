@@ -1,5 +1,4 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write4D } from "./utils/write-4d.js";
  * @param v - Input vector.
  * @param min - Minimum magnitude.
  * @param max - Maximum magnitude.
- * @returns A new `Vec4` containing the clamped vector.
+ * @returns A new `Vec4Like` containing the clamped vector.
  */
-export function clamp4D(v: Vec4DLike, min: number, max: number): Vec4;
+export function clamp4D(v: Vec4DLike, min: number, max: number): Vec4Like;
 /**
  * Clamps the magnitude of a 4D vector between `min` and `max` and writes the result into `out`.
  * @param v - Input vector.
@@ -19,7 +18,7 @@ export function clamp4D(v: Vec4DLike, min: number, max: number): Vec4;
  * @returns The `out` vector.
  */
 export function clamp4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, max: number, out: TOut): TOut;
-export function clamp4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, max: number, out?: TOut): Vec4 | TOut {
+export function clamp4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, max: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

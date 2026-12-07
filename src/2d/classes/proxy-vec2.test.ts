@@ -26,12 +26,10 @@ describe("ProxyVec2", () => {
     expect(vec.x).toBe(3);
     expect(vec.y).toBe(4);
     expect(vec.magnitude).toBe(5);
-    expect(vec.magnitudeSq).toBe(25);
 
     backing[0] = 6;
     backing[1] = 8;
     expect(vec.magnitude).toBe(10);
-    expect(vec.magnitudeSq).toBe(100);
 
     vec.magnitude = 5;
     expect(backing[0]).toBeCloseTo(3);
@@ -40,18 +38,6 @@ describe("ProxyVec2", () => {
     const zero = createCallbackProxy([0, 0]);
     zero.vec.magnitude = 5;
     expect(zero.backing).toEqual([0, 0]);
-
-    vec.xy = [1, 0];
-    expect(backing).toEqual([1, 0]);
-    vec.angleX = Math.PI / 2;
-    expect(backing[0]).toBeCloseTo(0);
-    expect(backing[1]).toBeCloseTo(1);
-    expect(vec.angleX).toBeCloseTo(Math.PI / 2);
-
-    vec.angleY = Math.PI / 2;
-    expect(backing[0]).toBeCloseTo(-1);
-    expect(backing[1]).toBeCloseTo(0);
-    expect(vec.angleY).toBeCloseTo(Math.PI / 2);
 
     vec.xy = [2, 5];
     expect([...vec]).toEqual([2, 5]);

@@ -1,5 +1,4 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write4D } from "./utils/write-4d.js";
  * @param a - Start vector (`t = 0`).
  * @param b - End vector (`t = 1`).
  * @param t - Interpolation parameter.
- * @returns A new `Vec4` containing the interpolated vector.
+ * @returns A new `Vec4Like` containing the interpolated vector.
  */
-export function lerp4D(a: Vec4DLike, b: Vec4DLike, t: number): Vec4;
+export function lerp4D(a: Vec4DLike, b: Vec4DLike, t: number): Vec4Like;
 /**
  * Performs unclamped linear interpolation between two 4D vectors and writes the result into `out`.
  * @param a - Start vector (`t = 0`).
@@ -19,7 +18,7 @@ export function lerp4D(a: Vec4DLike, b: Vec4DLike, t: number): Vec4;
  * @returns The `out` vector.
  */
 export function lerp4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, t: number, out: TOut): TOut;
-export function lerp4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, t: number, out?: TOut): Vec4 | TOut {
+export function lerp4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, t: number, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Sets the magnitude (length) of a 4D vector while maintaining its direction.
  * @param v - Input vector.
  * @param newMag - Target magnitude.
- * @returns A new `Vec4` with the adjusted magnitude.
+ * @returns A new `Vec4Like` with the adjusted magnitude.
  */
-export function setMagnitude4D(v: Vec4DLike, newMag: number): Vec4;
+export function setMagnitude4D(v: Vec4DLike, newMag: number): Vec4Like;
 /**
  * Sets the magnitude (length) of a 4D vector while maintaining its direction, writing into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function setMagnitude4D(v: Vec4DLike, newMag: number): Vec4;
  * @returns The `out` vector.
  */
 export function setMagnitude4D<TOut extends Vec4DLike>(v: Vec4DLike, newMag: number, out: TOut): TOut;
-export function setMagnitude4D<TOut extends Vec4DLike>(v: Vec4DLike, newMag: number, out?: TOut): Vec4 | TOut {
+export function setMagnitude4D<TOut extends Vec4DLike>(v: Vec4DLike, newMag: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

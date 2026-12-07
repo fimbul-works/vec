@@ -1,13 +1,12 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
  * Rotates a 2D vector 90 degrees counter-clockwise (`(-y, x)`).
  * @param v - Input vector.
- * @returns A new `Vec2` rotated 90 degrees to the left.
+ * @returns A new `Vec2Like` rotated 90 degrees to the left.
  */
-export function turnLeft2D(v: Vec2DLike): Vec2;
+export function turnLeft2D(v: Vec2DLike): Vec2Like;
 /**
  * Rotates a 2D vector 90 degrees counter-clockwise (`(-y, x)`) and writes the result into `out`.
  * @param v - Input vector.
@@ -15,7 +14,7 @@ export function turnLeft2D(v: Vec2DLike): Vec2;
  * @returns The `out` vector.
  */
 export function turnLeft2D<TOut extends Vec2DLike>(v: Vec2DLike, out: TOut): TOut;
-export function turnLeft2D<TOut extends Vec2DLike>(v: Vec2DLike, out?: TOut): Vec2 | TOut {
+export function turnLeft2D<TOut extends Vec2DLike>(v: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;
   if ("x" in v) {

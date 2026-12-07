@@ -38,7 +38,10 @@
     "README.md",
     "LICENSE"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/esm/index.gl.js",
+    "./dist/cjs/index.gl.js"
+  ],
   "scripts": {
     "clean": "rm -rf dist",
     "clean:bundles": "rm -rf bundles",
@@ -58,13 +61,48 @@
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
+    },
+    "./gl": {
+      "types": "./dist/esm/index.gl.d.ts",
+      "import": "./dist/esm/index.gl.js",
+      "require": "./dist/cjs/index.gl.js"
+    },
+    "./2d": {
+      "types": "./dist/esm/2d/index.d.ts",
+      "import": "./dist/esm/2d/index.js",
+      "require": "./dist/cjs/2d/index.js"
+    },
+    "./2d/gl": {
+      "types": "./dist/esm/2d/index.gl.d.ts",
+      "import": "./dist/esm/2d/index.gl.js",
+      "require": "./dist/cjs/2d/index.gl.js"
+    },
+    "./3d": {
+      "types": "./dist/esm/3d/index.d.ts",
+      "import": "./dist/esm/3d/index.js",
+      "require": "./dist/cjs/3d/index.js"
+    },
+    "./3d/gl": {
+      "types": "./dist/esm/3d/index.gl.d.ts",
+      "import": "./dist/esm/3d/index.gl.js",
+      "require": "./dist/cjs/3d/index.gl.js"
+    },
+    "./4d": {
+      "types": "./dist/esm/4d/index.d.ts",
+      "import": "./dist/esm/4d/index.js",
+      "require": "./dist/cjs/4d/index.js"
+    },
+    "./4d/gl": {
+      "types": "./dist/esm/4d/index.gl.d.ts",
+      "import": "./dist/esm/4d/index.gl.js",
+      "require": "./dist/cjs/4d/index.gl.js"
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@fimbul-works/bundle-size": "^2.0.0",
     "@fimbul-works/hvat": "^1.4.0",
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.8",
     "tsx": "^4.23.15",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",

@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Scales a 3D vector by a scalar value.
  * @param v - Input vector.
  * @param scalar - Scalar multiplier.
- * @returns A new `Vec3` containing the scaled vector.
+ * @returns A new `Vec3Like` containing the scaled vector.
  */
-export function scale3D(v: Vec3DLike, scalar: number): Vec3;
+export function scale3D(v: Vec3DLike, scalar: number): Vec3Like;
 /**
  * Scales a 3D vector by a scalar value and writes the result into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function scale3D(v: Vec3DLike, scalar: number): Vec3;
  * @returns The `out` vector.
  */
 export function scale3D<TOut extends Vec3DLike>(v: Vec3DLike, scalar: number, out: TOut): TOut;
-export function scale3D<TOut extends Vec3DLike>(v: Vec3DLike, scalar: number, out?: TOut): Vec3 | TOut {
+export function scale3D<TOut extends Vec3DLike>(v: Vec3DLike, scalar: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

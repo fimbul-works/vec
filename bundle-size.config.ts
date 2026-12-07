@@ -9,10 +9,16 @@ export default {
     {
       name: "Base Vec Classes",
       include: "bundles/Vec*.js",
+      exclude: "bundles/GL*.js",
     },
     {
       name: "Proxy Vec Classes",
       include: "bundles/*Proxy*.js",
+      exclude: "bundles/GL*.js",
+    },
+    {
+      name: "GLSL Variants",
+      include: "bundles/GL*.js",
     },
   ],
   minify: true,

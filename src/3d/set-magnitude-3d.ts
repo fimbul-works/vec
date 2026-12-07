@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Sets the magnitude (length) of a 3D vector while maintaining its direction.
  * @param v - Input vector.
  * @param newMag - Target magnitude.
- * @returns A new `Vec3` with the adjusted magnitude.
+ * @returns A new `Vec3Like` with the adjusted magnitude.
  */
-export function setMagnitude3D(v: Vec3DLike, newMag: number): Vec3;
+export function setMagnitude3D(v: Vec3DLike, newMag: number): Vec3Like;
 /**
  * Sets the magnitude (length) of a 3D vector while maintaining its direction, writing into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function setMagnitude3D(v: Vec3DLike, newMag: number): Vec3;
  * @returns The `out` vector.
  */
 export function setMagnitude3D<TOut extends Vec3DLike>(v: Vec3DLike, newMag: number, out: TOut): TOut;
-export function setMagnitude3D<TOut extends Vec3DLike>(v: Vec3DLike, newMag: number, out?: TOut): Vec3 | TOut {
+export function setMagnitude3D<TOut extends Vec3DLike>(v: Vec3DLike, newMag: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

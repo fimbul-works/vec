@@ -1,14 +1,13 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
  * Limits the maximum magnitude of a 2D vector.
  * @param v - Input vector.
  * @param max - Maximum allowed magnitude.
- * @returns A new `Vec2` containing the limited vector.
+ * @returns A new `Vec2Like` containing the limited vector.
  */
-export function limitMax2D(v: Vec2DLike, max: number): Vec2;
+export function limitMax2D(v: Vec2DLike, max: number): Vec2Like;
 /**
  * Limits the maximum magnitude of a 2D vector and writes the result into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function limitMax2D(v: Vec2DLike, max: number): Vec2;
  * @returns The `out` vector.
  */
 export function limitMax2D<TOut extends Vec2DLike>(v: Vec2DLike, max: number, out: TOut): TOut;
-export function limitMax2D<TOut extends Vec2DLike>(v: Vec2DLike, max: number, out?: TOut): Vec2 | TOut {
+export function limitMax2D<TOut extends Vec2DLike>(v: Vec2DLike, max: number, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;
   if ("x" in v) {

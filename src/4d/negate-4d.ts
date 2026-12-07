@@ -1,13 +1,12 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Negates a 4D vector (`-v`).
  * @param v - Input vector.
- * @returns A new `Vec4` containing the negated vector.
+ * @returns A new `Vec4Like` containing the negated vector.
  */
-export function negate4D(v: Vec4DLike): Vec4;
+export function negate4D(v: Vec4DLike): Vec4Like;
 /**
  * Negates a 4D vector (`-v`) and writes the result into `out`.
  * @param v - Input vector.
@@ -15,7 +14,7 @@ export function negate4D(v: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function negate4D<TOut extends Vec4DLike>(v: Vec4DLike, out: TOut): TOut;
-export function negate4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function negate4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

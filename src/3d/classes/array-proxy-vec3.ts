@@ -1,7 +1,7 @@
 import { isFn } from "@fimbul-works/hvat";
 import { SET_3D } from "../../constants.js";
-import type { ProxyArrayVectorTarget, XYZObject } from "../../types.js";
-import type { ArrayVector3D, Settable3D, Vec3DLike, Vec3Like } from "../types.js";
+import type { ProxyArrayVectorTarget } from "../../types.js";
+import type { ArrayVector3D, Settable3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
 
 /**
  * Configuration options for `ArrayProxyVec3`.
@@ -24,32 +24,32 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
   /**
    * Target array.
    */
-  private target: T;
+  protected target: T;
 
   /**
    * Starting offset in target array.
    */
-  private _offset: number;
+  protected start: number;
 
   /**
    * Gap between components (stride).
    */
-  private gap: number;
+  protected gap: number;
 
   /**
    * Index for the x-component.
    */
-  private ix: number = 0;
+  protected ix: number = 0;
 
   /**
    * Index for the y-component.
    */
-  private iy: number = 1;
+  protected iy: number = 1;
 
   /**
    * Index for the z-component.
    */
-  private iz: number = 2;
+  protected iz: number = 2;
 
   /**
    * Callback to be invoked whenever properties change.
@@ -68,9 +68,13 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
    */
   constructor(target: T, offset: number, gap: number = 0, options: ArrayProxyVec3Options<T> = {}) {
     this.target = target;
-    this._offset = offset;
+    this.start = offset;
     this.gap = gap;
     this.bind(target, offset, gap);
+
+    if (isFn(options.onChange)) {
+      this.onChange = options.onChange;
+    }
 
     if (options.defaultValue) {
       const d = options.defaultValue;
@@ -83,10 +87,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
         this.target[this.iy] = d[1] ?? 0;
         this.target[this.iz] = d[2] ?? 0;
       }
-    }
-    if (isFn(options.onChange)) {
-      this.onChange = options.onChange;
-      this.onChange(this);
+      this.onChange?.(this);
     }
   }
 
@@ -107,7 +108,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
     if (z >= target.length) throw new Error(`Index out of bounds: ${z} >= ${target.length}`);
 
     this.target = target;
-    this._offset = offset;
+    this.start = offset;
     this.gap = gap;
     this.ix = offset;
     this.iy = offset + gap + 1;
@@ -118,7 +119,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
    * Get the current offset in the target array.
    */
   get offset(): number {
-    return this._offset;
+    return this.start;
   }
 
   /**
@@ -209,86 +210,6 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
     this[SET_3D](xyz[0] ?? 0, xyz[1] ?? 0, xyz[2] ?? 0);
   }
 
-  /** Gets the red color channel alias for `x`. */
-  get r(): number {
-    return this.x;
-  }
-
-  /** Sets the red color channel alias for `x`. */
-  set r(r: number) {
-    this.x = r;
-  }
-
-  /** Gets the green color channel alias for `y`. */
-  get g(): number {
-    return this.y;
-  }
-
-  /** Sets the green color channel alias for `y`. */
-  set g(g: number) {
-    this.y = g;
-  }
-
-  /** Gets the blue color channel alias for `z`. */
-  get b(): number {
-    return this.z;
-  }
-
-  /** Sets the blue color channel alias for `z`. */
-  set b(b: number) {
-    this.z = b;
-  }
-
-  /** Gets a copy of the components in `rgb` order. */
-  get rgb(): ArrayVector3D {
-    return this.xyz;
-  }
-
-  /** Sets all components in `rgb` order. */
-  set rgb(rgb: ArrayVector3D) {
-    this.xyz = rgb;
-  }
-
-  /** Gets the `s` texture coordinate alias for `x`. */
-  get s(): number {
-    return this.x;
-  }
-
-  /** Sets the `s` texture coordinate alias for `x`. */
-  set s(s: number) {
-    this.x = s;
-  }
-
-  /** Gets the `t` texture coordinate alias for `y`. */
-  get t(): number {
-    return this.y;
-  }
-
-  /** Sets the `t` texture coordinate alias for `y`. */
-  set t(t: number) {
-    this.y = t;
-  }
-
-  /** Gets the `p` texture coordinate alias for `z`. */
-  get p(): number {
-    return this.z;
-  }
-
-  /** Sets the `p` texture coordinate alias for `z`. */
-  set p(p: number) {
-    this.z = p;
-  }
-
-  /** Gets a copy of the components in `stp` order. */
-  get stp(): ArrayVector3D {
-    return this.xyz;
-  }
-
-  /** Sets all components in `stp` order. */
-  set stp(stp: ArrayVector3D) {
-    this.xyz = stp;
-  }
-
   /**
    * Atomically updates all components and triggers `onChange` once if any changed.
    * @param x - The new x-component.
@@ -326,50 +247,6 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
     if (mag === 0) return;
     const f = m / mag;
     this[SET_3D](x * f, y * f, z * f);
-  }
-
-  /**
-   * Gets the squared magnitude of the vector.
-   * @returns The squared magnitude of the vector.
-   */
-  get magnitudeSq(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    return x * x + y * y + z * z;
-  }
-
-  /**
-   * Gets the angle between the vector and the positive x-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleX(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    return Math.atan2(Math.sqrt(y * y + z * z), x);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive y-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleY(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    return Math.atan2(Math.sqrt(z * z + x * x), y);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive z-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleZ(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    return Math.atan2(Math.sqrt(x * x + y * y), z);
   }
 
   /**

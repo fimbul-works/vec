@@ -1,14 +1,13 @@
 import { PI2 } from "../constants.js";
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Creates a random unit 4D vector uniformly distributed on the 3-sphere.
  * @param random - Random number generator returning values in `(0, 1)` (default: `Math.random`).
- * @returns A new unit `Vec4`.
+ * @returns A new unit `Vec4Like`.
  */
-export function random4D(random?: () => number): Vec4;
+export function random4D(random?: () => number): Vec4Like;
 /**
  * Writes a random unit 4D vector into `out`.
  * @param random - Random number generator returning values in `(0, 1)` (defaults to `Math.random` when `undefined`).
@@ -16,7 +15,7 @@ export function random4D(random?: () => number): Vec4;
  * @returns The `out` vector.
  */
 export function random4D<TOut extends Vec4DLike>(random: (() => number) | undefined, out: TOut): TOut;
-export function random4D<TOut extends Vec4DLike>(random: () => number = Math.random, out?: TOut): Vec4 | TOut {
+export function random4D<TOut extends Vec4DLike>(random: () => number = Math.random, out?: TOut): Vec4Like | TOut {
   const r1 = Math.sqrt(-2 * Math.log(random()));
   const t1 = PI2 * random();
   const r2 = Math.sqrt(-2 * Math.log(random()));

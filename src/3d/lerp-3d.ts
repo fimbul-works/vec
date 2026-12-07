@@ -1,5 +1,4 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write3D } from "./utils/write-3d.js";
  * @param a - Start vector (`t = 0`).
  * @param b - End vector (`t = 1`).
  * @param t - Interpolation parameter.
- * @returns A new `Vec3` containing the interpolated vector.
+ * @returns A new `Vec3Like` containing the interpolated vector.
  */
-export function lerp3D(a: Vec3DLike, b: Vec3DLike, t: number): Vec3;
+export function lerp3D(a: Vec3DLike, b: Vec3DLike, t: number): Vec3Like;
 /**
  * Performs unclamped linear interpolation between two 3D vectors and writes the result into `out`.
  * @param a - Start vector (`t = 0`).
@@ -19,7 +18,7 @@ export function lerp3D(a: Vec3DLike, b: Vec3DLike, t: number): Vec3;
  * @returns The `out` vector.
  */
 export function lerp3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, t: number, out: TOut): TOut;
-export function lerp3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, t: number, out?: TOut): Vec3 | TOut {
+export function lerp3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, t: number, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

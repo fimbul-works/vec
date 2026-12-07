@@ -1,13 +1,12 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Normalizes a 4D vector to unit length (returns `(0, 0, 0, 0)` for a zero vector).
  * @param v - Input vector.
- * @returns A new `Vec4` containing the normalized vector.
+ * @returns A new `Vec4Like` containing the normalized vector.
  */
-export function normalize4D(v: Vec4DLike): Vec4;
+export function normalize4D(v: Vec4DLike): Vec4Like;
 /**
  * Normalizes a 4D vector to unit length and writes the result into `out`.
  * @param v - Input vector.
@@ -15,7 +14,7 @@ export function normalize4D(v: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function normalize4D<TOut extends Vec4DLike>(v: Vec4DLike, out: TOut): TOut;
-export function normalize4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function normalize4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

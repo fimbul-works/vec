@@ -1,14 +1,13 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
  * Creates a 2D vector from polar coordinates `(phi, magnitude)`.
  * @param phi - Angle in radians.
  * @param magnitude - Radius / magnitude (default: `1`).
- * @returns A new `Vec2`.
+ * @returns A new `Vec2Like`.
  */
-export function fromPolarCoords2D(phi: number, magnitude?: number): Vec2;
+export function fromPolarCoords2D(phi: number, magnitude?: number): Vec2Like;
 /**
  * Writes a 2D vector computed from polar coordinates `(phi, magnitude)` into `out`.
  * @param phi - Angle in radians.
@@ -17,6 +16,10 @@ export function fromPolarCoords2D(phi: number, magnitude?: number): Vec2;
  * @returns The `out` vector.
  */
 export function fromPolarCoords2D<TOut extends Vec2DLike>(phi: number, magnitude: number | undefined, out: TOut): TOut;
-export function fromPolarCoords2D<TOut extends Vec2DLike>(phi: number, magnitude: number = 1, out?: TOut): Vec2 | TOut {
+export function fromPolarCoords2D<TOut extends Vec2DLike>(
+  phi: number,
+  magnitude: number = 1,
+  out?: TOut,
+): Vec2Like | TOut {
   return write2D(magnitude * Math.cos(phi), magnitude * Math.sin(phi), out);
 }

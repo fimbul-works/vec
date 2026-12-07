@@ -1,13 +1,12 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Normalizes a 3D vector to unit length (returns `(0, 0, 0)` for a zero vector).
  * @param v - Input vector.
- * @returns A new `Vec3` containing the normalized vector.
+ * @returns A new `Vec3Like` containing the normalized vector.
  */
-export function normalize3D(v: Vec3DLike): Vec3;
+export function normalize3D(v: Vec3DLike): Vec3Like;
 /**
  * Normalizes a 3D vector to unit length and writes the result into `out`.
  * @param v - Input vector.
@@ -15,7 +14,7 @@ export function normalize3D(v: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function normalize3D<TOut extends Vec3DLike>(v: Vec3DLike, out: TOut): TOut;
-export function normalize3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function normalize3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

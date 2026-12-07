@@ -1,14 +1,13 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
  * Sets the magnitude (length) of a 2D vector while maintaining its direction.
  * @param v - Input vector.
  * @param newMag - Target magnitude.
- * @returns A new `Vec2` with the adjusted magnitude.
+ * @returns A new `Vec2Like` with the adjusted magnitude.
  */
-export function setMagnitude2D(v: Vec2DLike, newMag: number): Vec2;
+export function setMagnitude2D(v: Vec2DLike, newMag: number): Vec2Like;
 /**
  * Sets the magnitude (length) of a 2D vector while maintaining its direction, writing into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function setMagnitude2D(v: Vec2DLike, newMag: number): Vec2;
  * @returns The `out` vector.
  */
 export function setMagnitude2D<TOut extends Vec2DLike>(v: Vec2DLike, newMag: number, out: TOut): TOut;
-export function setMagnitude2D<TOut extends Vec2DLike>(v: Vec2DLike, newMag: number, out?: TOut): Vec2 | TOut {
+export function setMagnitude2D<TOut extends Vec2DLike>(v: Vec2DLike, newMag: number, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;
   if ("x" in v) {

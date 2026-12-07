@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
  * @param v - Input vector.
  * @param target - Target direction vector.
- * @returns A new `Vec3` pointing towards `target` with the magnitude of `v`.
+ * @returns A new `Vec3Like` pointing towards `target` with the magnitude of `v`.
  */
-export function lookAt3D(v: Vec3DLike, target: Vec3DLike): Vec3;
+export function lookAt3D(v: Vec3DLike, target: Vec3DLike): Vec3Like;
 /**
  * Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude, writing into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function lookAt3D(v: Vec3DLike, target: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function lookAt3D<TOut extends Vec3DLike>(v: Vec3DLike, target: Vec3DLike, out: TOut): TOut;
-export function lookAt3D<TOut extends Vec3DLike>(v: Vec3DLike, target: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function lookAt3D<TOut extends Vec3DLike>(v: Vec3DLike, target: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

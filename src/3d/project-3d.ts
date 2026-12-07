@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Projects vector `a` onto vector `b`.
  * @param a - Vector to project.
  * @param b - Vector to project onto.
- * @returns A new `Vec3` containing the projected vector.
+ * @returns A new `Vec3Like` containing the projected vector.
  */
-export function project3D(a: Vec3DLike, b: Vec3DLike): Vec3;
+export function project3D(a: Vec3DLike, b: Vec3DLike): Vec3Like;
 /**
  * Projects vector `a` onto vector `b` and writes the result into `out`.
  * @param a - Vector to project.
@@ -17,7 +16,7 @@ export function project3D(a: Vec3DLike, b: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function project3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out: TOut): TOut;
-export function project3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function project3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

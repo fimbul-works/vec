@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Subtracts vector `b` from vector `a` (`a - b`).
  * @param a - First vector.
  * @param b - Second vector.
- * @returns A new `Vec4` containing the difference.
+ * @returns A new `Vec4Like` containing the difference.
  */
-export function subtract4D(a: Vec4DLike, b: Vec4DLike): Vec4;
+export function subtract4D(a: Vec4DLike, b: Vec4DLike): Vec4Like;
 /**
  * Subtracts vector `b` from vector `a` (`a - b`) and writes the result into `out`.
  * @param a - First vector.
@@ -17,7 +16,7 @@ export function subtract4D(a: Vec4DLike, b: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function subtract4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out: TOut): TOut;
-export function subtract4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function subtract4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

@@ -1,5 +1,12 @@
 import { SET_2D } from "../constants.js";
-import type { XYObject } from "../types.js";
+
+/**
+ * 2D vector with x and y components.
+ */
+export interface XYObject {
+  x: number;
+  y: number;
+}
 
 /**
  * 2D vector as a 2-element tuple.
@@ -29,16 +36,7 @@ export type Vec2Operation<TSelf extends Vec2DLike, TArgs extends unknown[] = any
  */
 export interface Vec2Like extends XYObject {
   xy: ArrayVector2D;
-  r: number;
-  g: number;
-  rg: ArrayVector2D;
-  s: number;
-  t: number;
-  st: ArrayVector2D;
   magnitude: number;
-  readonly magnitudeSq: number;
-  angleX: number;
-  angleY: number;
   apply<TArgs extends unknown[]>(
     fn: (v: this, ...args: [...TArgs, out: this]) => Vec2DLike,
     ...args: NoInfer<TArgs>
@@ -47,6 +45,18 @@ export interface Vec2Like extends XYObject {
   toString(): string;
   toObject(): XYObject;
   toJSON(): XYObject;
+}
+
+/**
+ * Common interface for 2D GL-style vector container classes.
+ */
+export interface GLVec2Like extends Vec2Like {
+  r: number;
+  g: number;
+  rg: ArrayVector2D;
+  s: number;
+  t: number;
+  st: ArrayVector2D;
 }
 
 /**

@@ -1,13 +1,12 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
- * Clones a 3D vector into a new `Vec3` instance.
+ * Clones a 3D vector into a new `Vec3Like` instance.
  * @param v - Vector to clone.
- * @returns A new `Vec3` with the same components.
+ * @returns A new `Vec3Like` with the same components.
  */
-export function clone3D(v: Vec3DLike): Vec3;
+export function clone3D(v: Vec3DLike): Vec3Like;
 /**
  * Copies the components of `v` into `out`.
  * @param v - Vector to clone.
@@ -15,7 +14,7 @@ export function clone3D(v: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function clone3D<TOut extends Vec3DLike>(v: Vec3DLike, out: TOut): TOut;
-export function clone3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function clone3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

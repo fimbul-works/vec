@@ -146,7 +146,7 @@ describe("4D integration", () => {
           arrayProxyChanges += 1;
         },
       });
-      expect(arrayProxyChanges).toBe(1);
+      expect(arrayProxyChanges).toBe(0);
 
       const containers: Vec4Like[] = [new Vec4(0, 1, 2, 3), createCallbackProxy([0, 1, 2, 3]), arrayProxy];
 
@@ -177,8 +177,8 @@ describe("4D integration", () => {
         expect(v.w).toBeCloseTo(-5);
       }
 
-      // 1 initial onChange + 13 mutating steps (4 exact no-op steps skipped: clamp4D, project4D, limitMin4D, clone4D) = 14
-      expect(arrayProxyChanges).toBe(14);
+      // 0 initial + 13 mutating steps (4 exact no-op steps skipped: clamp4D, project4D, limitMin4D, clone4D) = 13
+      expect(arrayProxyChanges).toBe(13);
     });
 
     test("rejects invalid .apply() calls at compile time", () => {

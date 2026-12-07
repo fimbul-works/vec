@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Calculates the cross product of two 3D vectors (`a × b`).
  * @param a - First vector.
  * @param b - Second vector.
- * @returns A new `Vec3` containing the cross product.
+ * @returns A new `Vec3Like` containing the cross product.
  */
-export function cross3D(a: Vec3DLike, b: Vec3DLike): Vec3;
+export function cross3D(a: Vec3DLike, b: Vec3DLike): Vec3Like;
 /**
  * Calculates the cross product of two 3D vectors (`a × b`) and writes the result into `out`.
  * @param a - First vector.
@@ -17,7 +16,7 @@ export function cross3D(a: Vec3DLike, b: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function cross3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out: TOut): TOut;
-export function cross3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function cross3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

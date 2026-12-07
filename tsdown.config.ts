@@ -14,6 +14,15 @@ const entryPoints = {
   ProxyVec2: "src/2d/classes/proxy-vec2.ts",
   ProxyVec3: "src/3d/classes/proxy-vec3.ts",
   ProxyVec4: "src/4d/classes/proxy-vec4.ts",
+  GLVec2: "src/2d/classes/gl-vec2.ts",
+  GLVec3: "src/3d/classes/gl-vec3.ts",
+  GLVec4: "src/4d/classes/gl-vec4.ts",
+  GLArrayProxyVec2: "src/2d/classes/gl-array-proxy-vec2.ts",
+  GLArrayProxyVec3: "src/3d/classes/gl-array-proxy-vec3.ts",
+  GLArrayProxyVec4: "src/4d/classes/gl-array-proxy-vec4.ts",
+  GLProxyVec2: "src/2d/classes/gl-proxy-vec2.ts",
+  GLProxyVec3: "src/3d/classes/gl-proxy-vec3.ts",
+  GLProxyVec4: "src/4d/classes/gl-proxy-vec4.ts",
 };
 
 const commonConfig: UserConfig = {

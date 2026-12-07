@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Reflects a 3D vector across a normalized `normal` vector.
  * @param v - Vector to reflect.
  * @param normal - Normalized normal vector to reflect across.
- * @returns A new `Vec3` containing the reflected vector.
+ * @returns A new `Vec3Like` containing the reflected vector.
  */
-export function reflect3D(v: Vec3DLike, normal: Vec3DLike): Vec3;
+export function reflect3D(v: Vec3DLike, normal: Vec3DLike): Vec3Like;
 /**
  * Reflects a 3D vector across a normalized `normal` vector and writes the result into `out`.
  * @param v - Vector to reflect.
@@ -17,7 +16,7 @@ export function reflect3D(v: Vec3DLike, normal: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function reflect3D<TOut extends Vec3DLike>(v: Vec3DLike, normal: Vec3DLike, out: TOut): TOut;
-export function reflect3D<TOut extends Vec3DLike>(v: Vec3DLike, normal: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function reflect3D<TOut extends Vec3DLike>(v: Vec3DLike, normal: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

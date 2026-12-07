@@ -22,11 +22,9 @@ describe("ArrayProxyVec2", () => {
   test("validates offset, gap, and bounds on construction, bind, and offset change", () => {
     const v = new ArrayProxyVec2([0, 0, 3, 4], 0, 0);
     expect(v.magnitude).toBe(0);
-    expect(v.magnitudeSq).toBe(0);
     v.offset = 2;
     expect(v.xy).toEqual([3, 4]);
     expect(v.magnitude).toBe(5);
-    expect(v.magnitudeSq).toBe(25);
 
     v.bind([10, 20], 0, 0);
     expect(v.xy).toEqual([10, 20]);
@@ -76,14 +74,6 @@ describe("ArrayProxyVec2", () => {
 
     v1.magnitude = 10;
     expect(changes).toBe(3);
-
-    v1.angleX = 0;
-    expect(changes).toBe(4);
-    expect(v1.angleX).toBeCloseTo(0);
-
-    v1.angleY = 0;
-    expect(changes).toBe(5);
-    expect(v1.angleY).toBeCloseTo(0);
 
     const v2 = new ArrayProxyVec2([0, 0], 0, 0, { defaultValue: [7, 8] });
     expect(v2.xy).toEqual([7, 8]);

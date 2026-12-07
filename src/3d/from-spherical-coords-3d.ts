@@ -1,5 +1,4 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
@@ -7,9 +6,9 @@ import { write3D } from "./utils/write-3d.js";
  * @param theta - Polar angle from the positive z-axis in radians.
  * @param phi - Azimuthal angle in the xy-plane in radians.
  * @param magnitude - Vector magnitude / radius (default: `1`).
- * @returns A new `Vec3`.
+ * @returns A new `Vec3Like`.
  */
-export function fromSphericalCoords3D(theta: number, phi: number, magnitude?: number): Vec3;
+export function fromSphericalCoords3D(theta: number, phi: number, magnitude?: number): Vec3Like;
 /**
  * Writes a 3D vector computed from spherical coordinates `(theta, phi, magnitude)` into `out`.
  * @param theta - Polar angle from the positive z-axis in radians.
@@ -29,7 +28,7 @@ export function fromSphericalCoords3D<TOut extends Vec3DLike>(
   phi: number,
   magnitude: number = 1,
   out?: TOut,
-): Vec3 | TOut {
+): Vec3Like | TOut {
   const sinTheta = Math.sin(theta);
   return write3D(
     magnitude * sinTheta * Math.cos(phi),

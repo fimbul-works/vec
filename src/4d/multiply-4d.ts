@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Multiplies two 4D vectors component-wise (`a * b`).
  * @param a - First vector.
  * @param b - Second vector.
- * @returns A new `Vec4` containing the component-wise product.
+ * @returns A new `Vec4Like` containing the component-wise product.
  */
-export function multiply4D(a: Vec4DLike, b: Vec4DLike): Vec4;
+export function multiply4D(a: Vec4DLike, b: Vec4DLike): Vec4Like;
 /**
  * Multiplies two 4D vectors component-wise (`a * b`) and writes the result into `out`.
  * @param a - First vector.
@@ -17,7 +16,7 @@ export function multiply4D(a: Vec4DLike, b: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function multiply4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out: TOut): TOut;
-export function multiply4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function multiply4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

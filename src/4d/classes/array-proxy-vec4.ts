@@ -1,7 +1,7 @@
 import { isFn } from "@fimbul-works/hvat";
 import { SET_4D } from "../../constants.js";
-import type { ProxyArrayVectorTarget, XYZWObject } from "../../types.js";
-import type { ArrayVector4D, Settable4D, Vec4DLike, Vec4Like } from "../types.js";
+import type { ProxyArrayVectorTarget } from "../../types.js";
+import type { ArrayVector4D, Settable4D, Vec4DLike, Vec4Like, XYZWObject } from "../types.js";
 
 /**
  * Configuration options for `ArrayProxyVec4`.
@@ -24,37 +24,37 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
   /**
    * Target array.
    */
-  private target: T;
+  protected target: T;
 
   /**
    * Starting offset in target array.
    */
-  private _offset: number;
+  protected start: number;
 
   /**
    * Gap between components (stride).
    */
-  private gap: number;
+  protected gap: number;
 
   /**
    * Index for the x-component.
    */
-  private ix: number = 0;
+  protected ix: number = 0;
 
   /**
    * Index for the y-component.
    */
-  private iy: number = 1;
+  protected iy: number = 1;
 
   /**
    * Index for the z-component.
    */
-  private iz: number = 2;
+  protected iz: number = 2;
 
   /**
    * Index for the w-component.
    */
-  private iw: number = 3;
+  protected iw: number = 3;
 
   /**
    * Callback to be invoked whenever properties change.
@@ -73,9 +73,13 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
    */
   constructor(target: T, offset: number, gap: number = 0, options: ArrayProxyVec4Options<T> = {}) {
     this.target = target;
-    this._offset = offset;
+    this.start = offset;
     this.gap = gap;
     this.bind(target, offset, gap);
+
+    if (isFn(options.onChange)) {
+      this.onChange = options.onChange;
+    }
 
     if (options.defaultValue) {
       const d = options.defaultValue;
@@ -90,10 +94,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
         this.target[this.iz] = d[2] ?? 0;
         this.target[this.iw] = d[3] ?? 0;
       }
-    }
-    if (isFn(options.onChange)) {
-      this.onChange = options.onChange;
-      this.onChange(this);
+      this.onChange?.(this);
     }
   }
 
@@ -114,7 +115,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
     if (w >= target.length) throw new Error(`Index out of bounds: ${w} >= ${target.length}`);
 
     this.target = target;
-    this._offset = offset;
+    this.start = offset;
     this.gap = gap;
     this.ix = offset;
     this.iy = offset + gap + 1;
@@ -126,7 +127,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
    * Get the current offset in the target array.
    */
   get offset(): number {
-    return this._offset;
+    return this.start;
   }
 
   /**
@@ -235,106 +236,6 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
     this[SET_4D](xyzw[0] ?? 0, xyzw[1] ?? 0, xyzw[2] ?? 0, xyzw[3] ?? 0);
   }
 
-  /** Gets the red color channel alias for `x`. */
-  get r(): number {
-    return this.x;
-  }
-
-  /** Sets the red color channel alias for `x`. */
-  set r(r: number) {
-    this.x = r;
-  }
-
-  /** Gets the green color channel alias for `y`. */
-  get g(): number {
-    return this.y;
-  }
-
-  /** Sets the green color channel alias for `y`. */
-  set g(g: number) {
-    this.y = g;
-  }
-
-  /** Gets the blue color channel alias for `z`. */
-  get b(): number {
-    return this.z;
-  }
-
-  /** Sets the blue color channel alias for `z`. */
-  set b(b: number) {
-    this.z = b;
-  }
-
-  /** Gets the alpha color channel alias for `w`. */
-  get a(): number {
-    return this.w;
-  }
-
-  /** Sets the alpha color channel alias for `w`. */
-  set a(a: number) {
-    this.w = a;
-  }
-
-  /** Gets a copy of the components in `rgba` order. */
-  get rgba(): ArrayVector4D {
-    return this.xyzw;
-  }
-
-  /** Sets all components in `rgba` order. */
-  set rgba(rgba: ArrayVector4D) {
-    this.xyzw = rgba;
-  }
-
-  /** Gets the `s` texture coordinate alias for `x`. */
-  get s(): number {
-    return this.x;
-  }
-
-  /** Sets the `s` texture coordinate alias for `x`. */
-  set s(s: number) {
-    this.x = s;
-  }
-
-  /** Gets the `t` texture coordinate alias for `y`. */
-  get t(): number {
-    return this.y;
-  }
-
-  /** Sets the `t` texture coordinate alias for `y`. */
-  set t(t: number) {
-    this.y = t;
-  }
-
-  /** Gets the `p` texture coordinate alias for `z`. */
-  get p(): number {
-    return this.z;
-  }
-
-  /** Sets the `p` texture coordinate alias for `z`. */
-  set p(p: number) {
-    this.z = p;
-  }
-
-  /** Gets the `q` texture coordinate alias for `w`. */
-  get q(): number {
-    return this.w;
-  }
-
-  /** Sets the `q` texture coordinate alias for `w`. */
-  set q(q: number) {
-    this.w = q;
-  }
-
-  /** Gets a copy of the components in `stpq` order. */
-  get stpq(): ArrayVector4D {
-    return this.xyzw;
-  }
-
-  /** Sets all components in `stpq` order. */
-  set stpq(stpq: ArrayVector4D) {
-    this.xyzw = stpq;
-  }
-
   /**
    * Atomically updates all components and triggers `onChange` once if any changed.
    * @param x - The new x-component.
@@ -383,66 +284,6 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
     if (mag === 0) return;
     const f = m / mag;
     this[SET_4D](x * f, y * f, z * f, w * f);
-  }
-
-  /**
-   * Gets the squared magnitude of the vector.
-   * @returns The squared magnitude of the vector.
-   */
-  get magnitudeSq(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    return x * x + y * y + z * z + w * w;
-  }
-
-  /**
-   * Gets the angle between the vector and the positive x-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleX(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    return Math.atan2(Math.sqrt(y * y + z * z + w * w), x);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive y-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleY(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    return Math.atan2(Math.sqrt(z * z + w * w + x * x), y);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive z-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleZ(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    return Math.atan2(Math.sqrt(w * w + x * x + y * y), z);
-  }
-
-  /**
-   * Gets the angle between the vector and the positive w-axis in radians.
-   * @returns The angle in radians in the range `[0, π]`.
-   */
-  get angleW(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    return Math.atan2(Math.sqrt(x * x + y * y + z * z), w);
   }
 
   /**

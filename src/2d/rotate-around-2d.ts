@@ -1,5 +1,4 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
@@ -7,9 +6,9 @@ import { write2D } from "./utils/index.js";
  * @param v - Point to rotate.
  * @param phi - Rotation angle in radians.
  * @param axis - Pivot point to rotate around.
- * @returns A new `Vec2` containing the rotated point.
+ * @returns A new `Vec2Like` containing the rotated point.
  */
-export function rotateAround2D(v: Vec2DLike, phi: number, axis: Vec2DLike): Vec2;
+export function rotateAround2D(v: Vec2DLike, phi: number, axis: Vec2DLike): Vec2Like;
 /**
  * Rotates a 2D point counter-clockwise around an arbitrary `axis` point by `phi` radians, writing into `out`.
  * @param v - Point to rotate.
@@ -24,7 +23,7 @@ export function rotateAround2D<TOut extends Vec2DLike>(
   phi: number,
   axis: Vec2DLike,
   out?: TOut,
-): Vec2 | TOut {
+): Vec2Like | TOut {
   let vx: number;
   let vy: number;
   let ax: number;

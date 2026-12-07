@@ -1,13 +1,12 @@
-import type { Vec2 } from "./classes/vec2.js";
-import type { Vec2DLike } from "./types.js";
+import type { Vec2DLike, Vec2Like } from "./types.js";
 import { write2D } from "./utils/index.js";
 
 /**
  * Normalizes a 2D vector to unit length (returns `(0, 0)` for a zero vector).
  * @param v - Input vector.
- * @returns A new `Vec2` containing the normalized vector.
+ * @returns A new `Vec2Like` containing the normalized vector.
  */
-export function normalize2D(v: Vec2DLike): Vec2;
+export function normalize2D(v: Vec2DLike): Vec2Like;
 /**
  * Normalizes a 2D vector to unit length and writes the result into `out`.
  * @param v - Input vector.
@@ -15,7 +14,7 @@ export function normalize2D(v: Vec2DLike): Vec2;
  * @returns The `out` vector.
  */
 export function normalize2D<TOut extends Vec2DLike>(v: Vec2DLike, out: TOut): TOut;
-export function normalize2D<TOut extends Vec2DLike>(v: Vec2DLike, out?: TOut): Vec2 | TOut {
+export function normalize2D<TOut extends Vec2DLike>(v: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;
   if ("x" in v) {

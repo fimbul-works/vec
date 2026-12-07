@@ -1,14 +1,13 @@
-import type { Vec3 } from "./classes/vec3.js";
-import type { Vec3DLike } from "./types.js";
+import type { Vec3DLike, Vec3Like } from "./types.js";
 import { write3D } from "./utils/write-3d.js";
 
 /**
  * Divides vector `a` by vector `b` component-wise (`a / b`).
  * @param a - Dividend vector.
  * @param b - Divisor vector.
- * @returns A new `Vec3` containing the component-wise quotient.
+ * @returns A new `Vec3Like` containing the component-wise quotient.
  */
-export function divide3D(a: Vec3DLike, b: Vec3DLike): Vec3;
+export function divide3D(a: Vec3DLike, b: Vec3DLike): Vec3Like;
 /**
  * Divides vector `a` by vector `b` component-wise (`a / b`) and writes the result into `out`.
  * @param a - Dividend vector.
@@ -17,7 +16,7 @@ export function divide3D(a: Vec3DLike, b: Vec3DLike): Vec3;
  * @returns The `out` vector.
  */
 export function divide3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out: TOut): TOut;
-export function divide3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3 | TOut {
+export function divide3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

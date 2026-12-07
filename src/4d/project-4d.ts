@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Projects vector `a` onto vector `b`.
  * @param a - Vector to project.
  * @param b - Vector to project onto.
- * @returns A new `Vec4` containing the projected vector.
+ * @returns A new `Vec4Like` containing the projected vector.
  */
-export function project4D(a: Vec4DLike, b: Vec4DLike): Vec4;
+export function project4D(a: Vec4DLike, b: Vec4DLike): Vec4Like;
 /**
  * Projects vector `a` onto vector `b` and writes the result into `out`.
  * @param a - Vector to project.
@@ -17,7 +16,7 @@ export function project4D(a: Vec4DLike, b: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function project4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out: TOut): TOut;
-export function project4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function project4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;
   let az: number;

@@ -143,7 +143,7 @@ describe("3D integration", () => {
           arrayProxyChanges += 1;
         },
       });
-      expect(arrayProxyChanges).toBe(1);
+      expect(arrayProxyChanges).toBe(0);
 
       const containers: Vec3Like[] = [new Vec3(1, 2, 3), createCallbackProxy([1, 2, 3]), arrayProxy];
 
@@ -180,8 +180,8 @@ describe("3D integration", () => {
         expect(v.z).toBeCloseTo(0);
       }
 
-      // 1 initial onChange + 20 mutating steps (4 exact no-op steps skipped: clamp3D, project3D, limitMin3D, clone3D) = 21
-      expect(arrayProxyChanges).toBe(21);
+      // 0 initial + 20 mutating steps (4 exact no-op steps skipped: clamp3D, project3D, limitMin3D, clone3D) = 20
+      expect(arrayProxyChanges).toBe(20);
     });
 
     test("rejects invalid .apply() calls at compile time", () => {

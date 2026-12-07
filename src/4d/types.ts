@@ -1,5 +1,14 @@
 import { SET_4D } from "../constants.js";
-import type { XYZWObject } from "../types.js";
+
+/**
+ * 4D vector with x, y, z, and w components.
+ */
+export interface XYZWObject {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+}
 
 /**
  * 4D vector as a 4-element tuple.
@@ -29,6 +38,22 @@ export type Vec4Operation<TSelf extends Vec4DLike, TArgs extends unknown[] = any
  */
 export interface Vec4Like extends XYZWObject {
   xyzw: ArrayVector4D;
+  magnitude: number;
+  apply<TArgs extends unknown[]>(
+    fn: (v: this, ...args: [...TArgs, out: this]) => Vec4DLike,
+    ...args: NoInfer<TArgs>
+  ): this;
+  [Symbol.iterator](): IterableIterator<number>;
+  toString(): string;
+  toObject(): XYZWObject;
+  toJSON(): XYZWObject;
+}
+
+/**
+ * Common interface for 4D vector container classes.
+ */
+export interface GLVec4Like extends Vec4Like {
+  xyzw: ArrayVector4D;
   r: number;
   g: number;
   b: number;
@@ -39,20 +64,6 @@ export interface Vec4Like extends XYZWObject {
   p: number;
   q: number;
   stpq: ArrayVector4D;
-  magnitude: number;
-  readonly magnitudeSq: number;
-  readonly angleX: number;
-  readonly angleY: number;
-  readonly angleZ: number;
-  readonly angleW: number;
-  apply<TArgs extends unknown[]>(
-    fn: (v: this, ...args: [...TArgs, out: this]) => Vec4DLike,
-    ...args: NoInfer<TArgs>
-  ): this;
-  [Symbol.iterator](): IterableIterator<number>;
-  toString(): string;
-  toObject(): XYZWObject;
-  toJSON(): XYZWObject;
 }
 
 /**

@@ -1,14 +1,13 @@
-import type { Vec4 } from "./classes/vec4.js";
-import type { Vec4DLike } from "./types.js";
+import type { Vec4DLike, Vec4Like } from "./types.js";
 import { write4D } from "./utils/write-4d.js";
 
 /**
  * Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
  * @param v - Input vector.
  * @param target - Target direction vector.
- * @returns A new `Vec4` pointing towards `target` with the magnitude of `v`.
+ * @returns A new `Vec4Like` pointing towards `target` with the magnitude of `v`.
  */
-export function lookAt4D(v: Vec4DLike, target: Vec4DLike): Vec4;
+export function lookAt4D(v: Vec4DLike, target: Vec4DLike): Vec4Like;
 /**
  * Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude, writing into `out`.
  * @param v - Input vector.
@@ -17,7 +16,7 @@ export function lookAt4D(v: Vec4DLike, target: Vec4DLike): Vec4;
  * @returns The `out` vector.
  */
 export function lookAt4D<TOut extends Vec4DLike>(v: Vec4DLike, target: Vec4DLike, out: TOut): TOut;
-export function lookAt4D<TOut extends Vec4DLike>(v: Vec4DLike, target: Vec4DLike, out?: TOut): Vec4 | TOut {
+export function lookAt4D<TOut extends Vec4DLike>(v: Vec4DLike, target: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;
   let vz: number;

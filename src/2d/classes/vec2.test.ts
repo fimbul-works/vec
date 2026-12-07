@@ -18,7 +18,6 @@ describe("Vec2", () => {
     expect(v2.x).toBe(3);
     expect(v2.y).toBe(4);
     expect(v2.magnitude).toBe(5);
-    expect(v2.magnitudeSq).toBe(25);
   });
 
   test("static factories zero and one", () => {
@@ -52,25 +51,6 @@ describe("Vec2", () => {
     expect(v.toObject()).toEqual({ x: v.x, y: v.y });
     expect(v.toJSON()).toEqual({ x: v.x, y: v.y });
     expect(v.toString()).toBe(`Vec2(${v.x}, ${v.y})`);
-  });
-
-  test("angleX and angleY getters and setters", () => {
-    const v = new Vec2(1, 0);
-    expect(v.angleX).toBeCloseTo(0);
-    v.angleX = Math.PI / 2;
-    expect(v.x).toBeCloseTo(0);
-    expect(v.y).toBeCloseTo(1);
-    expect(v.angleX).toBeCloseTo(Math.PI / 2);
-
-    v.x = 0;
-    v.y = -1;
-    expect(v.angleX).toBeCloseTo((3 * Math.PI) / 2);
-
-    const vy = new Vec2(0, 1);
-    expect(vy.angleY).toBeCloseTo(0);
-    vy.angleY = Math.PI / 2;
-    expect(vy.x).toBeCloseTo(-1);
-    expect(vy.y).toBeCloseTo(0);
   });
 
   test("apply mutates in place and returns this", () => {
