@@ -73,4 +73,9 @@ describe("write2D and setVec2Constructor", () => {
     expect(reset).toBeInstanceOf(Vec2);
     expect(reset).not.toBeInstanceOf(GLVec2);
   });
+
+  test("setVec2onstructor should throw when passed a non-constructor", () => {
+    // @ts-expect-error
+    expect(() => setVec2Constructor({})).toThrow();
+  });
 });

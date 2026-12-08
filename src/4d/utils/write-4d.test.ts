@@ -77,4 +77,9 @@ describe("write4D and setVec4Constructor", () => {
     expect(reset).toBeInstanceOf(Vec4);
     expect(reset).not.toBeInstanceOf(GLVec4);
   });
+
+  test("setVec4Constructor should throw when passed a non-constructor", () => {
+    // @ts-expect-error
+    expect(() => setVec4Constructor({})).toThrow();
+  });
 });

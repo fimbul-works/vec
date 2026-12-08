@@ -1,15 +1,16 @@
-import { isUndef } from "@fimbul-works/hvat";
+import { isConstructor, isUndef } from "@fimbul-works/hvat";
 import { SET_4D } from "../../constants.js";
 import { Vec4 } from "../classes/vec4.js";
 import type { Settable4D, Vec4DLike, Vec4Like } from "../types.js";
 
-let vec4Constructor: new (x: number, y: number, z: number, w: number) => Vec4Like = Vec4;
+let vec4Constructor: (new (x: number, y: number, z: number, w: number) => Vec4Like) | undefined;
 
 /**
  * Set a new constructor when creating new 4D vectors.
  * @param newVec4 - 4D vector class constructor.
  */
 export function setVec4Constructor(newVec4: new (x: number, y: number, z: number, w: number) => Vec4Like) {
+  if (!isConstructor(newVec4)) throw new Error("Not a constructor");
   vec4Constructor = newVec4;
 }
 
@@ -38,7 +39,8 @@ export function write4D<TOut extends Vec4DLike>(
   out?: TOut,
 ): Vec4Like | TOut {
   if (isUndef(out)) {
-    return new vec4Constructor(x, y, z, w);
+    // Resolve the default lazily because Vec4 imports an operation that uses this writer.
+    return new (vec4Constructor ?? Vec4)(x, y, z, w);
   }
   if ("x" in out) {
     if (SET_4D in out) {

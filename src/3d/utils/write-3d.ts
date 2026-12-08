@@ -1,15 +1,16 @@
-import { isUndef } from "@fimbul-works/hvat";
+import { isConstructor, isUndef } from "@fimbul-works/hvat";
 import { SET_3D } from "../../constants.js";
 import { Vec3 } from "../classes/vec3.js";
 import type { Settable3D, Vec3DLike, Vec3Like } from "../types.js";
 
-let vec3Constructor: new (x: number, y: number, z: number) => Vec3Like = Vec3;
+let vec3Constructor: (new (x: number, y: number, z: number) => Vec3Like) | undefined;
 
 /**
  * Set a new constructor when creating new 3D vectors.
  * @param newVec3 - 3D vector class constructor.
  */
 export function setVec3Constructor(newVec3: new (x: number, y: number, z: number) => Vec3Like) {
+  if (!isConstructor(newVec3)) throw new Error("Not a constructor");
   vec3Constructor = newVec3;
 }
 
@@ -25,7 +26,8 @@ export function write3D<TOut extends Vec3DLike>(x: number, y: number, z: number,
 export function write3D<TOut extends Vec3DLike>(x: number, y: number, z: number, out?: TOut): Vec3Like | TOut;
 export function write3D<TOut extends Vec3DLike>(x: number, y: number, z: number, out?: TOut): Vec3Like | TOut {
   if (isUndef(out)) {
-    return new vec3Constructor(x, y, z);
+    // Resolve the default lazily because Vec3 imports an operation that uses this writer.
+    return new (vec3Constructor ?? Vec3)(x, y, z);
   }
   if ("x" in out) {
     if (SET_3D in out) {

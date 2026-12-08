@@ -1,3 +1,5 @@
+import { magnitude2D } from "../magnitude-2d.js";
+import { setMagnitude2D } from "../set-magnitude-2d.js";
 import type { ArrayVector2D, Vec2DLike, Vec2Like, XYObject } from "../types.js";
 
 /**
@@ -17,9 +19,9 @@ export class Vec2 implements Vec2Like {
   /**
    * Creates a new `Vec2` instance.
    * @param x - The x-coordinate of the vector.
-   * @param y - The y-coordinate of the vector (defaults to `x`).
+   * @param y - The y-coordinate of the vector (defaults to `0`).
    */
-  constructor(x = 0, y = x) {
+  constructor(x = 0, y = 0) {
     this.x = x;
     this.y = y;
   }
@@ -46,7 +48,7 @@ export class Vec2 implements Vec2Like {
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    return Math.sqrt(this.x * this.x + this.y * this.y);
+    return magnitude2D(this);
   }
 
   /**
@@ -54,12 +56,7 @@ export class Vec2 implements Vec2Like {
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const { x, y } = this;
-    const mag = Math.sqrt(x * x + y * y);
-    if (mag === 0) return;
-    const f = m / mag;
-    this.x = x * f;
-    this.y = y * f;
+    setMagnitude2D(this, m, this);
   }
 
   /**

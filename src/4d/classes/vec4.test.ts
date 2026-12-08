@@ -66,6 +66,16 @@ describe("Vec4", () => {
     expect(v.toString()).toBe("Vec4(1, 2, 3, 4)");
   });
 
+  test("writes zero components for a zero target or zero-length input", () => {
+    const v = new Vec4(1, 1, 1, 1);
+    v.magnitude = 0;
+    expect(v.xyzw).toEqual([0, 0, 0, 0]);
+
+    const zero = new Vec4(-0, 0, 0, 0);
+    zero.magnitude = 5;
+    expect(zero.xyzw).toEqual([0, 0, 0, 0]);
+  });
+
   test("apply mutates in place and returns this", () => {
     const v = new Vec4(1, 2, 3, 4);
     expect(v.apply(add4D, [5, 6, 7, 8])).toBe(v);

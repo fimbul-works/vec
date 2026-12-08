@@ -1,15 +1,16 @@
-import { isUndef } from "@fimbul-works/hvat";
+import { isConstructor, isUndef } from "@fimbul-works/hvat";
 import { SET_2D } from "../../constants.js";
 import { Vec2 } from "../classes/vec2.js";
 import type { Settable2D, Vec2DLike, Vec2Like } from "../types.js";
 
-let vec2Constructor: new (x: number, y: number) => Vec2Like = Vec2;
+let vec2Constructor: (new (x: number, y: number) => Vec2Like) | undefined;
 
 /**
  * Set a new constructor when creating new 2D vectors.
  * @param newVec2 - 2D vector class constructor.
  */
 export function setVec2Constructor(newVec2: new (x: number, y: number) => Vec2Like) {
+  if (!isConstructor(newVec2)) throw new Error("Not a constructor");
   vec2Constructor = newVec2;
 }
 
@@ -24,7 +25,8 @@ export function write2D<TOut extends Vec2DLike>(x: number, y: number, out: TOut)
 export function write2D<TOut extends Vec2DLike>(x: number, y: number, out?: TOut): Vec2Like | TOut;
 export function write2D<TOut extends Vec2DLike>(x: number, y: number, out?: TOut): Vec2Like | TOut {
   if (isUndef(out)) {
-    return new vec2Constructor(x, y);
+    // Resolve the default lazily because Vec2 imports an operation that uses this writer.
+    return new (vec2Constructor ?? Vec2)(x, y);
   }
   if ("x" in out) {
     if (SET_2D in out) {

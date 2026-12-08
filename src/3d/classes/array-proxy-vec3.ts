@@ -1,6 +1,8 @@
 import { isFn } from "@fimbul-works/hvat";
 import { SET_3D } from "../../constants.js";
 import type { ProxyArrayVectorTarget } from "../../types.js";
+import { magnitude3D } from "../magnitude-3d.js";
+import { setMagnitude3D } from "../set-magnitude-3d.js";
 import type { ArrayVector3D, Settable3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
 
 /**
@@ -229,10 +231,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    return Math.sqrt(x * x + y * y + z * z);
+    return magnitude3D(this);
   }
 
   /**
@@ -240,13 +239,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const mag = Math.sqrt(x * x + y * y + z * z);
-    if (mag === 0) return;
-    const f = m / mag;
-    this[SET_3D](x * f, y * f, z * f);
+    setMagnitude3D(this, m, this);
   }
 
   /**

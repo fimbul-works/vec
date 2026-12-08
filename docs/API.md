@@ -6077,7 +6077,7 @@ Creates a new `Vec2` instance.
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `x` | The y-coordinate of the vector (defaults to `x`). |
+| `y?` | `number` | `0` | The y-coordinate of the vector (defaults to `0`). |
 
 ###### Returns
 
@@ -8909,7 +8909,7 @@ Creates a new `Vec2` instance.
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `x?` | `number` | `0` | The x-coordinate of the vector. |
-| `y?` | `number` | `x` | The y-coordinate of the vector (defaults to `x`). |
+| `y?` | `number` | `0` | The y-coordinate of the vector (defaults to `0`). |
 
 ###### Returns
 
@@ -16339,6 +16339,81 @@ Rotates a 2D vector 90 degrees clockwise (`(y, -x)`) and writes the result into 
 `TOut`
 
 The `out` vector.
+
+***
+
+### vec2()
+
+```ts
+function vec2(...args): Vec2Like;
+```
+
+Creates a 2D vector using the configured constructor.
+A single scalar fills every component. Otherwise, components are read left to right.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| ...`args` | (`number` \| `Iterable`\<`number`, `any`, `any`\>)[] | Numbers, vector instances, or numeric arrays, including typed arrays. |
+
+#### Returns
+
+[`Vec2Like`](#vec2like)
+
+#### Throws
+
+If too few components are supplied or an argument follows the last one used.
+
+***
+
+### vec3()
+
+```ts
+function vec3(...args): Vec3Like;
+```
+
+Creates a 3D vector using the configured constructor.
+A single scalar fills every component. Otherwise, components are read left to right.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| ...`args` | (`number` \| `Iterable`\<`number`, `any`, `any`\>)[] | Numbers, vector instances, or numeric arrays, including typed arrays. |
+
+#### Returns
+
+[`Vec3Like`](#vec3like)
+
+#### Throws
+
+If too few components are supplied or an argument follows the last one used.
+
+***
+
+### vec4()
+
+```ts
+function vec4(...args): Vec4Like;
+```
+
+Creates a 4D vector using the configured constructor.
+A single scalar fills every component. Otherwise, components are read left to right.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| ...`args` | (`number` \| `Iterable`\<`number`, `any`, `any`\>)[] | Numbers, vector instances, or numeric arrays, including typed arrays. |
+
+#### Returns
+
+[`Vec4Like`](#vec4like)
+
+#### Throws
+
+If too few components are supplied or an argument follows the last one used.
 
 ***
 

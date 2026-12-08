@@ -65,6 +65,16 @@ describe("Vec3", () => {
     expect(v.toString()).toBe("Vec3(1, 2, 3)");
   });
 
+  test("writes zero components for a zero target or zero-length input", () => {
+    const v = new Vec3(1, 1, 1);
+    v.magnitude = 0;
+    expect(v.xyz).toEqual([0, 0, 0]);
+
+    const zero = new Vec3(-0, 0, 0);
+    zero.magnitude = 5;
+    expect(zero.xyz).toEqual([0, 0, 0]);
+  });
+
   test("apply mutates in place and returns this", () => {
     const v = new Vec3(1, 2, 3);
     expect(v.apply(add3D, [4, 5, 6])).toBe(v);

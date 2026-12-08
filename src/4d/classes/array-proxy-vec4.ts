@@ -1,6 +1,8 @@
 import { isFn } from "@fimbul-works/hvat";
 import { SET_4D } from "../../constants.js";
 import type { ProxyArrayVectorTarget } from "../../types.js";
+import { magnitude4D } from "../magnitude-4d.js";
+import { setMagnitude4D } from "../set-magnitude-4d.js";
 import type { ArrayVector4D, Settable4D, Vec4DLike, Vec4Like, XYZWObject } from "../types.js";
 
 /**
@@ -264,11 +266,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    return Math.sqrt(x * x + y * y + z * z + w * w);
+    return magnitude4D(this);
   }
 
   /**
@@ -276,14 +274,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const z = this.target[this.iz];
-    const w = this.target[this.iw];
-    const mag = Math.sqrt(x * x + y * y + z * z + w * w);
-    if (mag === 0) return;
-    const f = m / mag;
-    this[SET_4D](x * f, y * f, z * f, w * f);
+    setMagnitude4D(this, m, this);
   }
 
   /**

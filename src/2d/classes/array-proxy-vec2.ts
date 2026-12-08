@@ -1,6 +1,8 @@
 import { isFn } from "@fimbul-works/hvat";
 import { SET_2D } from "../../constants.js";
 import type { ProxyArrayVectorTarget } from "../../types.js";
+import { magnitude2D } from "../magnitude-2d.js";
+import { setMagnitude2D } from "../set-magnitude-2d.js";
 import type { ArrayVector2D, Settable2D, Vec2DLike, Vec2Like, XYObject } from "../types.js";
 
 /**
@@ -201,9 +203,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    return Math.sqrt(x * x + y * y);
+    return magnitude2D(this);
   }
 
   /**
@@ -211,12 +211,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const x = this.target[this.ix];
-    const y = this.target[this.iy];
-    const mag = Math.sqrt(x * x + y * y);
-    if (mag === 0) return;
-    const f = m / mag;
-    this[SET_2D](x * f, y * f);
+    setMagnitude2D(this, m, this);
   }
 
   /**

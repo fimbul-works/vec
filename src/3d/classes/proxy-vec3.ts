@@ -1,3 +1,5 @@
+import { magnitude3D } from "../magnitude-3d.js";
+import { setMagnitude3D } from "../set-magnitude-3d.js";
 import type { ArrayVector3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
 
 /**
@@ -93,10 +95,7 @@ export class ProxyVec3 implements Vec3Like {
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    return Math.sqrt(x * x + y * y + z * z);
+    return magnitude3D(this);
   }
 
   /**
@@ -104,15 +103,7 @@ export class ProxyVec3 implements Vec3Like {
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    const mag = Math.sqrt(x * x + y * y + z * z);
-    if (mag === 0) return;
-    const f = m / mag;
-    this.setX(x * f);
-    this.setY(y * f);
-    this.setZ(z * f);
+    setMagnitude3D(this, m, this);
   }
 
   /**

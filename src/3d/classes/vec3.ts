@@ -1,3 +1,5 @@
+import { magnitude3D } from "../magnitude-3d.js";
+import { setMagnitude3D } from "../set-magnitude-3d.js";
 import type { ArrayVector3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
 
 /**
@@ -54,7 +56,7 @@ export class Vec3 implements Vec3Like {
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    return Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);
+    return magnitude3D(this);
   }
 
   /**
@@ -62,13 +64,7 @@ export class Vec3 implements Vec3Like {
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const { x, y, z } = this;
-    const mag = Math.sqrt(x * x + y * y + z * z);
-    if (mag === 0) return;
-    const f = m / mag;
-    this.x = x * f;
-    this.y = y * f;
-    this.z = z * f;
+    setMagnitude3D(this, m, this);
   }
 
   /**

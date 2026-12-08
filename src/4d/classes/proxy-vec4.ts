@@ -1,3 +1,5 @@
+import { magnitude4D } from "../magnitude-4d.js";
+import { setMagnitude4D } from "../set-magnitude-4d.js";
 import type { ArrayVector4D, Vec4DLike, Vec4Like, XYZWObject } from "../types.js";
 
 /**
@@ -114,11 +116,7 @@ export class ProxyVec4 implements Vec4Like {
    * @returns The magnitude of the vector.
    */
   get magnitude(): number {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    const w = this.getW();
-    return Math.sqrt(x * x + y * y + z * z + w * w);
+    return magnitude4D(this);
   }
 
   /**
@@ -126,17 +124,7 @@ export class ProxyVec4 implements Vec4Like {
    * @param m - The new magnitude.
    */
   set magnitude(m: number) {
-    const x = this.getX();
-    const y = this.getY();
-    const z = this.getZ();
-    const w = this.getW();
-    const mag = Math.sqrt(x * x + y * y + z * z + w * w);
-    if (mag === 0) return;
-    const f = m / mag;
-    this.setX(x * f);
-    this.setY(y * f);
-    this.setZ(z * f);
-    this.setW(w * f);
+    setMagnitude4D(this, m, this);
   }
 
   /**

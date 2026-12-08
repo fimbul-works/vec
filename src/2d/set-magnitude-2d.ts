@@ -1,5 +1,5 @@
 import type { Vec2DLike, Vec2Like } from "./types.js";
-import { write2D } from "./utils/index.js";
+import { write2D } from "./utils/write-2d.js";
 
 /**
  * Sets the magnitude (length) of a 2D vector while maintaining its direction.

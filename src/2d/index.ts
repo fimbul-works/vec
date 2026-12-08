@@ -48,5 +48,6 @@ export * from "./turn-left-2d.js";
 export * from "./turn-right-2d.js";
 export * from "./types.js";
 export * from "./utils/is-vec2-like.js";
+export * from "./utils/vec2.js";
 export { setVec2Constructor } from "./utils/write-2d.js";
 export * from "./zero-2d.js";

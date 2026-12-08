@@ -48,5 +48,6 @@ export * from "./set-magnitude-3d.js";
 export * from "./subtract-3d.js";
 export * from "./types.js";
 export * from "./utils/is-vec3-like.js";
+export * from "./utils/vec3.js";
 export { setVec3Constructor } from "./utils/write-3d.js";
 export * from "./zero-3d.js";

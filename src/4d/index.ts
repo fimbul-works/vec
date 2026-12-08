@@ -40,5 +40,6 @@ export * from "./set-magnitude-4d.js";
 export * from "./subtract-4d.js";
 export * from "./types.js";
 export * from "./utils/is-vec4-like.js";
+export * from "./utils/vec4.js";
 export { setVec4Constructor } from "./utils/write-4d.js";
 export * from "./zero-4d.js";

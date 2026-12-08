@@ -11,8 +11,8 @@ describe("Vec2", () => {
 
     const v1 = new Vec2(5);
     expect(v1.x).toBe(5);
-    expect(v1.y).toBe(5);
-    expect(v1.magnitude).toBeCloseTo(Math.sqrt(50));
+    expect(v1.y).toBe(0);
+    expect(v1.magnitude).toBeCloseTo(Math.sqrt(25));
 
     const v2 = new Vec2(3, 4);
     expect(v2.x).toBe(3);
@@ -51,6 +51,16 @@ describe("Vec2", () => {
     expect(v.toObject()).toEqual({ x: v.x, y: v.y });
     expect(v.toJSON()).toEqual({ x: v.x, y: v.y });
     expect(v.toString()).toBe(`Vec2(${v.x}, ${v.y})`);
+  });
+
+  test("writes zero components for a zero target or zero-length input", () => {
+    const v = new Vec2(1, 1);
+    v.magnitude = 0;
+    expect(v.xy).toEqual([0, 0]);
+
+    const zero = new Vec2(-0, 0);
+    zero.magnitude = 5;
+    expect(zero.xy).toEqual([0, 0]);
   });
 
   test("apply mutates in place and returns this", () => {

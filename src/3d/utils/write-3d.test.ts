@@ -75,4 +75,9 @@ describe("write3D and setVec3Constructor", () => {
     expect(reset).toBeInstanceOf(Vec3);
     expect(reset).not.toBeInstanceOf(GLVec3);
   });
+
+  test("setVec3Constructor should throw when passed a non-constructor", () => {
+    // @ts-expect-error
+    expect(() => setVec3Constructor({})).toThrow();
+  });
 });
