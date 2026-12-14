@@ -68,36 +68,6 @@
       "types": "./dist/esm/index.gl.d.ts",
       "import": "./dist/esm/index.gl.js",
       "require": "./dist/cjs/index.gl.js"
-    },
-    "./2d": {
-      "types": "./dist/esm/2d/index.d.ts",
-      "import": "./dist/esm/2d/index.js",
-      "require": "./dist/cjs/2d/index.js"
-    },
-    "./2d/gl": {
-      "types": "./dist/esm/2d/index.gl.d.ts",
-      "import": "./dist/esm/2d/index.gl.js",
-      "require": "./dist/cjs/2d/index.gl.js"
-    },
-    "./3d": {
-      "types": "./dist/esm/3d/index.d.ts",
-      "import": "./dist/esm/3d/index.js",
-      "require": "./dist/cjs/3d/index.js"
-    },
-    "./3d/gl": {
-      "types": "./dist/esm/3d/index.gl.d.ts",
-      "import": "./dist/esm/3d/index.gl.js",
-      "require": "./dist/cjs/3d/index.gl.js"
-    },
-    "./4d": {
-      "types": "./dist/esm/4d/index.d.ts",
-      "import": "./dist/esm/4d/index.js",
-      "require": "./dist/cjs/4d/index.js"
-    },
-    "./4d/gl": {
-      "types": "./dist/esm/4d/index.gl.d.ts",
-      "import": "./dist/esm/4d/index.gl.js",
-      "require": "./dist/cjs/4d/index.gl.js"
     }
   },
   "dependencies": {
