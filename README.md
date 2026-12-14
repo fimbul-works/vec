@@ -1,209 +1,120 @@
 # @fimbul-works/vec
 
-A high-performance TypeScript vector math library providing both **functional** and **object-oriented** APIs for 2D, 3D, and 4D vector operations with a focus on performance, type safety, and immutability.
+TypeScript vector math for 2D, 3D, and 4D. Use the same standalone operations with plain Cartesian objects, numeric tuples, floating-point typed arrays, and vector classes. Supply an output to reuse storage or work in place.
 
 [![npm version](https://badge.fury.io/js/%40fimbul-works%2Fvec.svg)](https://www.npmjs.com/package/@fimbul-works/vec)
-[![TypeScript](https://badges.frapsoft.com/typescript/code/typescript.svg?v=101)](https://github.com/microsoft/TypeScript)
 [![Bundle Size](https://img.shields.io/bundlephobia/minzip/@fimbul-works/vec)](https://bundlephobia.com/package/@fimbul-works/vec)
 
-## ✨ Highlights
+## Installation
 
-- **🎯 Two API Styles**: Choose between modern functional API (arrays) or classic OOP API (classes)
-- **🛡️ Type Safe**: Full TypeScript support with strict typing and array tuple types
-- **📏 Multiple Distance Metrics**: Euclidean, Manhattan, Chebyshev, and Minkowski
-- **🎮 Graphics Ready**: Homogeneous coordinates and RGB/RGBA color support
-- **🧮 Comprehensive**: Complete set of vector operations for game dev, graphics, and physics
-- **🌳 Tree-Shakeable**: Import only what you need with the functional API
-
-## 📦 Installation
-
-```bash
+```sh
 npm install @fimbul-works/vec
 ```
 
-## 🚀 Quick Start
+## Standalone operations
 
-### Functional API (Recommended)
+Vector-producing operations such as `add2D` allocate a vector class instance by default. Pass an `out` argument to write the result into that object and get it back. Scalar operations such as `magnitude2D` return a number.
 
-The **functional API** uses array tuples and is recommended for new projects:
+```ts
+import { add2D, magnitude2D, normalize2D } from "@fimbul-works/vec/2d";
 
-```typescript
-// Import the functional API
-import { add2D, magnitude2D, dot2D, normalize2D } from "@fimbul-works/vec/2d";
-import { add3D, cross3D } from "@fimbul-works/vec/3d";
+const position = { x: 3, y: 4 };
+const velocity = new Float32Array([1, 2]);
 
-// Type: ArrayVector2D = [number, number]
-const position: ArrayVector2D = [100, 200];
-const velocity: ArrayVector2D = [5, 10];
+const next = add2D(position, velocity); // Vec2 with x = 4, y = 6
+const speed = magnitude2D(position); // 5
 
-// Immutable operations return new arrays
-const newPosition = add2D(position, velocity); // [105, 210]
-const speed = magnitude2D(velocity); // 11.18...
-
-// 3D operations
-const v1: ArrayVector3D = [1, 2, 3];
-const v2: ArrayVector3D = [4, 5, 6];
-const sum = add3D(v1, v2); // [5, 7, 9]
-const cross = cross3D(v1, v2); // [-3, 6, -3]
-
-// Chain operations functionally
-const result = normalize2D(add2D(position, velocity));
+const unit: [number, number] = [0, 0];
+normalize2D(position, unit); // Writes [0.6, 0.8] into unit
+add2D(position, velocity, position); // Updates position in place
 ```
 
-**Benefits of the Functional API:**
-- ✅ Immutable - data never changes unexpectedly
-- ✅ Tree-shakeable - smaller bundles
-- ✅ Simple - just functions and arrays
-- ✅ Pattern-matching ready - works with destructuring
+The dimension-specific APIs include component-wise arithmetic, dot products, normalization, interpolation, projection, reflection, and Euclidean, Manhattan, Chebyshev, and Minkowski distances. The 2D and 3D APIs also provide rotation and cross-product operations.
 
-### OOP API (Legacy)
+## Vector containers
 
-The **OOP API** uses mutable classes and is maintained for backward compatibility:
+| Family                                               | Component storage                                                                                |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `Vec2`, `Vec3`, `Vec4`                               | Own their Cartesian components.                                                                  |
+| `ProxyVec2`, `ProxyVec3`, `ProxyVec4`                | Read and write components through callbacks you supply.                                          |
+| `ArrayProxyVec2`, `ArrayProxyVec3`, `ArrayProxyVec4` | Read and write an existing array or floating-point typed array at a configurable offset and gap. |
 
-```typescript
-import { Vec2, Vec3, Vec4 } from "@fimbul-works/vec";
+All three families expose Cartesian properties and an `.apply(operation, ...args)` method for chaining in-place operations. The method passes the receiver as both the input and destination.
 
-// Create and manipulate vectors
-const position = new Vec2(100, 200);
-const velocity = new Vec2(5, 10);
+```ts
+import { Vec3, normalize3D, scale3D, vec3 } from "@fimbul-works/vec/3d";
 
-position.add(velocity); // Mutates position
+const direction = new Vec3(3, 0, 4).apply(normalize3D).apply(scale3D, 5);
 
-// Method chaining
-const result = new Vec3(1, 0, 0)
-  .rotateY(Math.PI / 4)
-  .scale(2)
-  .normalize();
-
-// 3D graphics with homogeneous coordinates
-const point = new Vec4(x, y, z, 1);    // Point in 3D space
-const vector = new Vec4(dx, dy, dz, 0); // Direction in 3D space
-
-// Color manipulation with RGB accessors
-const color = new Vec3(0.8, 0.2, 0.4);
-color.r = 1.0; // Set red component
+const filled = vec3(2); // Vec3 with components 2, 2, 2
+const combined = vec3([1, 2], 3); // Vec3 with components 1, 2, 3
 ```
 
-## 📖 API Documentation
+An array proxy can expose a vector in interleaved data without copying it. The gap is the number of array elements skipped between component slots.
 
-Complete API documentation generated by TypeDoc:
+```ts
+import { ArrayProxyVec3, scale3D } from "@fimbul-works/vec/3d";
 
-### Functional API
-- **[2D Vector Functions](./docs/ArrayVector2D.md)** - Complete 2D functional API reference
-- **[3D Vector Functions](./docs/ArrayVector3D.md)** - Complete 3D functional API reference
-- **[4D Vector Functions](./docs/ArrayVector4D.md)** - Complete 4D functional API reference
-- **[Spherical Interpolation Functions](./docs/Slerp.md)** - Spherical Interpolation API reference
+const buffer = new Float32Array([1, 10, 2, 20, 3, 30]);
+const position = new ArrayProxyVec3(buffer, 0, 1, {
+  onChange: (vector) => console.log(vector.xyz),
+});
 
-### OOP API (Legacy)
-- **[Vec2 Class](./docs/Vec2.md)** - Complete Vec2 class documentation
-- **[Vec3 Class](./docs/Vec3.md)** - Complete Vec3 class documentation
-- **[Vec4 Class](./docs/Vec4.md)** - Complete Vec4 class documentation
-
-## 🎯 Common Operations
-
-### Functional API Examples
-
-```typescript
-import {
-  add2D, subtract2D, multiply2D, divide2D,
-  dot2D, cross2D,
-  magnitude2D, normalize2D, negate2D,
-  distance2D, distanceManhattan2D, distanceChebyshev2D,
-  lerp2D, clamp2D, limitMax2D, limitMin2D,
-  rotate2D, reflect2D, project2D,
-  angleBetween2D, angleX2D, angleY2D
-} from "@fimbul-works/vec/2d";
-
-// Vector arithmetic
-const v1: ArrayVector2D = [3, 4];
-const v2: ArrayVector2D = [1, 2];
-
-add2D(v1, v2);        // [4, 6]  - Addition
-subtract2D(v1, v2);   // [2, 2]  - Subtraction
-multiply2D(v1, v2);   // [3, 8]  - Component-wise multiplication
-divide2D(v1, v2);     // [3, 2]  - Component-wise division
-
-// Products
-dot2D(v1, v2);        // 11      - Dot product
-cross2D(v1, v2);      // 2       - 2D cross product (returns scalar)
-
-// Magnitude & normalization
-magnitude2D(v1);      // 5       - Vector length
-normalize2D(v1);     // [0.6, 0.8] - Unit vector
-negate2D(v1);        // [-3, -4] - Opposite direction
-
-// Distance metrics
-distance2D(v1, v2);           // 3.606  - Euclidean distance
-distanceManhattan2D(v1, v2);   // 4      - Manhattan distance
-distanceChebyshev2D(v1, v2);   // 2      - Chebyshev distance
-
-// Interpolation & clamping
-lerp2D(v1, v2, 0.5);  // [2, 3]  - Linear interpolation
-clamp2D(v1, 2, 8);     // Keeps magnitude between 2 and 8
-limitMax2D(v1, 3);     // Limits magnitude to maximum of 3
-limitMin2D(v1, 6);     // Ensures magnitude is at least 6
-
-// Rotation & reflection
-rotate2D(v1, Math.PI / 2);  // [-4, 3] - Rotate 90°
-reflect2D(v1, v2);          // Reflection
-
-// Angles
-angleBetween2D(v1, v2);  // Angle between vectors in radians
-angleX2D(v1);            // Angle with x-axis
+position.apply(scale3D, 2); // Logs [2, 4, 6] once
+// buffer now contains [2, 10, 4, 20, 6, 30]
 ```
 
-### Homogeneous Coordinates (4D)
+## Swizzles
 
-```typescript
-// 3D point: w = 1
-const point: ArrayVector4D = [x, y, z, 1];
+Use `getSwizzle(source, keys, out?)` to read two to four components in mask order. Repeated keys are allowed. The mask length determines the result dimension when the function allocates a vector.
 
-// 3D direction: w = 0
-const direction: ArrayVector4D = [dx, dy, dz, 0];
+Use `setSwizzle(source, keys, out)` to write the source components in canonical order into the destination positions named by the mask. The source width must match the mask length, and destination keys must be unique. Both helpers return the supplied destination and support overlapping input and output storage.
+
+```ts
+import { Vec2, Vec4, getSwizzle, setSwizzle } from "@fimbul-works/vec";
+
+const source = new Vec2(2, 7);
+const expanded = getSwizzle(source, "xxyy"); // Vec4 with components 2, 2, 7, 7
+
+const tuple: [number, number] = [0, 0];
+getSwizzle(source, "gr", tuple); // Writes [7, 2] into tuple
+
+const dest = new Vec4(1, 2, 3, 4);
+setSwizzle([8, 9], "wy", dest); // dest.xyzw is [1, 9, 3, 8]
+setSwizzle(source, "yx", source); // Swaps source.x and source.y
 ```
 
-## 🔄 Migration from OOP to Functional
+Each mask uses one lowercase naming family. `xyzw`, `rgba`, and `stpq` map to the same component positions, so aliases also work on plain objects, tuples, and typed arrays. A mask such as `"xg"` mixes families and is rejected.
 
-Migrating from the OOP API to the functional API is straightforward:
+## GL aliases and import paths
 
-| OOP (Vec2) | Functional (2D) |
-|-----------|-----------------|
-| `new Vec2(x, y)` | `[x, y]` as `ArrayVector2D` |
-| `Vec2.add(v1, v2)` | `add2D(v1, v2)` |
-| `v1.add(v2)` | `add2D(v1, v2)` |
-| `v.x` | `v[0]` |
-| `v.y` | `v[1]` |
-| `v.magnitude` | `magnitude2D(v)` |
-| `v.normalize()` | `normalize2D(v)` |
+Each container family has GL variants that expose color and texture-coordinate aliases alongside Cartesian properties. The available aliases follow the vector width, from `rg` and `st` in 2D to `rgba` and `stpq` in 4D.
 
-**Key differences:**
-- Functional API is **immutable** - returns new arrays instead of mutating
-- Uses **array indexing** `[0], [1]` instead of properties `.x, .y`
-- Functions are **standalone** instead of class methods
+```ts
+import { GLVec4, add4D } from "@fimbul-works/vec/gl";
 
-## 📦 Import Paths
-
-```typescript
-// Functional API (Recommended)
-import { add2D } from "@fimbul-works/vec/2d";
-import { add3D } from "@fimbul-works/vec/3d";
-import { add4D } from "@fimbul-works/vec/4d";
-
-// OOP API (Legacy)
-import { Vec2 } from "@fimbul-works/vec/vec2";
-import { Vec3 } from "@fimbul-works/vec/vec3";
-import { Vec4 } from "@fimbul-works/vec/vec4";
-
-// Types
-import type { ArrayVector2D } from "@fimbul-works/vec/2d";
-import type { ArrayVector3D } from "@fimbul-works/vec/3d";
-import type { ArrayVector4D } from "@fimbul-works/vec/4d";
+const color = new GLVec4(0.8, 0.2, 0.4, 1);
+color.r = 1;
+const brighter = add4D(color, [0, 0.1, 0, 0]); // Creates a GLVec4
 ```
 
-## 📄 License
+| Import path                                   | Exports and defaults                                                                        |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `@fimbul-works/vec`                           | All three dimensions and both swizzle helpers.                                              |
+| `@fimbul-works/vec/2d`, `/3d`, `/4d`          | Operations, types, and classes for one dimension.                                           |
+| `@fimbul-works/vec/gl`                        | Root exports with GL constructors registered as the defaults for all three dimensions.      |
+| `@fimbul-works/vec/2d/gl`, `/3d/gl`, `/4d/gl` | Dimension-specific exports with the corresponding GL constructor registered as the default. |
+
+GL registration updates the shared default constructors for operations that allocate vectors, including calls through the corresponding regular entry points. To use GL properties on specific vectors, import and instantiate the GL classes directly through a regular entry point.
+
+## API reference
+
+See the [generated API reference](./docs/API.md) for signatures, overloads, and parameters.
+
+# License
 
 MIT License - See [LICENSE](LICENSE) file for details.
 
 ---
 
-Built with ⚡ by [FimbulWorks](https://github.com/fimbul-works)
+Built with 📐 by [FimbulWorks](https://github.com/fimbul-works)

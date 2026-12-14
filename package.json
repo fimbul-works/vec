@@ -1,7 +1,7 @@
 {
   "name": "@fimbul-works/vec",
   "version": "3.0.0",
-  "description": "A comprehensive TypeScript vector math library providing 2D, 3D, and 4D vector operations with a focus on performance and type safety.",
+  "description": "2D, 3D, and 4D vector math for TypeScript with standalone operations, swizzles, array-backed vector views, and GLSL color and texture aliases.",
   "type": "module",
   "private": false,
   "license": "MIT",
@@ -15,19 +15,21 @@
     "url": "https://github.com/fimbul-works/vec/issues"
   },
   "keywords": [
+    "typescript",
+    "vector-math",
+    "vector",
+    "linear-algebra",
     "2d",
     "3d",
     "4d",
+    "swizzle",
+    "typed-array",
+    "interleaved-buffer",
+    "webgl",
+    "glsl",
     "computer-graphics",
-    "game-development",
-    "gamedev",
     "geometry",
-    "graphics",
-    "linear-algebra",
-    "math",
-    "physics",
-    "vector-math",
-    "vector"
+    "game-development"
   ],
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -98,10 +100,12 @@
       "require": "./dist/cjs/4d/index.gl.js"
     }
   },
+  "dependencies": {
+    "@fimbul-works/hvat": "^1.4.0"
+  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@fimbul-works/bundle-size": "^2.0.0",
-    "@fimbul-works/hvat": "^1.4.0",
     "tsdown": "^0.23.8",
     "tsx": "^4.23.15",
     "typedoc": "^0.28.20",
