@@ -16,6 +16,13 @@ export function fromAngleX2D(phi: number, magnitude?: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function fromAngleX2D<TOut extends Vec2DLike>(phi: number, magnitude: number | undefined, out: TOut): TOut;
+/**
+ * Creates a 2D vector from an angle relative to the positive x-axis.
+ * @param phi - Angle in radians.
+ * @param magnitude - Vector magnitude (defaults to `1` when `undefined`).
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function fromAngleX2D<TOut extends Vec2DLike>(phi: number, magnitude: number = 1, out?: TOut): Vec2Like | TOut {
   return write2D(magnitude * Math.cos(phi), magnitude * Math.sin(phi), out);
 }

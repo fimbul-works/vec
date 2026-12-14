@@ -18,6 +18,14 @@ export function clamp4D(v: Vec4DLike, min: number, max: number): Vec4Like;
  * @returns The `out` vector.
  */
 export function clamp4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, max: number, out: TOut): TOut;
+/**
+ * Clamps the magnitude of a 4D vector between `min` and `max`.
+ * @param v - Input vector.
+ * @param min - Minimum magnitude.
+ * @param max - Maximum magnitude.
+ * @param out - Optional target vector to receive the clamped vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function clamp4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, max: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

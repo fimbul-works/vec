@@ -16,6 +16,13 @@ export function limitMax3D(v: Vec3DLike, max: number): Vec3Like;
  * @returns The `out` vector.
  */
 export function limitMax3D<TOut extends Vec3DLike>(v: Vec3DLike, max: number, out: TOut): TOut;
+/**
+ * Limits the maximum magnitude of a 3D vector.
+ * @param v - Input vector.
+ * @param max - Maximum allowed magnitude.
+ * @param out - Optional target vector to receive the limited vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function limitMax3D<TOut extends Vec3DLike>(v: Vec3DLike, max: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

@@ -18,6 +18,14 @@ export function lerp3D(a: Vec3DLike, b: Vec3DLike, t: number): Vec3Like;
  * @returns The `out` vector.
  */
 export function lerp3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, t: number, out: TOut): TOut;
+/**
+ * Performs unclamped linear interpolation between two 3D vectors.
+ * @param a - Start vector (`t = 0`).
+ * @param b - End vector (`t = 1`).
+ * @param t - Interpolation parameter.
+ * @param out - Optional target vector to receive the interpolated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function lerp3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, t: number, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;

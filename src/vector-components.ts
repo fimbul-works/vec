@@ -1,6 +1,14 @@
 import { isNum } from "@fimbul-works/hvat";
 
-/** Collects constructor components from scalars and iterable vectors in argument order. */
+/**
+ * Collects constructor components from scalars and iterables in argument order.
+ * A single scalar fills every slot. Iteration stops once all slots are filled.
+ * @param size - Number of components to collect.
+ * @param args - Scalars and iterables supplying components from left to right.
+ * @returns The collected components in canonical order.
+ * @throws {RangeError} If there are too few components or another argument follows the last one used.
+ * @throws {TypeError} If a consumed component is nonnumeric or an argument cannot be iterated.
+ */
 export function vectorComponents(size: 2 | 3 | 4, args: readonly (number | Iterable<number>)[]): number[] {
   const first = args[0];
   if (args.length === 1 && isNum(first)) {

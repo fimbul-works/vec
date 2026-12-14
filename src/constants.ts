@@ -4,7 +4,7 @@
 export const PI2 = Math.PI * 2;
 
 /**
- * Internal symbol for atomic 2D vector assignment (e.g., so link  `ArrayProxyVec2` fires `onChange` once).
+ * Internal symbol for atomic 2D component assignment and a single array-proxy change notification.
  */
 export const SET_2D = Symbol("set2D");
 

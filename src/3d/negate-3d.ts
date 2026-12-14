@@ -14,6 +14,12 @@ export function negate3D(v: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function negate3D<TOut extends Vec3DLike>(v: Vec3DLike, out: TOut): TOut;
+/**
+ * Negates a 3D vector (`-v`).
+ * @param v - Input vector.
+ * @param out - Optional target vector to receive the negated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function negate3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

@@ -18,6 +18,14 @@ export function rotateYAround3D(v: Vec3DLike, phi: number, axis: Vec3DLike): Vec
  * @returns The `out` vector.
  */
 export function rotateYAround3D<TOut extends Vec3DLike>(v: Vec3DLike, phi: number, axis: Vec3DLike, out: TOut): TOut;
+/**
+ * Rotates a 3D point around an axis parallel to the y-axis passing through `axis` by `phi` radians.
+ * @param v - Point to rotate.
+ * @param phi - Rotation angle in radians.
+ * @param axis - Pivot point to rotate around.
+ * @param out - Optional target vector to receive the rotated point.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function rotateYAround3D<TOut extends Vec3DLike>(
   v: Vec3DLike,
   phi: number,

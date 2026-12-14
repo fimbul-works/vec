@@ -16,6 +16,13 @@ export function scale4D(v: Vec4DLike, scalar: number): Vec4Like;
  * @returns The `out` vector.
  */
 export function scale4D<TOut extends Vec4DLike>(v: Vec4DLike, scalar: number, out: TOut): TOut;
+/**
+ * Scales a 4D vector by a scalar value.
+ * @param v - Input vector.
+ * @param scalar - Scalar multiplier.
+ * @param out - Optional target vector to receive the scaled vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function scale4D<TOut extends Vec4DLike>(v: Vec4DLike, scalar: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

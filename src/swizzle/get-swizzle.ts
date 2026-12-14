@@ -11,20 +11,42 @@ import { vectorWidth } from "./vector-width.js";
 import { writeSwizzleComponents } from "./write-swizzle-components.js";
 
 /**
- * Reads two to four components in mask order. Keys may repeat and must come
- * from a single family (xyzw, rgba, or stpq). Without an output, allocates
- * a vector using the configured constructor for the mask length.
+ * Reads components in mask order, allowing repeats.
+ * @param source - Vector supplying the components.
+ * @param keys - Two to four lowercase letters from one of xyzw, rgba, or stpq.
+ * @param out - Omit this argument or pass undefined to allocate a vector.
+ * @returns A new vector from the configured constructor for the mask length.
+ * @throws {TypeError} If the mask is invalid, a vector shape is unsupported, or a required component is nonnumeric.
+ * @throws {RangeError} If the mask length or a component index is out of range, or the destination is too short.
  */
 export function getSwizzle<V extends Vector, const K extends string>(
   source: V,
   keys: K & ReadKeys<NoInfer<V>, K>,
   out?: undefined,
 ): ReadResult<K>;
+/**
+ * Reads components in mask order, allowing repeats.
+ * @param source - Vector supplying the components.
+ * @param keys - Two to four lowercase letters from one of xyzw, rgba, or stpq.
+ * @param out - Destination with at least as many components as there are keys. Extra components retain their values.
+ * @returns The destination vector.
+ * @throws {TypeError} If the mask is invalid, a vector shape is unsupported, or a required component is nonnumeric.
+ * @throws {RangeError} If the mask length or a component index is out of range, or the destination is too short.
+ */
 export function getSwizzle<V extends Vector, const K extends string, O extends Vector>(
   source: V,
   keys: K & ReadKeys<NoInfer<V>, K>,
   out: O & ReadOutput<NoInfer<K>, O>,
 ): O;
+/**
+ * Reads components in mask order, allowing repeats.
+ * @param source - Vector supplying the components.
+ * @param keys - Two to four lowercase letters from one of xyzw, rgba, or stpq.
+ * @param out - Optional destination with at least as many components as there are keys.
+ * @returns The destination vector when supplied, or a new vector from the configured constructor.
+ * @throws {TypeError} If the mask is invalid, a vector shape is unsupported, or a required component is nonnumeric.
+ * @throws {RangeError} If the mask length or a component index is out of range, or the destination is too short.
+ */
 export function getSwizzle(source: Vector, keys: string, out?: Vector): Vector | Vec2Like | Vec3Like | Vec4Like {
   const indices = parseMask(keys, vectorWidth(source));
   const outWidth = out === undefined ? indices.length : vectorWidth(out);

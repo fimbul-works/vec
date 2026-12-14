@@ -16,6 +16,13 @@ export function setMagnitude2D(v: Vec2DLike, newMag: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function setMagnitude2D<TOut extends Vec2DLike>(v: Vec2DLike, newMag: number, out: TOut): TOut;
+/**
+ * Sets the magnitude (length) of a 2D vector while maintaining its direction.
+ * @param v - Input vector.
+ * @param newMag - Target magnitude.
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function setMagnitude2D<TOut extends Vec2DLike>(v: Vec2DLike, newMag: number, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

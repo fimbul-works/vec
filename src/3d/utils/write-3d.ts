@@ -6,8 +6,9 @@ import type { Settable3D, Vec3DLike, Vec3Like } from "../types.js";
 let vec3Constructor: (new (x: number, y: number, z: number) => Vec3Like) | undefined;
 
 /**
- * Set a new constructor when creating new 3D vectors.
- * @param newVec3 - 3D vector class constructor.
+ * Sets the default constructor used by 3D operations that allocate a vector.
+ * @param newVec3 - Constructor that accepts the Cartesian components in order.
+ * @throws {Error} If the supplied value is not a constructor.
  */
 export function setVec3Constructor(newVec3: new (x: number, y: number, z: number) => Vec3Like) {
   if (!isConstructor(newVec3)) throw new Error("Not a constructor");
@@ -15,15 +16,39 @@ export function setVec3Constructor(newVec3: new (x: number, y: number, z: number
 }
 
 /**
- * Writes `(x, y, z)` into `out`, or allocates a new {@link Vec3Like} when `out` is omitted.
+ * Allocates a vector with the supplied Cartesian components.
  * @param x - The x-component to write.
  * @param y - The y-component to write.
  * @param z - The z-component to write.
- * @returns A new {@link Vec3Like} instance when `out` is omitted, or `out` itself when provided.
+ * @returns A new vector from the configured constructor.
  */
 export function write3D(x: number, y: number, z: number): Vec3Like;
+/**
+ * Assigns the Cartesian components to the supplied destination.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param z - Z-component value to write.
+ * @param out - Destination to receive the components.
+ * @returns The supplied destination.
+ */
 export function write3D<TOut extends Vec3DLike>(x: number, y: number, z: number, out: TOut): TOut;
+/**
+ * Writes the Cartesian components into the supplied destination or allocates a vector.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param z - Z-component value to write.
+ * @param out - Optional destination to receive the components.
+ * @returns The destination when supplied, or a new vector from the configured constructor.
+ */
 export function write3D<TOut extends Vec3DLike>(x: number, y: number, z: number, out?: TOut): Vec3Like | TOut;
+/**
+ * Writes the Cartesian components into the supplied destination or allocates a vector.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param z - Z-component value to write.
+ * @param out - Optional destination to receive the components.
+ * @returns The destination when supplied, or a new vector from the configured constructor.
+ */
 export function write3D<TOut extends Vec3DLike>(x: number, y: number, z: number, out?: TOut): Vec3Like | TOut {
   if (isUndef(out)) {
     // Resolve the default lazily because Vec3 imports an operation that uses this writer.

@@ -16,6 +16,13 @@ export function lookAt3D(v: Vec3DLike, target: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function lookAt3D<TOut extends Vec3DLike>(v: Vec3DLike, target: Vec3DLike, out: TOut): TOut;
+/**
+ * Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
+ * @param v - Input vector.
+ * @param target - Target direction vector.
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function lookAt3D<TOut extends Vec3DLike>(v: Vec3DLike, target: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

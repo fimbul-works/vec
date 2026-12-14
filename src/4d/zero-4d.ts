@@ -12,6 +12,11 @@ export function zero4D(): Vec4Like;
  * @returns The `out` vector.
  */
 export function zero4D<TOut extends Vec4DLike>(out: TOut): TOut;
+/**
+ * Produces a zero 4D vector `(0, 0, 0, 0)`.
+ * @param out - Optional target vector to zero out.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function zero4D<TOut extends Vec4DLike>(out?: TOut): Vec4Like | TOut {
   return write4D(0, 0, 0, 0, out);
 }

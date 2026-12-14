@@ -23,6 +23,14 @@ export function fromSphericalCoords3D<TOut extends Vec3DLike>(
   magnitude: number | undefined,
   out: TOut,
 ): TOut;
+/**
+ * Creates a 3D vector from spherical coordinates `(theta, phi, magnitude)`.
+ * @param theta - Polar angle from the positive z-axis in radians.
+ * @param phi - Azimuthal angle in the xy-plane in radians.
+ * @param magnitude - Vector magnitude / radius (defaults to `1` when `undefined`).
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function fromSphericalCoords3D<TOut extends Vec3DLike>(
   theta: number,
   phi: number,

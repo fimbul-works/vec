@@ -14,6 +14,12 @@ export function negate4D(v: Vec4DLike): Vec4Like;
  * @returns The `out` vector.
  */
 export function negate4D<TOut extends Vec4DLike>(v: Vec4DLike, out: TOut): TOut;
+/**
+ * Negates a 4D vector (`-v`).
+ * @param v - Input vector.
+ * @param out - Optional target vector to receive the negated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function negate4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

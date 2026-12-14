@@ -16,6 +16,13 @@ export function project3D(a: Vec3DLike, b: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function project3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out: TOut): TOut;
+/**
+ * Projects vector `a` onto vector `b`.
+ * @param a - Vector to project.
+ * @param b - Vector to project onto.
+ * @param out - Optional target vector to receive the projected vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function project3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;

@@ -16,6 +16,13 @@ export function limitMin2D(v: Vec2DLike, min: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function limitMin2D<TOut extends Vec2DLike>(v: Vec2DLike, min: number, out: TOut): TOut;
+/**
+ * Limits the minimum magnitude of a 2D vector.
+ * @param v - Input vector.
+ * @param min - Minimum allowed magnitude.
+ * @param out - Optional target vector to receive the limited vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function limitMin2D<TOut extends Vec2DLike>(v: Vec2DLike, min: number, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

@@ -18,6 +18,14 @@ export function lerp2D(a: Vec2DLike, b: Vec2DLike, t: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function lerp2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, t: number, out: TOut): TOut;
+/**
+ * Performs unclamped linear interpolation between two 2D vectors.
+ * @param a - Start vector (`t = 0`).
+ * @param b - End vector (`t = 1`).
+ * @param t - Interpolation parameter.
+ * @param out - Optional target vector to receive the interpolated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function lerp2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, t: number, out?: TOut): Vec2Like | TOut {
   let ax: number;
   let ay: number;

@@ -12,6 +12,11 @@ export function zero2D(): Vec2Like;
  * @returns The `out` vector.
  */
 export function zero2D<TOut extends Vec2DLike>(out: TOut): TOut;
+/**
+ * Produces a zero 2D vector `(0, 0)`.
+ * @param out - Optional target vector to zero out.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function zero2D<TOut extends Vec2DLike>(out?: TOut): Vec2Like | TOut {
   return write2D(0, 0, out);
 }

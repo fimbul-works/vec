@@ -16,6 +16,13 @@ export function scale3D(v: Vec3DLike, scalar: number): Vec3Like;
  * @returns The `out` vector.
  */
 export function scale3D<TOut extends Vec3DLike>(v: Vec3DLike, scalar: number, out: TOut): TOut;
+/**
+ * Scales a 3D vector by a scalar value.
+ * @param v - Input vector.
+ * @param scalar - Scalar multiplier.
+ * @param out - Optional target vector to receive the scaled vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function scale3D<TOut extends Vec3DLike>(v: Vec3DLike, scalar: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

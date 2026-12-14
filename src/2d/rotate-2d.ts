@@ -16,6 +16,13 @@ export function rotate2D(v: Vec2DLike, phi: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function rotate2D<TOut extends Vec2DLike>(v: Vec2DLike, phi: number, out: TOut): TOut;
+/**
+ * Rotates a 2D vector counter-clockwise around the origin by `phi` radians.
+ * @param v - Input vector.
+ * @param phi - Rotation angle in radians.
+ * @param out - Optional target vector to receive the rotated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function rotate2D<TOut extends Vec2DLike>(v: Vec2DLike, phi: number, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

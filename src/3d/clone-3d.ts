@@ -14,6 +14,12 @@ export function clone3D(v: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function clone3D<TOut extends Vec3DLike>(v: Vec3DLike, out: TOut): TOut;
+/**
+ * Copies all Cartesian components of the source vector.
+ * @param v - Vector to clone.
+ * @param out - Optional target vector to receive the cloned components.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function clone3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

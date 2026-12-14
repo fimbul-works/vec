@@ -16,6 +16,13 @@ export function reflect2D(v: Vec2DLike, normal: Vec2DLike): Vec2Like;
  * @returns The `out` vector.
  */
 export function reflect2D<TOut extends Vec2DLike>(v: Vec2DLike, normal: Vec2DLike, out: TOut): TOut;
+/**
+ * Reflects a 2D vector across a normalized `normal` vector.
+ * @param v - Vector to reflect.
+ * @param normal - Normalized normal vector to reflect across.
+ * @param out - Optional target vector to receive the reflected vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function reflect2D<TOut extends Vec2DLike>(v: Vec2DLike, normal: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

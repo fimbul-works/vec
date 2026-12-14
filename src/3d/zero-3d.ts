@@ -12,6 +12,11 @@ export function zero3D(): Vec3Like;
  * @returns The `out` vector.
  */
 export function zero3D<TOut extends Vec3DLike>(out: TOut): TOut;
+/**
+ * Produces a zero 3D vector `(0, 0, 0)`.
+ * @param out - Optional target vector to zero out.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function zero3D<TOut extends Vec3DLike>(out?: TOut): Vec3Like | TOut {
   return write3D(0, 0, 0, out);
 }

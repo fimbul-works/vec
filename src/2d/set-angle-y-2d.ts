@@ -16,6 +16,13 @@ export function setAngleY2D(v: Vec2DLike, phi: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function setAngleY2D<TOut extends Vec2DLike>(v: Vec2DLike, phi: number, out: TOut): TOut;
+/**
+ * Sets the angle between the vector and the positive y-axis, maintaining the vector's magnitude.
+ * @param v - Input vector.
+ * @param phi - The new angle in radians.
+ * @param out - Optional target vector to receive the rotated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function setAngleY2D<TOut extends Vec2DLike>(v: Vec2DLike, phi: number, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

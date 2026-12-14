@@ -14,6 +14,12 @@ export function normalize4D(v: Vec4DLike): Vec4Like;
  * @returns The `out` vector.
  */
 export function normalize4D<TOut extends Vec4DLike>(v: Vec4DLike, out: TOut): TOut;
+/**
+ * Normalizes a 4D vector to unit length (returns `(0, 0, 0, 0)` for a zero vector).
+ * @param v - Input vector.
+ * @param out - Optional target vector to receive the normalized vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function normalize4D<TOut extends Vec4DLike>(v: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

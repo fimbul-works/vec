@@ -14,6 +14,12 @@ export function normalize3D(v: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function normalize3D<TOut extends Vec3DLike>(v: Vec3DLike, out: TOut): TOut;
+/**
+ * Normalizes a 3D vector to unit length (returns `(0, 0, 0)` for a zero vector).
+ * @param v - Input vector.
+ * @param out - Optional target vector to receive the normalized vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function normalize3D<TOut extends Vec3DLike>(v: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

@@ -16,6 +16,13 @@ export function limitMin3D(v: Vec3DLike, min: number): Vec3Like;
  * @returns The `out` vector.
  */
 export function limitMin3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, out: TOut): TOut;
+/**
+ * Limits the minimum magnitude of a 3D vector.
+ * @param v - Input vector.
+ * @param min - Minimum allowed magnitude.
+ * @param out - Optional target vector to receive the limited vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function limitMin3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

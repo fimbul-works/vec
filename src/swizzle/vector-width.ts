@@ -1,5 +1,11 @@
 import type { Vector } from "./types.js";
 
+/**
+ * Determines the available vector width from indexed length or Cartesian property presence.
+ * @param vector - Vector whose width to determine.
+ * @returns The array or view length, or the number of consecutive Cartesian properties starting at x.
+ * @throws {TypeError} If the input has an unsupported vector shape.
+ */
 export function vectorWidth(vector: Vector): number {
   if (Array.isArray(vector) || vector instanceof Float32Array || vector instanceof Float64Array) {
     return vector.length;

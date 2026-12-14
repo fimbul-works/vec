@@ -16,6 +16,13 @@ export function lookAt2D(v: Vec2DLike, target: Vec2DLike): Vec2Like;
  * @returns The `out` vector.
  */
 export function lookAt2D<TOut extends Vec2DLike>(v: Vec2DLike, target: Vec2DLike, out: TOut): TOut;
+/**
+ * Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
+ * @param v - Input vector.
+ * @param target - Target direction vector.
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function lookAt2D<TOut extends Vec2DLike>(v: Vec2DLike, target: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

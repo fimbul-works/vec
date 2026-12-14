@@ -16,6 +16,13 @@ export function divide4D(a: Vec4DLike, b: Vec4DLike): Vec4Like;
  * @returns The `out` vector.
  */
 export function divide4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out: TOut): TOut;
+/**
+ * Divides vector `a` by vector `b` component-wise (`a / b`).
+ * @param a - Dividend vector.
+ * @param b - Divisor vector.
+ * @param out - Optional target vector to receive the quotient.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function divide4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;

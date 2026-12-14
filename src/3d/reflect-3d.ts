@@ -16,6 +16,13 @@ export function reflect3D(v: Vec3DLike, normal: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function reflect3D<TOut extends Vec3DLike>(v: Vec3DLike, normal: Vec3DLike, out: TOut): TOut;
+/**
+ * Reflects a 3D vector across a normalized `normal` vector.
+ * @param v - Vector to reflect.
+ * @param normal - Normalized normal vector to reflect across.
+ * @param out - Optional target vector to receive the reflected vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function reflect3D<TOut extends Vec3DLike>(v: Vec3DLike, normal: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

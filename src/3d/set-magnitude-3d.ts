@@ -16,6 +16,13 @@ export function setMagnitude3D(v: Vec3DLike, newMag: number): Vec3Like;
  * @returns The `out` vector.
  */
 export function setMagnitude3D<TOut extends Vec3DLike>(v: Vec3DLike, newMag: number, out: TOut): TOut;
+/**
+ * Sets the magnitude (length) of a 3D vector while maintaining its direction.
+ * @param v - Input vector.
+ * @param newMag - Target magnitude.
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function setMagnitude3D<TOut extends Vec3DLike>(v: Vec3DLike, newMag: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

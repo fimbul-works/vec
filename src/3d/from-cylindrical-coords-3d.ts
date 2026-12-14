@@ -18,6 +18,14 @@ export function fromCylindricalCoords3D(r: number, phi: number, z: number): Vec3
  * @returns The `out` vector.
  */
 export function fromCylindricalCoords3D<TOut extends Vec3DLike>(r: number, phi: number, z: number, out: TOut): TOut;
+/**
+ * Creates a 3D vector from cylindrical coordinates `(r, phi, z)`.
+ * @param r - Radial distance in the xy-plane.
+ * @param phi - Azimuthal angle in radians.
+ * @param z - Height along the z-axis.
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function fromCylindricalCoords3D<TOut extends Vec3DLike>(
   r: number,
   phi: number,

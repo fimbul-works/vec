@@ -16,6 +16,13 @@ export function setMagnitude4D(v: Vec4DLike, newMag: number): Vec4Like;
  * @returns The `out` vector.
  */
 export function setMagnitude4D<TOut extends Vec4DLike>(v: Vec4DLike, newMag: number, out: TOut): TOut;
+/**
+ * Sets the magnitude (length) of a 4D vector while maintaining its direction.
+ * @param v - Input vector.
+ * @param newMag - Target magnitude.
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function setMagnitude4D<TOut extends Vec4DLike>(v: Vec4DLike, newMag: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

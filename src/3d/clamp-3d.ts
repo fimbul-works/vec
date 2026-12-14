@@ -18,6 +18,14 @@ export function clamp3D(v: Vec3DLike, min: number, max: number): Vec3Like;
  * @returns The `out` vector.
  */
 export function clamp3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, max: number, out: TOut): TOut;
+/**
+ * Clamps the magnitude of a 3D vector between `min` and `max`.
+ * @param v - Input vector.
+ * @param min - Minimum magnitude.
+ * @param max - Maximum magnitude.
+ * @param out - Optional target vector to receive the clamped vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function clamp3D<TOut extends Vec3DLike>(v: Vec3DLike, min: number, max: number, out?: TOut): Vec3Like | TOut {
   let vx: number;
   let vy: number;

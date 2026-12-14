@@ -14,6 +14,12 @@ export function normalize2D(v: Vec2DLike): Vec2Like;
  * @returns The `out` vector.
  */
 export function normalize2D<TOut extends Vec2DLike>(v: Vec2DLike, out: TOut): TOut;
+/**
+ * Normalizes a 2D vector to unit length (returns `(0, 0)` for a zero vector).
+ * @param v - Input vector.
+ * @param out - Optional target vector to receive the normalized vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function normalize2D<TOut extends Vec2DLike>(v: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

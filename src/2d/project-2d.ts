@@ -16,6 +16,13 @@ export function project2D(a: Vec2DLike, b: Vec2DLike): Vec2Like;
  * @returns The `out` vector.
  */
 export function project2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, out: TOut): TOut;
+/**
+ * Projects vector `a` onto vector `b`.
+ * @param a - Vector to project.
+ * @param b - Vector to project onto.
+ * @param out - Optional target vector to receive the projected vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function project2D<TOut extends Vec2DLike>(a: Vec2DLike, b: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let ax: number;
   let ay: number;

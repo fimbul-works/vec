@@ -88,6 +88,8 @@ Range of min and max component indices.
 
 readonly \[`number`, `number`\]
 
+The inclusive first and last component indices in the backing array.
+
 ##### magnitude
 
 ###### Get Signature
@@ -139,6 +141,8 @@ Get the current offset in the target array.
 ###### Returns
 
 `number`
+
+The index of the first component in the backing array.
 
 ###### Set Signature
 
@@ -535,6 +539,8 @@ Range of min and max component indices.
 
 readonly \[`number`, `number`\]
 
+The inclusive first and last component indices in the backing array.
+
 ##### magnitude
 
 ###### Get Signature
@@ -586,6 +592,8 @@ Get the current offset in the target array.
 ###### Returns
 
 `number`
+
+The index of the first component in the backing array.
 
 ###### Set Signature
 
@@ -1026,6 +1034,8 @@ Range of min and max component indices.
 
 readonly \[`number`, `number`\]
 
+The inclusive first and last component indices in the backing array.
+
 ##### magnitude
 
 ###### Get Signature
@@ -1077,6 +1087,8 @@ Get the current offset in the target array.
 ###### Returns
 
 `number`
+
+The index of the first component in the backing array.
 
 ###### Set Signature
 
@@ -1560,6 +1572,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -1570,9 +1584,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -1595,6 +1609,8 @@ Range of min and max component indices.
 ###### Returns
 
 readonly \[`number`, `number`\]
+
+The inclusive first and last component indices in the backing array.
 
 ###### Inherited from
 
@@ -1656,6 +1672,8 @@ Get the current offset in the target array.
 
 `number`
 
+The index of the first component in the backing array.
+
 ###### Set Signature
 
 ```ts
@@ -1700,6 +1718,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -1710,9 +1730,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -1736,6 +1756,8 @@ Gets a copy of the components in `rg` order.
 
 [`ArrayVector2D`](#arrayvector2d)
 
+A tuple containing the components in `rg` order.
+
 ###### Set Signature
 
 ```ts
@@ -1746,9 +1768,9 @@ Sets all components in `rg` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rg` | [`ArrayVector2D`](#arrayvector2d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rg` | [`ArrayVector2D`](#arrayvector2d) | Values for the components in `rg` order. |
 
 ###### Returns
 
@@ -1772,6 +1794,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -1782,9 +1806,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -1808,6 +1832,8 @@ Gets a copy of the components in `st` order.
 
 [`ArrayVector2D`](#arrayvector2d)
 
+A tuple containing the components in `st` order.
+
 ###### Set Signature
 
 ```ts
@@ -1818,9 +1844,9 @@ Sets all components in `st` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `st` | [`ArrayVector2D`](#arrayvector2d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `st` | [`ArrayVector2D`](#arrayvector2d) | Values for the components in `st` order. |
 
 ###### Returns
 
@@ -1844,6 +1870,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -1854,9 +1882,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -2280,6 +2308,8 @@ Gets the blue color channel alias for `z`.
 
 `number`
 
+The blue color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -2290,9 +2320,9 @@ Sets the blue color channel alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `b` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `b` | `number` | New blue color channel value. |
 
 ###### Returns
 
@@ -2316,6 +2346,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -2326,9 +2358,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -2351,6 +2383,8 @@ Range of min and max component indices.
 ###### Returns
 
 readonly \[`number`, `number`\]
+
+The inclusive first and last component indices in the backing array.
 
 ###### Inherited from
 
@@ -2412,6 +2446,8 @@ Get the current offset in the target array.
 
 `number`
 
+The index of the first component in the backing array.
+
 ###### Set Signature
 
 ```ts
@@ -2456,6 +2492,8 @@ Gets the `p` texture coordinate alias for `z`.
 
 `number`
 
+The p texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -2466,9 +2504,9 @@ Sets the `p` texture coordinate alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `p` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `p` | `number` | New p texture coordinate value. |
 
 ###### Returns
 
@@ -2492,6 +2530,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -2502,9 +2542,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -2528,6 +2568,8 @@ Gets a copy of the components in `rgb` order.
 
 [`ArrayVector3D`](#arrayvector3d)
 
+A tuple containing the components in `rgb` order.
+
 ###### Set Signature
 
 ```ts
@@ -2538,9 +2580,9 @@ Sets all components in `rgb` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rgb` | [`ArrayVector3D`](#arrayvector3d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rgb` | [`ArrayVector3D`](#arrayvector3d) | Values for the components in `rgb` order. |
 
 ###### Returns
 
@@ -2564,6 +2606,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -2574,9 +2618,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -2600,6 +2644,8 @@ Gets a copy of the components in `stp` order.
 
 [`ArrayVector3D`](#arrayvector3d)
 
+A tuple containing the components in `stp` order.
+
 ###### Set Signature
 
 ```ts
@@ -2610,9 +2656,9 @@ Sets all components in `stp` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `stp` | [`ArrayVector3D`](#arrayvector3d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `stp` | [`ArrayVector3D`](#arrayvector3d) | Values for the components in `stp` order. |
 
 ###### Returns
 
@@ -2636,6 +2682,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -2646,9 +2694,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -3120,6 +3168,8 @@ Gets the alpha color channel alias for `w`.
 
 `number`
 
+The alpha color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -3130,9 +3180,9 @@ Sets the alpha color channel alias for `w`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `a` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | New alpha color channel value. |
 
 ###### Returns
 
@@ -3156,6 +3206,8 @@ Gets the blue color channel alias for `z`.
 
 `number`
 
+The blue color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -3166,9 +3218,9 @@ Sets the blue color channel alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `b` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `b` | `number` | New blue color channel value. |
 
 ###### Returns
 
@@ -3192,6 +3244,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -3202,9 +3256,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -3227,6 +3281,8 @@ Range of min and max component indices.
 ###### Returns
 
 readonly \[`number`, `number`\]
+
+The inclusive first and last component indices in the backing array.
 
 ###### Inherited from
 
@@ -3288,6 +3344,8 @@ Get the current offset in the target array.
 
 `number`
 
+The index of the first component in the backing array.
+
 ###### Set Signature
 
 ```ts
@@ -3332,6 +3390,8 @@ Gets the `p` texture coordinate alias for `z`.
 
 `number`
 
+The p texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -3342,9 +3402,9 @@ Sets the `p` texture coordinate alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `p` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `p` | `number` | New p texture coordinate value. |
 
 ###### Returns
 
@@ -3368,6 +3428,8 @@ Gets the `q` texture coordinate alias for `w`.
 
 `number`
 
+The q texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -3378,9 +3440,9 @@ Sets the `q` texture coordinate alias for `w`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `q` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `q` | `number` | New q texture coordinate value. |
 
 ###### Returns
 
@@ -3404,6 +3466,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -3414,9 +3478,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -3440,6 +3504,8 @@ Gets a copy of the components in `rgba` order.
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple containing the components in `rgba` order.
+
 ###### Set Signature
 
 ```ts
@@ -3450,9 +3516,9 @@ Sets all components in `rgba` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rgba` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rgba` | [`ArrayVector4D`](#arrayvector4d) | Values for the components in `rgba` order. |
 
 ###### Returns
 
@@ -3476,6 +3542,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -3486,9 +3554,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -3512,6 +3580,8 @@ Gets a copy of the components in `stpq` order.
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple containing the components in `stpq` order.
+
 ###### Set Signature
 
 ```ts
@@ -3522,9 +3592,9 @@ Sets all components in `stpq` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `stpq` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `stpq` | [`ArrayVector4D`](#arrayvector4d) | Values for the components in `stpq` order. |
 
 ###### Returns
 
@@ -3548,6 +3618,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -3558,9 +3630,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -4053,6 +4125,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -4063,9 +4137,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -4131,6 +4205,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -4141,9 +4217,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -4167,6 +4243,8 @@ Gets a copy of the components in `rg` order.
 
 [`ArrayVector2D`](#arrayvector2d)
 
+A tuple containing the components in `rg` order.
+
 ###### Set Signature
 
 ```ts
@@ -4177,9 +4255,9 @@ Sets all components in `rg` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rg` | [`ArrayVector2D`](#arrayvector2d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rg` | [`ArrayVector2D`](#arrayvector2d) | Values for the components in `rg` order. |
 
 ###### Returns
 
@@ -4203,6 +4281,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -4213,9 +4293,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -4239,6 +4319,8 @@ Gets a copy of the components in `st` order.
 
 [`ArrayVector2D`](#arrayvector2d)
 
+A tuple containing the components in `st` order.
+
 ###### Set Signature
 
 ```ts
@@ -4249,9 +4331,9 @@ Sets all components in `st` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `st` | [`ArrayVector2D`](#arrayvector2d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `st` | [`ArrayVector2D`](#arrayvector2d) | Values for the components in `st` order. |
 
 ###### Returns
 
@@ -4275,6 +4357,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -4285,9 +4369,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -4628,6 +4712,8 @@ Gets the blue color channel alias for `z`.
 
 `number`
 
+The blue color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -4638,9 +4724,9 @@ Sets the blue color channel alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `b` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `b` | `number` | New blue color channel value. |
 
 ###### Returns
 
@@ -4664,6 +4750,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -4674,9 +4762,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -4742,6 +4830,8 @@ Gets the `p` texture coordinate alias for `z`.
 
 `number`
 
+The p texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -4752,9 +4842,9 @@ Sets the `p` texture coordinate alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `p` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `p` | `number` | New p texture coordinate value. |
 
 ###### Returns
 
@@ -4778,6 +4868,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -4788,9 +4880,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -4814,6 +4906,8 @@ Gets a copy of the components in `rgb` order.
 
 [`ArrayVector3D`](#arrayvector3d)
 
+A tuple containing the components in `rgb` order.
+
 ###### Set Signature
 
 ```ts
@@ -4824,9 +4918,9 @@ Sets all components in `rgb` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rgb` | [`ArrayVector3D`](#arrayvector3d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rgb` | [`ArrayVector3D`](#arrayvector3d) | Values for the components in `rgb` order. |
 
 ###### Returns
 
@@ -4850,6 +4944,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -4860,9 +4956,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -4886,6 +4982,8 @@ Gets a copy of the components in `stp` order.
 
 [`ArrayVector3D`](#arrayvector3d)
 
+A tuple containing the components in `stp` order.
+
 ###### Set Signature
 
 ```ts
@@ -4896,9 +4994,9 @@ Sets all components in `stp` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `stp` | [`ArrayVector3D`](#arrayvector3d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `stp` | [`ArrayVector3D`](#arrayvector3d) | Values for the components in `stp` order. |
 
 ###### Returns
 
@@ -4922,6 +5020,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -4932,9 +5032,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -5323,6 +5423,8 @@ Gets the alpha color channel alias for `w`.
 
 `number`
 
+The alpha color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -5333,9 +5435,9 @@ Sets the alpha color channel alias for `w`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `a` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | New alpha color channel value. |
 
 ###### Returns
 
@@ -5359,6 +5461,8 @@ Gets the blue color channel alias for `z`.
 
 `number`
 
+The blue color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -5369,9 +5473,9 @@ Sets the blue color channel alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `b` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `b` | `number` | New blue color channel value. |
 
 ###### Returns
 
@@ -5395,6 +5499,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -5405,9 +5511,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -5473,6 +5579,8 @@ Gets the `p` texture coordinate alias for `z`.
 
 `number`
 
+The p texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -5483,9 +5591,9 @@ Sets the `p` texture coordinate alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `p` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `p` | `number` | New p texture coordinate value. |
 
 ###### Returns
 
@@ -5509,6 +5617,8 @@ Gets the `q` texture coordinate alias for `w`.
 
 `number`
 
+The q texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -5519,9 +5629,9 @@ Sets the `q` texture coordinate alias for `w`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `q` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `q` | `number` | New q texture coordinate value. |
 
 ###### Returns
 
@@ -5545,6 +5655,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -5555,9 +5667,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -5581,6 +5693,8 @@ Gets a copy of the components in `rgba` order.
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple containing the components in `rgba` order.
+
 ###### Set Signature
 
 ```ts
@@ -5591,9 +5705,9 @@ Sets all components in `rgba` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rgba` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rgba` | [`ArrayVector4D`](#arrayvector4d) | Values for the components in `rgba` order. |
 
 ###### Returns
 
@@ -5617,6 +5731,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -5627,9 +5743,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -5653,6 +5769,8 @@ Gets a copy of the components in `stpq` order.
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple containing the components in `stpq` order.
+
 ###### Set Signature
 
 ```ts
@@ -5663,9 +5781,9 @@ Sets all components in `stpq` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `stpq` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `stpq` | [`ArrayVector4D`](#arrayvector4d) | Values for the components in `stpq` order. |
 
 ###### Returns
 
@@ -5689,6 +5807,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -5699,9 +5819,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -6110,6 +6230,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -6120,9 +6242,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -6188,6 +6310,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -6198,9 +6322,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -6224,6 +6348,8 @@ Gets a copy of the components in `rg` order.
 
 [`ArrayVector2D`](#arrayvector2d)
 
+A tuple containing the components in `rg` order.
+
 ###### Set Signature
 
 ```ts
@@ -6234,9 +6360,9 @@ Sets all components in `rg` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rg` | [`ArrayVector2D`](#arrayvector2d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rg` | [`ArrayVector2D`](#arrayvector2d) | Values for the components in `rg` order. |
 
 ###### Returns
 
@@ -6260,6 +6386,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -6270,9 +6398,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -6296,6 +6424,8 @@ Gets a copy of the components in `st` order.
 
 [`ArrayVector2D`](#arrayvector2d)
 
+A tuple containing the components in `st` order.
+
 ###### Set Signature
 
 ```ts
@@ -6306,9 +6436,9 @@ Sets all components in `st` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `st` | [`ArrayVector2D`](#arrayvector2d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `st` | [`ArrayVector2D`](#arrayvector2d) | Values for the components in `st` order. |
 
 ###### Returns
 
@@ -6332,6 +6462,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -6342,9 +6474,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -6627,6 +6759,8 @@ Gets the blue color channel alias for `z`.
 
 `number`
 
+The blue color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -6637,9 +6771,9 @@ Sets the blue color channel alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `b` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `b` | `number` | New blue color channel value. |
 
 ###### Returns
 
@@ -6663,6 +6797,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -6673,9 +6809,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -6741,6 +6877,8 @@ Gets the `p` texture coordinate alias for `z`.
 
 `number`
 
+The p texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -6751,9 +6889,9 @@ Sets the `p` texture coordinate alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `p` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `p` | `number` | New p texture coordinate value. |
 
 ###### Returns
 
@@ -6777,6 +6915,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -6787,9 +6927,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -6813,6 +6953,8 @@ Gets a copy of the components in `rgb` order.
 
 [`ArrayVector3D`](#arrayvector3d)
 
+A tuple containing the components in `rgb` order.
+
 ###### Set Signature
 
 ```ts
@@ -6823,9 +6965,9 @@ Sets all components in `rgb` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rgb` | [`ArrayVector3D`](#arrayvector3d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rgb` | [`ArrayVector3D`](#arrayvector3d) | Values for the components in `rgb` order. |
 
 ###### Returns
 
@@ -6849,6 +6991,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -6859,9 +7003,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -6885,6 +7029,8 @@ Gets a copy of the components in `stp` order.
 
 [`ArrayVector3D`](#arrayvector3d)
 
+A tuple containing the components in `stp` order.
+
 ###### Set Signature
 
 ```ts
@@ -6895,9 +7041,9 @@ Sets all components in `stp` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `stp` | [`ArrayVector3D`](#arrayvector3d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `stp` | [`ArrayVector3D`](#arrayvector3d) | Values for the components in `stp` order. |
 
 ###### Returns
 
@@ -6921,6 +7067,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -6931,9 +7079,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -7219,6 +7367,8 @@ Gets the alpha color channel alias for `w`.
 
 `number`
 
+The alpha color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -7229,9 +7379,9 @@ Sets the alpha color channel alias for `w`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `a` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | New alpha color channel value. |
 
 ###### Returns
 
@@ -7255,6 +7405,8 @@ Gets the blue color channel alias for `z`.
 
 `number`
 
+The blue color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -7265,9 +7417,9 @@ Sets the blue color channel alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `b` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `b` | `number` | New blue color channel value. |
 
 ###### Returns
 
@@ -7291,6 +7443,8 @@ Gets the green color channel alias for `y`.
 
 `number`
 
+The green color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -7301,9 +7455,9 @@ Sets the green color channel alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `g` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `g` | `number` | New green color channel value. |
 
 ###### Returns
 
@@ -7369,6 +7523,8 @@ Gets the `p` texture coordinate alias for `z`.
 
 `number`
 
+The p texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -7379,9 +7535,9 @@ Sets the `p` texture coordinate alias for `z`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `p` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `p` | `number` | New p texture coordinate value. |
 
 ###### Returns
 
@@ -7405,6 +7561,8 @@ Gets the `q` texture coordinate alias for `w`.
 
 `number`
 
+The q texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -7415,9 +7573,9 @@ Sets the `q` texture coordinate alias for `w`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `q` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `q` | `number` | New q texture coordinate value. |
 
 ###### Returns
 
@@ -7441,6 +7599,8 @@ Gets the red color channel alias for `x`.
 
 `number`
 
+The red color channel value.
+
 ###### Set Signature
 
 ```ts
@@ -7451,9 +7611,9 @@ Sets the red color channel alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `r` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `r` | `number` | New red color channel value. |
 
 ###### Returns
 
@@ -7477,6 +7637,8 @@ Gets a copy of the components in `rgba` order.
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple containing the components in `rgba` order.
+
 ###### Set Signature
 
 ```ts
@@ -7487,9 +7649,9 @@ Sets all components in `rgba` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `rgba` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `rgba` | [`ArrayVector4D`](#arrayvector4d) | Values for the components in `rgba` order. |
 
 ###### Returns
 
@@ -7513,6 +7675,8 @@ Gets the `s` texture coordinate alias for `x`.
 
 `number`
 
+The s texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -7523,9 +7687,9 @@ Sets the `s` texture coordinate alias for `x`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `s` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `s` | `number` | New s texture coordinate value. |
 
 ###### Returns
 
@@ -7549,6 +7713,8 @@ Gets a copy of the components in `stpq` order.
 
 [`ArrayVector4D`](#arrayvector4d)
 
+A tuple containing the components in `stpq` order.
+
 ###### Set Signature
 
 ```ts
@@ -7559,9 +7725,9 @@ Sets all components in `stpq` order.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `stpq` | [`ArrayVector4D`](#arrayvector4d) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `stpq` | [`ArrayVector4D`](#arrayvector4d) | Values for the components in `stpq` order. |
 
 ###### Returns
 
@@ -7585,6 +7751,8 @@ Gets the `t` texture coordinate alias for `y`.
 
 `number`
 
+The t texture coordinate value.
+
 ###### Set Signature
 
 ```ts
@@ -7595,9 +7763,9 @@ Sets the `t` texture coordinate alias for `y`.
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `t` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `t` | `number` | New t texture coordinate value. |
 
 ###### Returns
 
@@ -9750,9 +9918,13 @@ Common interface for 2D GL-style vector container classes.
 [iterator](): IterableIterator<number>;
 ```
 
+Iterates over the components in canonical order.
+
 ###### Returns
 
 `IterableIterator`\<`number`\>
+
+An iterator over the component values.
 
 ###### Inherited from
 
@@ -9764,6 +9936,8 @@ Common interface for 2D GL-style vector container classes.
 apply<TArgs>(fn, ...args): this;
 ```
 
+Applies a vector operation using this vector as both the input and destination.
+
 ###### Type Parameters
 
 | Type Parameter |
@@ -9772,14 +9946,16 @@ apply<TArgs>(fn, ...args): this;
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) |
-| ...`args` | `NoInfer`\<`TArgs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) | Operation to run with this vector as its first and last arguments. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments passed between the input and destination. |
 
 ###### Returns
 
 `this`
+
+This vector for chaining.
 
 ###### Inherited from
 
@@ -9791,9 +9967,13 @@ apply<TArgs>(fn, ...args): this;
 toJSON(): XYObject;
 ```
 
+Provides a JSON-friendly snapshot of the vector.
+
 ###### Returns
 
 [`XYObject`](#xyobject)
+
+A plain object with the Cartesian component values.
 
 ###### Inherited from
 
@@ -9805,9 +9985,13 @@ toJSON(): XYObject;
 toObject(): XYObject;
 ```
 
+Copies the Cartesian components into a plain object.
+
 ###### Returns
 
 [`XYObject`](#xyobject)
+
+A new object with the component values.
 
 ###### Inherited from
 
@@ -9819,11 +10003,13 @@ toObject(): XYObject;
 toString(): string;
 ```
 
-Returns a string representation of an object.
+Formats the vector for display.
 
 ###### Returns
 
 `string`
+
+A string representation containing the component values.
 
 ###### Inherited from
 
@@ -9865,9 +10051,13 @@ Interface for a GLSL-style 3D vector class.
 [iterator](): IterableIterator<number>;
 ```
 
+Iterates over the components in canonical order.
+
 ###### Returns
 
 `IterableIterator`\<`number`\>
+
+An iterator over the component values.
 
 ###### Inherited from
 
@@ -9879,6 +10069,8 @@ Interface for a GLSL-style 3D vector class.
 apply<TArgs>(fn, ...args): this;
 ```
 
+Applies a vector operation using this vector as both the input and destination.
+
 ###### Type Parameters
 
 | Type Parameter |
@@ -9887,14 +10079,16 @@ apply<TArgs>(fn, ...args): this;
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) |
-| ...`args` | `NoInfer`\<`TArgs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) | Operation to run with this vector as its first and last arguments. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments passed between the input and destination. |
 
 ###### Returns
 
 `this`
+
+This vector for chaining.
 
 ###### Inherited from
 
@@ -9906,9 +10100,13 @@ apply<TArgs>(fn, ...args): this;
 toJSON(): XYZObject;
 ```
 
+Provides a JSON-friendly snapshot of the vector.
+
 ###### Returns
 
 [`XYZObject`](#xyzobject)
+
+A plain object with the Cartesian component values.
 
 ###### Inherited from
 
@@ -9920,9 +10118,13 @@ toJSON(): XYZObject;
 toObject(): XYZObject;
 ```
 
+Copies the Cartesian components into a plain object.
+
 ###### Returns
 
 [`XYZObject`](#xyzobject)
+
+A new object with the component values.
 
 ###### Inherited from
 
@@ -9934,11 +10136,13 @@ toObject(): XYZObject;
 toString(): string;
 ```
 
-Returns a string representation of an object.
+Formats the vector for display.
 
 ###### Returns
 
 `string`
+
+A string representation containing the component values.
 
 ###### Inherited from
 
@@ -9983,9 +10187,13 @@ Common interface for 4D vector container classes.
 [iterator](): IterableIterator<number>;
 ```
 
+Iterates over the components in canonical order.
+
 ###### Returns
 
 `IterableIterator`\<`number`\>
+
+An iterator over the component values.
 
 ###### Inherited from
 
@@ -9997,6 +10205,8 @@ Common interface for 4D vector container classes.
 apply<TArgs>(fn, ...args): this;
 ```
 
+Applies a vector operation using this vector as both the input and destination.
+
 ###### Type Parameters
 
 | Type Parameter |
@@ -10005,14 +10215,16 @@ apply<TArgs>(fn, ...args): this;
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) |
-| ...`args` | `NoInfer`\<`TArgs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) | Operation to run with this vector as its first and last arguments. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments passed between the input and destination. |
 
 ###### Returns
 
 `this`
+
+This vector for chaining.
 
 ###### Inherited from
 
@@ -10024,9 +10236,13 @@ apply<TArgs>(fn, ...args): this;
 toJSON(): XYZWObject;
 ```
 
+Provides a JSON-friendly snapshot of the vector.
+
 ###### Returns
 
 [`XYZWObject`](#xyzwobject)
+
+A plain object with the Cartesian component values.
 
 ###### Inherited from
 
@@ -10038,9 +10254,13 @@ toJSON(): XYZWObject;
 toObject(): XYZWObject;
 ```
 
+Copies the Cartesian components into a plain object.
+
 ###### Returns
 
 [`XYZWObject`](#xyzwobject)
+
+A new object with the component values.
 
 ###### Inherited from
 
@@ -10052,11 +10272,13 @@ toObject(): XYZWObject;
 toString(): string;
 ```
 
-Returns a string representation of an object.
+Formats the vector for display.
 
 ###### Returns
 
 `string`
+
+A string representation containing the component values.
 
 ###### Inherited from
 
@@ -10076,12 +10298,14 @@ Internal interface for containers supporting atomic 2D component assignment.
 [SET_2D](x, y): void;
 ```
 
+Assigns all Cartesian components as one update.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `x` | `number` |
-| `y` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `x` | `number` | New x-component value. |
+| `y` | `number` | New y-component value. |
 
 ###### Returns
 
@@ -10105,13 +10329,15 @@ Internal interface for containers supporting atomic 3D component assignment.
 ): void;
 ```
 
+Assigns all Cartesian components as one update.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `x` | `number` |
-| `y` | `number` |
-| `z` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `x` | `number` | New x-component value. |
+| `y` | `number` | New y-component value. |
+| `z` | `number` | New z-component value. |
 
 ###### Returns
 
@@ -10136,14 +10362,16 @@ Internal interface for containers supporting atomic 4D component assignment.
 ): void;
 ```
 
+Assigns all Cartesian components as one update.
+
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `x` | `number` |
-| `y` | `number` |
-| `z` | `number` |
-| `w` | `number` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `x` | `number` | New x-component value. |
+| `y` | `number` | New y-component value. |
+| `z` | `number` | New z-component value. |
+| `w` | `number` | New w-component value. |
 
 ###### Returns
 
@@ -10180,15 +10408,21 @@ Common interface for 2D vector container classes.
 [iterator](): IterableIterator<number>;
 ```
 
+Iterates over the components in canonical order.
+
 ###### Returns
 
 `IterableIterator`\<`number`\>
+
+An iterator over the component values.
 
 ##### apply()
 
 ```ts
 apply<TArgs>(fn, ...args): this;
 ```
+
+Applies a vector operation using this vector as both the input and destination.
 
 ###### Type Parameters
 
@@ -10198,14 +10432,16 @@ apply<TArgs>(fn, ...args): this;
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) |
-| ...`args` | `NoInfer`\<`TArgs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec2DLike`](#vec2dlike) | Operation to run with this vector as its first and last arguments. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments passed between the input and destination. |
 
 ###### Returns
 
 `this`
+
+This vector for chaining.
 
 ##### toJSON()
 
@@ -10213,9 +10449,13 @@ apply<TArgs>(fn, ...args): this;
 toJSON(): XYObject;
 ```
 
+Provides a JSON-friendly snapshot of the vector.
+
 ###### Returns
 
 [`XYObject`](#xyobject)
+
+A plain object with the Cartesian component values.
 
 ##### toObject()
 
@@ -10223,9 +10463,13 @@ toJSON(): XYObject;
 toObject(): XYObject;
 ```
 
+Copies the Cartesian components into a plain object.
+
 ###### Returns
 
 [`XYObject`](#xyobject)
+
+A new object with the component values.
 
 ##### toString()
 
@@ -10233,11 +10477,13 @@ toObject(): XYObject;
 toString(): string;
 ```
 
-Returns a string representation of an object.
+Formats the vector for display.
 
 ###### Returns
 
 `string`
+
+A string representation containing the component values.
 
 ***
 
@@ -10271,15 +10517,21 @@ Interface for 3D vector class.
 [iterator](): IterableIterator<number>;
 ```
 
+Iterates over the components in canonical order.
+
 ###### Returns
 
 `IterableIterator`\<`number`\>
+
+An iterator over the component values.
 
 ##### apply()
 
 ```ts
 apply<TArgs>(fn, ...args): this;
 ```
+
+Applies a vector operation using this vector as both the input and destination.
 
 ###### Type Parameters
 
@@ -10289,14 +10541,16 @@ apply<TArgs>(fn, ...args): this;
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) |
-| ...`args` | `NoInfer`\<`TArgs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec3DLike`](#vec3dlike) | Operation to run with this vector as its first and last arguments. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments passed between the input and destination. |
 
 ###### Returns
 
 `this`
+
+This vector for chaining.
 
 ##### toJSON()
 
@@ -10304,9 +10558,13 @@ apply<TArgs>(fn, ...args): this;
 toJSON(): XYZObject;
 ```
 
+Provides a JSON-friendly snapshot of the vector.
+
 ###### Returns
 
 [`XYZObject`](#xyzobject)
+
+A plain object with the Cartesian component values.
 
 ##### toObject()
 
@@ -10314,9 +10572,13 @@ toJSON(): XYZObject;
 toObject(): XYZObject;
 ```
 
+Copies the Cartesian components into a plain object.
+
 ###### Returns
 
 [`XYZObject`](#xyzobject)
+
+A new object with the component values.
 
 ##### toString()
 
@@ -10324,11 +10586,13 @@ toObject(): XYZObject;
 toString(): string;
 ```
 
-Returns a string representation of an object.
+Formats the vector for display.
 
 ###### Returns
 
 `string`
+
+A string representation containing the component values.
 
 ***
 
@@ -10363,15 +10627,21 @@ Common interface for 4D vector container classes.
 [iterator](): IterableIterator<number>;
 ```
 
+Iterates over the components in canonical order.
+
 ###### Returns
 
 `IterableIterator`\<`number`\>
+
+An iterator over the component values.
 
 ##### apply()
 
 ```ts
 apply<TArgs>(fn, ...args): this;
 ```
+
+Applies a vector operation using this vector as both the input and destination.
 
 ###### Type Parameters
 
@@ -10381,14 +10651,16 @@ apply<TArgs>(fn, ...args): this;
 
 ###### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) |
-| ...`args` | `NoInfer`\<`TArgs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `fn` | (`v`, ...`args`) => [`Vec4DLike`](#vec4dlike) | Operation to run with this vector as its first and last arguments. |
+| ...`args` | `NoInfer`\<`TArgs`\> | Additional arguments passed between the input and destination. |
 
 ###### Returns
 
 `this`
+
+This vector for chaining.
 
 ##### toJSON()
 
@@ -10396,9 +10668,13 @@ apply<TArgs>(fn, ...args): this;
 toJSON(): XYZWObject;
 ```
 
+Provides a JSON-friendly snapshot of the vector.
+
 ###### Returns
 
 [`XYZWObject`](#xyzwobject)
+
+A plain object with the Cartesian component values.
 
 ##### toObject()
 
@@ -10406,9 +10682,13 @@ toJSON(): XYZWObject;
 toObject(): XYZWObject;
 ```
 
+Copies the Cartesian components into a plain object.
+
 ###### Returns
 
 [`XYZWObject`](#xyzwobject)
+
+A new object with the component values.
 
 ##### toString()
 
@@ -10416,11 +10696,13 @@ toObject(): XYZWObject;
 toString(): string;
 ```
 
-Returns a string representation of an object.
+Formats the vector for display.
 
 ###### Returns
 
 `string`
+
+A string representation containing the component values.
 
 ***
 
@@ -10561,10 +10843,10 @@ Function signature for a 2D vector operation compatible with `.apply()`.
 
 #### Type Parameters
 
-| Type Parameter | Default type |
-| ------ | ------ |
-| <a id="type-parameter-tself"></a> `TSelf` *extends* [`Vec2DLike`](#vec2dlike) | - |
-| <a id="type-parameter-targs-24"></a> `TArgs` *extends* `unknown`[] | `any`[] |
+| Type Parameter | Default type | Description |
+| ------ | ------ | ------ |
+| <a id="type-parameter-tself"></a> `TSelf` *extends* [`Vec2DLike`](#vec2dlike) | - | Vector representation used for both the input and destination. |
+| <a id="type-parameter-targs-24"></a> `TArgs` *extends* `unknown`[] | `any`[] | Additional operation arguments supplied between the input and destination. |
 
 #### Parameters
 
@@ -10602,10 +10884,10 @@ Function signature for a 3D vector operation compatible with `.apply()`.
 
 #### Type Parameters
 
-| Type Parameter | Default type |
-| ------ | ------ |
-| <a id="type-parameter-tself-1"></a> `TSelf` *extends* [`Vec3DLike`](#vec3dlike) | - |
-| <a id="type-parameter-targs-25"></a> `TArgs` *extends* `unknown`[] | `any`[] |
+| Type Parameter | Default type | Description |
+| ------ | ------ | ------ |
+| <a id="type-parameter-tself-1"></a> `TSelf` *extends* [`Vec3DLike`](#vec3dlike) | - | Vector representation used for both the input and destination. |
+| <a id="type-parameter-targs-25"></a> `TArgs` *extends* `unknown`[] | `any`[] | Additional operation arguments supplied between the input and destination. |
 
 #### Parameters
 
@@ -10643,10 +10925,10 @@ Function signature for a 4D vector operation compatible with `.apply()`.
 
 #### Type Parameters
 
-| Type Parameter | Default type |
-| ------ | ------ |
-| <a id="type-parameter-tself-2"></a> `TSelf` *extends* [`Vec4DLike`](#vec4dlike) | - |
-| <a id="type-parameter-targs-26"></a> `TArgs` *extends* `unknown`[] | `any`[] |
+| Type Parameter | Default type | Description |
+| ------ | ------ | ------ |
+| <a id="type-parameter-tself-2"></a> `TSelf` *extends* [`Vec4DLike`](#vec4dlike) | - | Vector representation used for both the input and destination. |
+| <a id="type-parameter-targs-26"></a> `TArgs` *extends* `unknown`[] | `any`[] | Additional operation arguments supplied between the input and destination. |
 
 #### Parameters
 
@@ -10662,6 +10944,26 @@ Function signature for a 4D vector operation compatible with `.apply()`.
 ## Functions
 
 ### add2D()
+
+Adds two 2D vectors (`a + b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the sum.
 
 #### Call Signature
 
@@ -10720,6 +11022,26 @@ The `out` vector.
 
 ### add3D()
 
+Adds two 3D vectors (`a + b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the sum.
+
 #### Call Signature
 
 ```ts
@@ -10776,6 +11098,26 @@ The `out` vector.
 ***
 
 ### add4D()
+
+Adds two 4D vectors (`a + b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the sum.
 
 #### Call Signature
 
@@ -11101,6 +11443,32 @@ Angle in radians in the range `[0, π]`.
 
 ### clamp2D()
 
+Clamps the magnitude of a 2D vector between `min` and `max`.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**min**
+
+Minimum magnitude.
+
+#### Param
+
+**max**
+
+Maximum magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the clamped vector.
+
 #### Call Signature
 
 ```ts
@@ -11164,6 +11532,32 @@ The `out` vector.
 ***
 
 ### clamp3D()
+
+Clamps the magnitude of a 3D vector between `min` and `max`.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**min**
+
+Minimum magnitude.
+
+#### Param
+
+**max**
+
+Maximum magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the clamped vector.
 
 #### Call Signature
 
@@ -11229,6 +11623,32 @@ The `out` vector.
 
 ### clamp4D()
 
+Clamps the magnitude of a 4D vector between `min` and `max`.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**min**
+
+Minimum magnitude.
+
+#### Param
+
+**max**
+
+Maximum magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the clamped vector.
+
 #### Call Signature
 
 ```ts
@@ -11293,6 +11713,20 @@ The `out` vector.
 
 ### clone2D()
 
+Copies all Cartesian components of the source vector.
+
+#### Param
+
+**v**
+
+Vector to clone.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the cloned components.
+
 #### Call Signature
 
 ```ts
@@ -11344,6 +11778,20 @@ The `out` vector.
 
 ### clone3D()
 
+Copies all Cartesian components of the source vector.
+
+#### Param
+
+**v**
+
+Vector to clone.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the cloned components.
+
 #### Call Signature
 
 ```ts
@@ -11394,6 +11842,20 @@ The `out` vector.
 ***
 
 ### clone4D()
+
+Copies all Cartesian components of the source vector.
+
+#### Param
+
+**v**
+
+Vector to clone.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the cloned components.
 
 #### Call Signature
 
@@ -11555,6 +12017,26 @@ Cross product (`ax * by - ay * bx`).
 ***
 
 ### cross3D()
+
+Calculates the cross product of two 3D vectors (`a × b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the cross product.
 
 #### Call Signature
 
@@ -11973,6 +12455,26 @@ Squared Euclidean distance.
 
 ### divide2D()
 
+Divides vector `a` by vector `b` component-wise (`a / b`).
+
+#### Param
+
+**a**
+
+Dividend vector.
+
+#### Param
+
+**b**
+
+Divisor vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the quotient.
+
 #### Call Signature
 
 ```ts
@@ -12030,6 +12532,26 @@ The `out` vector.
 
 ### divide3D()
 
+Divides vector `a` by vector `b` component-wise (`a / b`).
+
+#### Param
+
+**a**
+
+Dividend vector.
+
+#### Param
+
+**b**
+
+Divisor vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the quotient.
+
 #### Call Signature
 
 ```ts
@@ -12086,6 +12608,26 @@ The `out` vector.
 ***
 
 ### divide4D()
+
+Divides vector `a` by vector `b` component-wise (`a / b`).
+
+#### Param
+
+**a**
+
+Dividend vector.
+
+#### Param
+
+**b**
+
+Divisor vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the quotient.
 
 #### Call Signature
 
@@ -12213,6 +12755,26 @@ Dot product.
 
 ### fromAngleX2D()
 
+Creates a 2D vector from an angle relative to the positive x-axis.
+
+#### Param
+
+**phi**
+
+Angle in radians.
+
+#### Param
+
+**magnitude**
+
+Vector magnitude (defaults to `1` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
+
 #### Call Signature
 
 ```ts
@@ -12270,6 +12832,26 @@ The `out` vector.
 
 ### fromAngleY2D()
 
+Creates a 2D vector from an angle relative to the positive y-axis.
+
+#### Param
+
+**phi**
+
+Angle in radians.
+
+#### Param
+
+**magnitude**
+
+Vector magnitude (defaults to `1` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
+
 #### Call Signature
 
 ```ts
@@ -12326,6 +12908,32 @@ The `out` vector.
 ***
 
 ### fromCylindricalCoords3D()
+
+Creates a 3D vector from cylindrical coordinates `(r, phi, z)`.
+
+#### Param
+
+**r**
+
+Radial distance in the xy-plane.
+
+#### Param
+
+**phi**
+
+Azimuthal angle in radians.
+
+#### Param
+
+**z**
+
+Height along the z-axis.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
 
 #### Call Signature
 
@@ -12391,6 +12999,26 @@ The `out` vector.
 
 ### fromPolarCoords2D()
 
+Creates a 2D vector from polar coordinates `(phi, magnitude)`.
+
+#### Param
+
+**phi**
+
+Angle in radians.
+
+#### Param
+
+**magnitude**
+
+Radius / magnitude (defaults to `1` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
+
 #### Call Signature
 
 ```ts
@@ -12447,6 +13075,32 @@ The `out` vector.
 ***
 
 ### fromSphericalCoords3D()
+
+Creates a 3D vector from spherical coordinates `(theta, phi, magnitude)`.
+
+#### Param
+
+**theta**
+
+Polar angle from the positive z-axis in radians.
+
+#### Param
+
+**phi**
+
+Azimuthal angle in the xy-plane in radians.
+
+#### Param
+
+**magnitude**
+
+Vector magnitude / radius (defaults to `1` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
 
 #### Call Signature
 
@@ -12512,6 +13166,34 @@ The `out` vector.
 
 ### getSwizzle()
 
+Reads components in mask order, allowing repeats.
+
+#### Param
+
+**source**
+
+Vector supplying the components.
+
+#### Param
+
+**keys**
+
+Two to four lowercase letters from one of xyzw, rgba, or stpq.
+
+#### Param
+
+**out**
+
+Optional destination with at least as many components as there are keys.
+
+#### Throws
+
+If the mask is invalid, a vector shape is unsupported, or a required component is nonnumeric.
+
+#### Throws
+
+If the mask length or a component index is out of range, or the destination is too short.
+
 #### Call Signature
 
 ```ts
@@ -12522,9 +13204,7 @@ function getSwizzle<V, K>(
 ): ReadResult<K>;
 ```
 
-Reads two to four components in mask order. Keys may repeat and must come
-from a single family (xyzw, rgba, or stpq). Without an output, allocates
-a vector using the configured constructor for the mask length.
+Reads components in mask order, allowing repeats.
 
 ##### Type Parameters
 
@@ -12535,15 +13215,25 @@ a vector using the configured constructor for the mask length.
 
 ##### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `source` | `V` |
-| `keys` | `K` & `ReadKeys`\<`NoInfer`\<`V`\>, `K`\> |
-| `out?` | `undefined` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `source` | `V` | Vector supplying the components. |
+| `keys` | `K` & `ReadKeys`\<`NoInfer`\<`V`\>, `K`\> | Two to four lowercase letters from one of xyzw, rgba, or stpq. |
+| `out?` | `undefined` | Omit this argument or pass undefined to allocate a vector. |
 
 ##### Returns
 
 `ReadResult`\<`K`\>
+
+A new vector from the configured constructor for the mask length.
+
+##### Throws
+
+If the mask is invalid, a vector shape is unsupported, or a required component is nonnumeric.
+
+##### Throws
+
+If the mask length or a component index is out of range, or the destination is too short.
 
 #### Call Signature
 
@@ -12555,9 +13245,7 @@ function getSwizzle<V, K, O>(
 ): O;
 ```
 
-Reads two to four components in mask order. Keys may repeat and must come
-from a single family (xyzw, rgba, or stpq). Without an output, allocates
-a vector using the configured constructor for the mask length.
+Reads components in mask order, allowing repeats.
 
 ##### Type Parameters
 
@@ -12569,15 +13257,25 @@ a vector using the configured constructor for the mask length.
 
 ##### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `source` | `V` |
-| `keys` | `K` & `ReadKeys`\<`NoInfer`\<`V`\>, `K`\> |
-| `out` | `O` & `ReadOutput`\<`NoInfer`\<`K`\>, `O`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `source` | `V` | Vector supplying the components. |
+| `keys` | `K` & `ReadKeys`\<`NoInfer`\<`V`\>, `K`\> | Two to four lowercase letters from one of xyzw, rgba, or stpq. |
+| `out` | `O` & `ReadOutput`\<`NoInfer`\<`K`\>, `O`\> | Destination with at least as many components as there are keys. Extra components retain their values. |
 
 ##### Returns
 
 `O`
+
+The destination vector.
+
+##### Throws
+
+If the mask is invalid, a vector shape is unsupported, or a required component is nonnumeric.
+
+##### Throws
+
+If the mask length or a component index is out of range, or the destination is too short.
 
 ***
 
@@ -13201,6 +13899,32 @@ Checks if a 4D vector is strictly zero `(0, 0, 0, 0)`.
 
 ### lerp2D()
 
+Performs unclamped linear interpolation between two 2D vectors.
+
+#### Param
+
+**a**
+
+Start vector (`t = 0`).
+
+#### Param
+
+**b**
+
+End vector (`t = 1`).
+
+#### Param
+
+**t**
+
+Interpolation parameter.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the interpolated vector.
+
 #### Call Signature
 
 ```ts
@@ -13264,6 +13988,32 @@ The `out` vector.
 ***
 
 ### lerp3D()
+
+Performs unclamped linear interpolation between two 3D vectors.
+
+#### Param
+
+**a**
+
+Start vector (`t = 0`).
+
+#### Param
+
+**b**
+
+End vector (`t = 1`).
+
+#### Param
+
+**t**
+
+Interpolation parameter.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the interpolated vector.
 
 #### Call Signature
 
@@ -13329,6 +14079,32 @@ The `out` vector.
 
 ### lerp4D()
 
+Performs unclamped linear interpolation between two 4D vectors.
+
+#### Param
+
+**a**
+
+Start vector (`t = 0`).
+
+#### Param
+
+**b**
+
+End vector (`t = 1`).
+
+#### Param
+
+**t**
+
+Interpolation parameter.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the interpolated vector.
+
 #### Call Signature
 
 ```ts
@@ -13393,6 +14169,26 @@ The `out` vector.
 
 ### limitMax2D()
 
+Limits the maximum magnitude of a 2D vector.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**max**
+
+Maximum allowed magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the limited vector.
+
 #### Call Signature
 
 ```ts
@@ -13449,6 +14245,26 @@ The `out` vector.
 ***
 
 ### limitMax3D()
+
+Limits the maximum magnitude of a 3D vector.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**max**
+
+Maximum allowed magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the limited vector.
 
 #### Call Signature
 
@@ -13507,6 +14323,26 @@ The `out` vector.
 
 ### limitMax4D()
 
+Limits the maximum magnitude of a 4D vector.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**max**
+
+Maximum allowed magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the limited vector.
+
 #### Call Signature
 
 ```ts
@@ -13563,6 +14399,26 @@ The `out` vector.
 ***
 
 ### limitMin2D()
+
+Limits the minimum magnitude of a 2D vector.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**min**
+
+Minimum allowed magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the limited vector.
 
 #### Call Signature
 
@@ -13621,6 +14477,26 @@ The `out` vector.
 
 ### limitMin3D()
 
+Limits the minimum magnitude of a 3D vector.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**min**
+
+Minimum allowed magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the limited vector.
+
 #### Call Signature
 
 ```ts
@@ -13677,6 +14553,26 @@ The `out` vector.
 ***
 
 ### limitMin4D()
+
+Limits the minimum magnitude of a 4D vector.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**min**
+
+Minimum allowed magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the limited vector.
 
 #### Call Signature
 
@@ -13735,6 +14631,26 @@ The `out` vector.
 
 ### lookAt2D()
 
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**target**
+
+Target direction vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
+
 #### Call Signature
 
 ```ts
@@ -13792,6 +14708,26 @@ The `out` vector.
 
 ### lookAt3D()
 
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**target**
+
+Target direction vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
+
 #### Call Signature
 
 ```ts
@@ -13848,6 +14784,26 @@ The `out` vector.
 ***
 
 ### lookAt4D()
+
+Reorients vector `v` to point in the direction of `target` while preserving `v`'s magnitude.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**target**
+
+Target direction vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
 
 #### Call Signature
 
@@ -14038,6 +14994,26 @@ Squared magnitude of the vector.
 
 ### multiply2D()
 
+Multiplies two 2D vectors component-wise (`a * b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the product.
+
 #### Call Signature
 
 ```ts
@@ -14094,6 +15070,26 @@ The `out` vector.
 ***
 
 ### multiply3D()
+
+Multiplies two 3D vectors component-wise (`a * b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the product.
 
 #### Call Signature
 
@@ -14152,6 +15148,26 @@ The `out` vector.
 
 ### multiply4D()
 
+Multiplies two 4D vectors component-wise (`a * b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the product.
+
 #### Call Signature
 
 ```ts
@@ -14209,6 +15225,20 @@ The `out` vector.
 
 ### negate2D()
 
+Negates a 2D vector (`-v`).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the negated vector.
+
 #### Call Signature
 
 ```ts
@@ -14259,6 +15289,20 @@ The `out` vector.
 ***
 
 ### negate3D()
+
+Negates a 3D vector (`-v`).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the negated vector.
 
 #### Call Signature
 
@@ -14311,6 +15355,20 @@ The `out` vector.
 
 ### negate4D()
 
+Negates a 4D vector (`-v`).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the negated vector.
+
 #### Call Signature
 
 ```ts
@@ -14361,6 +15419,20 @@ The `out` vector.
 ***
 
 ### normalize2D()
+
+Normalizes a 2D vector to unit length (returns `(0, 0)` for a zero vector).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the normalized vector.
 
 #### Call Signature
 
@@ -14413,6 +15485,20 @@ The `out` vector.
 
 ### normalize3D()
 
+Normalizes a 3D vector to unit length (returns `(0, 0, 0)` for a zero vector).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the normalized vector.
+
 #### Call Signature
 
 ```ts
@@ -14463,6 +15549,20 @@ The `out` vector.
 ***
 
 ### normalize4D()
+
+Normalizes a 4D vector to unit length (returns `(0, 0, 0, 0)` for a zero vector).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the normalized vector.
 
 #### Call Signature
 
@@ -14515,6 +15615,14 @@ The `out` vector.
 
 ### one2D()
 
+Produces a 2D vector with all components set to `1`.
+
+#### Param
+
+**out**
+
+Optional target vector to fill with `1`.
+
 #### Call Signature
 
 ```ts
@@ -14558,6 +15666,14 @@ The `out` vector.
 ***
 
 ### one3D()
+
+Produces a 3D vector with all components set to `1`.
+
+#### Param
+
+**out**
+
+Optional target vector to fill with `1`.
 
 #### Call Signature
 
@@ -14603,6 +15719,14 @@ The `out` vector.
 
 ### one4D()
 
+Produces a 4D vector with all components set to `1`.
+
+#### Param
+
+**out**
+
+Optional target vector to fill with `1`.
+
 #### Call Signature
 
 ```ts
@@ -14646,6 +15770,26 @@ The `out` vector.
 ***
 
 ### project2D()
+
+Projects vector `a` onto vector `b`.
+
+#### Param
+
+**a**
+
+Vector to project.
+
+#### Param
+
+**b**
+
+Vector to project onto.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the projected vector.
 
 #### Call Signature
 
@@ -14704,6 +15848,26 @@ The `out` vector.
 
 ### project3D()
 
+Projects vector `a` onto vector `b`.
+
+#### Param
+
+**a**
+
+Vector to project.
+
+#### Param
+
+**b**
+
+Vector to project onto.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the projected vector.
+
 #### Call Signature
 
 ```ts
@@ -14760,6 +15924,26 @@ The `out` vector.
 ***
 
 ### project4D()
+
+Projects vector `a` onto vector `b`.
+
+#### Param
+
+**a**
+
+Vector to project.
+
+#### Param
+
+**b**
+
+Vector to project onto.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the projected vector.
 
 #### Call Signature
 
@@ -14818,6 +16002,20 @@ The `out` vector.
 
 ### random2D()
 
+Creates a random unit 2D vector.
+
+#### Param
+
+**random**
+
+Random number generator returning values in `[0, 1)` (defaults to `Math.random` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the random unit vector.
+
 #### Call Signature
 
 ```ts
@@ -14868,6 +16066,20 @@ The `out` vector.
 ***
 
 ### random3D()
+
+Creates a random unit 3D vector uniformly distributed on the unit sphere.
+
+#### Param
+
+**random**
+
+Random number generator returning values in `[0, 1)` (defaults to `Math.random` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the random unit vector.
 
 #### Call Signature
 
@@ -14920,6 +16132,20 @@ The `out` vector.
 
 ### random4D()
 
+Creates a random unit 4D vector uniformly distributed on the 3-sphere.
+
+#### Param
+
+**random**
+
+Random number generator returning values in `(0, 1)` (defaults to `Math.random` when `undefined`).
+
+#### Param
+
+**out**
+
+Optional target vector to receive the random unit vector.
+
 #### Call Signature
 
 ```ts
@@ -14970,6 +16196,26 @@ The `out` vector.
 ***
 
 ### reflect2D()
+
+Reflects a 2D vector across a normalized `normal` vector.
+
+#### Param
+
+**v**
+
+Vector to reflect.
+
+#### Param
+
+**normal**
+
+Normalized normal vector to reflect across.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the reflected vector.
 
 #### Call Signature
 
@@ -15028,6 +16274,26 @@ The `out` vector.
 
 ### reflect3D()
 
+Reflects a 3D vector across a normalized `normal` vector.
+
+#### Param
+
+**v**
+
+Vector to reflect.
+
+#### Param
+
+**normal**
+
+Normalized normal vector to reflect across.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the reflected vector.
+
 #### Call Signature
 
 ```ts
@@ -15084,6 +16350,26 @@ The `out` vector.
 ***
 
 ### reflect4D()
+
+Reflects a 4D vector across a normalized `normal` vector.
+
+#### Param
+
+**v**
+
+Vector to reflect.
+
+#### Param
+
+**normal**
+
+Normalized normal vector to reflect across.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the reflected vector.
 
 #### Call Signature
 
@@ -15142,6 +16428,26 @@ The `out` vector.
 
 ### rotate2D()
 
+Rotates a 2D vector counter-clockwise around the origin by `phi` radians.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
+
 #### Call Signature
 
 ```ts
@@ -15198,6 +16504,32 @@ The `out` vector.
 ***
 
 ### rotateAround2D()
+
+Rotates a 2D point counter-clockwise around an arbitrary `axis` point by `phi` radians.
+
+#### Param
+
+**v**
+
+Point to rotate.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**axis**
+
+Pivot point to rotate around.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated point.
 
 #### Call Signature
 
@@ -15263,6 +16595,26 @@ The `out` vector.
 
 ### rotateX3D()
 
+Rotates a 3D vector around the x-axis by `phi` radians.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
+
 #### Call Signature
 
 ```ts
@@ -15319,6 +16671,32 @@ The `out` vector.
 ***
 
 ### rotateXAround3D()
+
+Rotates a 3D point around an axis parallel to the x-axis passing through `axis` by `phi` radians.
+
+#### Param
+
+**v**
+
+Point to rotate.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**axis**
+
+Pivot point to rotate around.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated point.
 
 #### Call Signature
 
@@ -15384,6 +16762,26 @@ The `out` vector.
 
 ### rotateY3D()
 
+Rotates a 3D vector around the y-axis by `phi` radians.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
+
 #### Call Signature
 
 ```ts
@@ -15440,6 +16838,32 @@ The `out` vector.
 ***
 
 ### rotateYAround3D()
+
+Rotates a 3D point around an axis parallel to the y-axis passing through `axis` by `phi` radians.
+
+#### Param
+
+**v**
+
+Point to rotate.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**axis**
+
+Pivot point to rotate around.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated point.
 
 #### Call Signature
 
@@ -15505,6 +16929,26 @@ The `out` vector.
 
 ### rotateZ3D()
 
+Rotates a 3D vector around the z-axis by `phi` radians.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
+
 #### Call Signature
 
 ```ts
@@ -15561,6 +17005,32 @@ The `out` vector.
 ***
 
 ### rotateZAround3D()
+
+Rotates a 3D point around an axis parallel to the z-axis passing through `axis` by `phi` radians.
+
+#### Param
+
+**v**
+
+Point to rotate.
+
+#### Param
+
+**phi**
+
+Rotation angle in radians.
+
+#### Param
+
+**axis**
+
+Pivot point to rotate around.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated point.
 
 #### Call Signature
 
@@ -15626,6 +17096,26 @@ The `out` vector.
 
 ### scale2D()
 
+Scales a 2D vector by a scalar value.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**scalar**
+
+Scalar multiplier.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the scaled vector.
+
 #### Call Signature
 
 ```ts
@@ -15682,6 +17172,26 @@ The `out` vector.
 ***
 
 ### scale3D()
+
+Scales a 3D vector by a scalar value.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**scalar**
+
+Scalar multiplier.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the scaled vector.
 
 #### Call Signature
 
@@ -15740,6 +17250,26 @@ The `out` vector.
 
 ### scale4D()
 
+Scales a 4D vector by a scalar value.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**scalar**
+
+Scalar multiplier.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the scaled vector.
+
 #### Call Signature
 
 ```ts
@@ -15796,6 +17326,26 @@ The `out` vector.
 ***
 
 ### setAngleX2D()
+
+Sets the angle between the vector and the positive x-axis, maintaining the vector's magnitude.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**phi**
+
+The new angle in radians.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
 
 #### Call Signature
 
@@ -15854,6 +17404,26 @@ The `out` vector.
 
 ### setAngleY2D()
 
+Sets the angle between the vector and the positive y-axis, maintaining the vector's magnitude.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**phi**
+
+The new angle in radians.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
+
 #### Call Signature
 
 ```ts
@@ -15910,6 +17480,26 @@ The `out` vector.
 ***
 
 ### setMagnitude2D()
+
+Sets the magnitude (length) of a 2D vector while maintaining its direction.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**newMag**
+
+Target magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
 
 #### Call Signature
 
@@ -15968,6 +17558,26 @@ The `out` vector.
 
 ### setMagnitude3D()
 
+Sets the magnitude (length) of a 3D vector while maintaining its direction.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**newMag**
+
+Target magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
+
 #### Call Signature
 
 ```ts
@@ -16024,6 +17634,26 @@ The `out` vector.
 ***
 
 ### setMagnitude4D()
+
+Sets the magnitude (length) of a 4D vector while maintaining its direction.
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**newMag**
+
+Target magnitude.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the result.
 
 #### Call Signature
 
@@ -16090,9 +17720,8 @@ function setSwizzle<V, K, O>(
 ): O;
 ```
 
-Assigns source components in canonical order to the destination positions
-named by the mask and returns the destination. The source width must match
-the mask length. Keys must be unique and belong to one family.
+Assigns source components in canonical order to the destination positions named by the mask.
+Snapshots the source before writing so the vectors can share backing storage.
 
 #### Type Parameters
 
@@ -16104,15 +17733,25 @@ the mask length. Keys must be unique and belong to one family.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `source` | `V` |
-| `keys` | `K` & `WriteKeys`\<`NoInfer`\<`V`\>, `K`, `NoInfer`\<`O`\>\> |
-| `out` | `O` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `source` | `V` | Vector with exactly as many components as there are keys. |
+| `keys` | `K` & `WriteKeys`\<`NoInfer`\<`V`\>, `K`, `NoInfer`\<`O`\>\> | Two to four distinct lowercase letters from one of xyzw, rgba, or stpq. |
+| `out` | `O` | Destination vector. Components outside the mask retain their values. |
 
 #### Returns
 
 `O`
+
+The destination vector.
+
+#### Throws
+
+If the mask uses invalid, mixed, or repeated keys, a vector shape is unsupported, or a required component is nonnumeric.
+
+#### Throws
+
+If the mask length or a component index is out of range, or the source width differs from the mask length.
 
 ***
 
@@ -16122,17 +17761,21 @@ the mask length. Keys must be unique and belong to one family.
 function setVec2Constructor(newVec2): void;
 ```
 
-Set a new constructor when creating new 2D vectors.
+Sets the default constructor used by 2D operations that allocate a vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `newVec2` | new (`x`, `y`) => [`Vec2Like`](#vec2like) | 2D vector class constructor. |
+| `newVec2` | new (`x`, `y`) => [`Vec2Like`](#vec2like) | Constructor that accepts the Cartesian components in order. |
 
 #### Returns
 
 `void`
+
+#### Throws
+
+If the supplied value is not a constructor.
 
 ***
 
@@ -16142,17 +17785,21 @@ Set a new constructor when creating new 2D vectors.
 function setVec3Constructor(newVec3): void;
 ```
 
-Set a new constructor when creating new 3D vectors.
+Sets the default constructor used by 3D operations that allocate a vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `newVec3` | new (`x`, `y`, `z`) => [`Vec3Like`](#vec3like) | 3D vector class constructor. |
+| `newVec3` | new (`x`, `y`, `z`) => [`Vec3Like`](#vec3like) | Constructor that accepts the Cartesian components in order. |
 
 #### Returns
 
 `void`
+
+#### Throws
+
+If the supplied value is not a constructor.
 
 ***
 
@@ -16162,21 +17809,45 @@ Set a new constructor when creating new 3D vectors.
 function setVec4Constructor(newVec4): void;
 ```
 
-Set a new constructor when creating new 4D vectors.
+Sets the default constructor used by 4D operations that allocate a vector.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `newVec4` | new (`x`, `y`, `z`, `w`) => [`Vec4Like`](#vec4like) | 4D vector class constructor. |
+| `newVec4` | new (`x`, `y`, `z`, `w`) => [`Vec4Like`](#vec4like) | Constructor that accepts the Cartesian components in order. |
 
 #### Returns
 
 `void`
 
+#### Throws
+
+If the supplied value is not a constructor.
+
 ***
 
 ### subtract2D()
+
+Subtracts vector `b` from vector `a` (`a - b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the difference.
 
 #### Call Signature
 
@@ -16235,6 +17906,26 @@ The `out` vector.
 
 ### subtract3D()
 
+Subtracts vector `b` from vector `a` (`a - b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the difference.
+
 #### Call Signature
 
 ```ts
@@ -16291,6 +17982,26 @@ The `out` vector.
 ***
 
 ### subtract4D()
+
+Subtracts vector `b` from vector `a` (`a - b`).
+
+#### Param
+
+**a**
+
+First vector.
+
+#### Param
+
+**b**
+
+Second vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the difference.
 
 #### Call Signature
 
@@ -16349,6 +18060,20 @@ The `out` vector.
 
 ### turnLeft2D()
 
+Rotates a 2D vector 90 degrees counter-clockwise (`(-y, x)`).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
+
 #### Call Signature
 
 ```ts
@@ -16399,6 +18124,20 @@ The `out` vector.
 ***
 
 ### turnRight2D()
+
+Rotates a 2D vector 90 degrees clockwise (`(y, -x)`).
+
+#### Param
+
+**v**
+
+Input vector.
+
+#### Param
+
+**out**
+
+Optional target vector to receive the rotated vector.
 
 #### Call Signature
 
@@ -16468,9 +18207,15 @@ A single scalar fills every component. Otherwise, components are read left to ri
 
 [`Vec2Like`](#vec2like)
 
+A new vector with the collected components.
+
 #### Throws
 
 If too few components are supplied or an argument follows the last one used.
+
+#### Throws
+
+If an argument cannot provide numeric components.
 
 ***
 
@@ -16493,9 +18238,15 @@ A single scalar fills every component. Otherwise, components are read left to ri
 
 [`Vec3Like`](#vec3like)
 
+A new vector with the collected components.
+
 #### Throws
 
 If too few components are supplied or an argument follows the last one used.
+
+#### Throws
+
+If an argument cannot provide numeric components.
 
 ***
 
@@ -16518,13 +18269,27 @@ A single scalar fills every component. Otherwise, components are read left to ri
 
 [`Vec4Like`](#vec4like)
 
+A new vector with the collected components.
+
 #### Throws
 
 If too few components are supplied or an argument follows the last one used.
 
+#### Throws
+
+If an argument cannot provide numeric components.
+
 ***
 
 ### zero2D()
+
+Produces a zero 2D vector `(0, 0)`.
+
+#### Param
+
+**out**
+
+Optional target vector to zero out.
 
 #### Call Signature
 
@@ -16570,6 +18335,14 @@ The `out` vector.
 
 ### zero3D()
 
+Produces a zero 3D vector `(0, 0, 0)`.
+
+#### Param
+
+**out**
+
+Optional target vector to zero out.
+
 #### Call Signature
 
 ```ts
@@ -16613,6 +18386,14 @@ The `out` vector.
 ***
 
 ### zero4D()
+
+Produces a zero 4D vector `(0, 0, 0, 0)`.
+
+#### Param
+
+**out**
+
+Optional target vector to zero out.
 
 #### Call Signature
 

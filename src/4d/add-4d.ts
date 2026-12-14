@@ -16,6 +16,13 @@ export function add4D(a: Vec4DLike, b: Vec4DLike): Vec4Like;
  * @returns The `out` vector.
  */
 export function add4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out: TOut): TOut;
+/**
+ * Adds two 4D vectors (`a + b`).
+ * @param a - First vector.
+ * @param b - Second vector.
+ * @param out - Optional target vector to receive the sum.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function add4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;

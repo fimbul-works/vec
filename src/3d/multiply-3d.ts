@@ -16,6 +16,13 @@ export function multiply3D(a: Vec3DLike, b: Vec3DLike): Vec3Like;
  * @returns The `out` vector.
  */
 export function multiply3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out: TOut): TOut;
+/**
+ * Multiplies two 3D vectors component-wise (`a * b`).
+ * @param a - First vector.
+ * @param b - Second vector.
+ * @param out - Optional target vector to receive the product.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function multiply3D<TOut extends Vec3DLike>(a: Vec3DLike, b: Vec3DLike, out?: TOut): Vec3Like | TOut {
   let ax: number;
   let ay: number;

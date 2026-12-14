@@ -111,6 +111,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
 
   /**
    * Get the current offset in the target array.
+   * @returns The index of the first component in the backing array.
    */
   get offset(): number {
     return this.start;
@@ -129,6 +130,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
 
   /**
    * Range of min and max component indices.
+   * @returns The inclusive first and last component indices in the backing array.
    */
   get indexRange(): readonly [number, number] {
     return [this.ix, this.iy] as const;

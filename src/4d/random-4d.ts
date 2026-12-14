@@ -15,6 +15,12 @@ export function random4D(random?: () => number): Vec4Like;
  * @returns The `out` vector.
  */
 export function random4D<TOut extends Vec4DLike>(random: (() => number) | undefined, out: TOut): TOut;
+/**
+ * Creates a random unit 4D vector uniformly distributed on the 3-sphere.
+ * @param random - Random number generator returning values in `(0, 1)` (defaults to `Math.random` when `undefined`).
+ * @param out - Optional target vector to receive the random unit vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function random4D<TOut extends Vec4DLike>(random: () => number = Math.random, out?: TOut): Vec4Like | TOut {
   const r1 = Math.sqrt(-2 * Math.log(random()));
   const t1 = PI2 * random();

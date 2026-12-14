@@ -6,8 +6,9 @@ import type { Settable4D, Vec4DLike, Vec4Like } from "../types.js";
 let vec4Constructor: (new (x: number, y: number, z: number, w: number) => Vec4Like) | undefined;
 
 /**
- * Set a new constructor when creating new 4D vectors.
- * @param newVec4 - 4D vector class constructor.
+ * Sets the default constructor used by 4D operations that allocate a vector.
+ * @param newVec4 - Constructor that accepts the Cartesian components in order.
+ * @throws {Error} If the supplied value is not a constructor.
  */
 export function setVec4Constructor(newVec4: new (x: number, y: number, z: number, w: number) => Vec4Like) {
   if (!isConstructor(newVec4)) throw new Error("Not a constructor");
@@ -15,15 +16,33 @@ export function setVec4Constructor(newVec4: new (x: number, y: number, z: number
 }
 
 /**
- * Writes `(x, y, z, w)` into `out`, or allocates a new {@link Vec4Like} when `out` is omitted.
+ * Allocates a vector with the supplied Cartesian components.
  * @param x - The x-component to write.
  * @param y - The y-component to write.
  * @param z - The z-component to write.
  * @param w - The w-component to write.
- * @returns A new {@link Vec4Like} instance when `out` is omitted, or `out` itself when provided.
+ * @returns A new vector from the configured constructor.
  */
 export function write4D(x: number, y: number, z: number, w: number): Vec4Like;
+/**
+ * Assigns the Cartesian components to the supplied destination.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param z - Z-component value to write.
+ * @param w - W-component value to write.
+ * @param out - Destination to receive the components.
+ * @returns The supplied destination.
+ */
 export function write4D<TOut extends Vec4DLike>(x: number, y: number, z: number, w: number, out: TOut): TOut;
+/**
+ * Writes the Cartesian components into the supplied destination or allocates a vector.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param z - Z-component value to write.
+ * @param w - W-component value to write.
+ * @param out - Optional destination to receive the components.
+ * @returns The destination when supplied, or a new vector from the configured constructor.
+ */
 export function write4D<TOut extends Vec4DLike>(
   x: number,
   y: number,
@@ -31,6 +50,15 @@ export function write4D<TOut extends Vec4DLike>(
   w: number,
   out?: TOut,
 ): Vec4Like | TOut;
+/**
+ * Writes the Cartesian components into the supplied destination or allocates a vector.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param z - Z-component value to write.
+ * @param w - W-component value to write.
+ * @param out - Optional destination to receive the components.
+ * @returns The destination when supplied, or a new vector from the configured constructor.
+ */
 export function write4D<TOut extends Vec4DLike>(
   x: number,
   y: number,

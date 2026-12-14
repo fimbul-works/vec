@@ -14,6 +14,12 @@ export function turnLeft2D(v: Vec2DLike): Vec2Like;
  * @returns The `out` vector.
  */
 export function turnLeft2D<TOut extends Vec2DLike>(v: Vec2DLike, out: TOut): TOut;
+/**
+ * Rotates a 2D vector 90 degrees counter-clockwise (`(-y, x)`).
+ * @param v - Input vector.
+ * @param out - Optional target vector to receive the rotated vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function turnLeft2D<TOut extends Vec2DLike>(v: Vec2DLike, out?: TOut): Vec2Like | TOut {
   let vx: number;
   let vy: number;

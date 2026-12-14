@@ -16,6 +16,13 @@ export function subtract4D(a: Vec4DLike, b: Vec4DLike): Vec4Like;
  * @returns The `out` vector.
  */
 export function subtract4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out: TOut): TOut;
+/**
+ * Subtracts vector `b` from vector `a` (`a - b`).
+ * @param a - First vector.
+ * @param b - Second vector.
+ * @param out - Optional target vector to receive the difference.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function subtract4D<TOut extends Vec4DLike>(a: Vec4DLike, b: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let ax: number;
   let ay: number;

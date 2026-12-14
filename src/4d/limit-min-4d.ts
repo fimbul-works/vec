@@ -16,6 +16,13 @@ export function limitMin4D(v: Vec4DLike, min: number): Vec4Like;
  * @returns The `out` vector.
  */
 export function limitMin4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, out: TOut): TOut;
+/**
+ * Limits the minimum magnitude of a 4D vector.
+ * @param v - Input vector.
+ * @param min - Minimum allowed magnitude.
+ * @param out - Optional target vector to receive the limited vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function limitMin4D<TOut extends Vec4DLike>(v: Vec4DLike, min: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

@@ -16,6 +16,13 @@ export function reflect4D(v: Vec4DLike, normal: Vec4DLike): Vec4Like;
  * @returns The `out` vector.
  */
 export function reflect4D<TOut extends Vec4DLike>(v: Vec4DLike, normal: Vec4DLike, out: TOut): TOut;
+/**
+ * Reflects a 4D vector across a normalized `normal` vector.
+ * @param v - Vector to reflect.
+ * @param normal - Normalized normal vector to reflect across.
+ * @param out - Optional target vector to receive the reflected vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function reflect4D<TOut extends Vec4DLike>(v: Vec4DLike, normal: Vec4DLike, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

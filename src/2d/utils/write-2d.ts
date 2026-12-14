@@ -6,8 +6,9 @@ import type { Settable2D, Vec2DLike, Vec2Like } from "../types.js";
 let vec2Constructor: (new (x: number, y: number) => Vec2Like) | undefined;
 
 /**
- * Set a new constructor when creating new 2D vectors.
- * @param newVec2 - 2D vector class constructor.
+ * Sets the default constructor used by 2D operations that allocate a vector.
+ * @param newVec2 - Constructor that accepts the Cartesian components in order.
+ * @throws {Error} If the supplied value is not a constructor.
  */
 export function setVec2Constructor(newVec2: new (x: number, y: number) => Vec2Like) {
   if (!isConstructor(newVec2)) throw new Error("Not a constructor");
@@ -15,14 +16,35 @@ export function setVec2Constructor(newVec2: new (x: number, y: number) => Vec2Li
 }
 
 /**
- * Writes `(x, y)` into `out`, or allocates a new {@link Vec2Like} when `out` is omitted.
+ * Allocates a vector with the supplied Cartesian components.
  * @param x - The x-component to write.
  * @param y - The y-component to write.
- * @returns A new {@link Vec2Like} instance when `out` is omitted, or `out` itself when provided.
+ * @returns A new vector from the configured constructor.
  */
 export function write2D(x: number, y: number): Vec2Like;
+/**
+ * Assigns the Cartesian components to the supplied destination.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param out - Destination to receive the components.
+ * @returns The supplied destination.
+ */
 export function write2D<TOut extends Vec2DLike>(x: number, y: number, out: TOut): TOut;
+/**
+ * Writes the Cartesian components into the supplied destination or allocates a vector.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param out - Optional destination to receive the components.
+ * @returns The destination when supplied, or a new vector from the configured constructor.
+ */
 export function write2D<TOut extends Vec2DLike>(x: number, y: number, out?: TOut): Vec2Like | TOut;
+/**
+ * Writes the Cartesian components into the supplied destination or allocates a vector.
+ * @param x - X-component value to write.
+ * @param y - Y-component value to write.
+ * @param out - Optional destination to receive the components.
+ * @returns The destination when supplied, or a new vector from the configured constructor.
+ */
 export function write2D<TOut extends Vec2DLike>(x: number, y: number, out?: TOut): Vec2Like | TOut {
   if (isUndef(out)) {
     // Resolve the default lazily because Vec2 imports an operation that uses this writer.

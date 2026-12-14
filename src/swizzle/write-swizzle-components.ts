@@ -9,7 +9,13 @@ import { readComponent } from "./read-components.js";
 import type { Vector } from "./types.js";
 import { writeComponent } from "./write-component.js";
 
-/** Writes validated components, batching updates when the destination supports it. */
+/**
+ * Writes selected components, using a single bulk assignment when the destination supports it.
+ * @param out - Destination vector.
+ * @param width - Number of components in the destination.
+ * @param indices - Validated zero-based destination indices.
+ * @param values - Values corresponding to the destination indices in the same order.
+ */
 export function writeSwizzleComponents(
   out: Vector,
   width: number,

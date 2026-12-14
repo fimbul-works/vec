@@ -16,6 +16,13 @@ export function limitMax4D(v: Vec4DLike, max: number): Vec4Like;
  * @returns The `out` vector.
  */
 export function limitMax4D<TOut extends Vec4DLike>(v: Vec4DLike, max: number, out: TOut): TOut;
+/**
+ * Limits the maximum magnitude of a 4D vector.
+ * @param v - Input vector.
+ * @param max - Maximum allowed magnitude.
+ * @param out - Optional target vector to receive the limited vector.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function limitMax4D<TOut extends Vec4DLike>(v: Vec4DLike, max: number, out?: TOut): Vec4Like | TOut {
   let vx: number;
   let vy: number;

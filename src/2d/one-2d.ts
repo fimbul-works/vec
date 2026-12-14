@@ -12,6 +12,11 @@ export function one2D(): Vec2Like;
  * @returns The `out` vector.
  */
 export function one2D<TOut extends Vec2DLike>(out: TOut): TOut;
+/**
+ * Produces a 2D vector with all components set to `1`.
+ * @param out - Optional target vector to fill with `1`.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function one2D<TOut extends Vec2DLike>(out?: TOut): Vec2Like | TOut {
   return write2D(1, 1, out);
 }

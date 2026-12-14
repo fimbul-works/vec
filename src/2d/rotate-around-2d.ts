@@ -18,6 +18,14 @@ export function rotateAround2D(v: Vec2DLike, phi: number, axis: Vec2DLike): Vec2
  * @returns The `out` vector.
  */
 export function rotateAround2D<TOut extends Vec2DLike>(v: Vec2DLike, phi: number, axis: Vec2DLike, out: TOut): TOut;
+/**
+ * Rotates a 2D point counter-clockwise around an arbitrary `axis` point by `phi` radians.
+ * @param v - Point to rotate.
+ * @param phi - Rotation angle in radians.
+ * @param axis - Pivot point to rotate around.
+ * @param out - Optional target vector to receive the rotated point.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function rotateAround2D<TOut extends Vec2DLike>(
   v: Vec2DLike,
   phi: number,

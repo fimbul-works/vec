@@ -16,6 +16,13 @@ export function fromPolarCoords2D(phi: number, magnitude?: number): Vec2Like;
  * @returns The `out` vector.
  */
 export function fromPolarCoords2D<TOut extends Vec2DLike>(phi: number, magnitude: number | undefined, out: TOut): TOut;
+/**
+ * Creates a 2D vector from polar coordinates `(phi, magnitude)`.
+ * @param phi - Angle in radians.
+ * @param magnitude - Radius / magnitude (defaults to `1` when `undefined`).
+ * @param out - Optional target vector to receive the result.
+ * @returns The destination when supplied, or a new vector containing the result.
+ */
 export function fromPolarCoords2D<TOut extends Vec2DLike>(
   phi: number,
   magnitude: number = 1,
