@@ -12510,6 +12510,77 @@ The `out` vector.
 
 ***
 
+### getSwizzle()
+
+#### Call Signature
+
+```ts
+function getSwizzle<V, K>(
+   source, 
+   keys, 
+   out?
+): ReadResult<K>;
+```
+
+Reads two to four components in mask order. Keys may repeat and must come
+from a single family (xyzw, rgba, or stpq). Without an output, allocates
+a vector using the configured constructor for the mask length.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-v"></a> `V` *extends* `Vector` |
+| <a id="type-parameter-k"></a> `K` *extends* `string` |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | `V` |
+| `keys` | `K` & `ReadKeys`\<`NoInfer`\<`V`\>, `K`\> |
+| `out?` | `undefined` |
+
+##### Returns
+
+`ReadResult`\<`K`\>
+
+#### Call Signature
+
+```ts
+function getSwizzle<V, K, O>(
+   source, 
+   keys, 
+   out
+): O;
+```
+
+Reads two to four components in mask order. Keys may repeat and must come
+from a single family (xyzw, rgba, or stpq). Without an output, allocates
+a vector using the configured constructor for the mask length.
+
+##### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-v-1"></a> `V` *extends* `Vector` |
+| <a id="type-parameter-k-1"></a> `K` *extends* `string` |
+| <a id="type-parameter-o"></a> `O` *extends* `Vector` |
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | `V` |
+| `keys` | `K` & `ReadKeys`\<`NoInfer`\<`V`\>, `K`\> |
+| `out` | `O` & `ReadOutput`\<`NoInfer`\<`K`\>, `O`\> |
+
+##### Returns
+
+`O`
+
+***
+
 ### immutable2D()
 
 ```ts
@@ -16006,6 +16077,42 @@ Sets the magnitude (length) of a 4D vector while maintaining its direction, writ
 `TOut`
 
 The `out` vector.
+
+***
+
+### setSwizzle()
+
+```ts
+function setSwizzle<V, K, O>(
+   source, 
+   keys, 
+   out
+): O;
+```
+
+Assigns source components in canonical order to the destination positions
+named by the mask and returns the destination. The source width must match
+the mask length. Keys must be unique and belong to one family.
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-v-2"></a> `V` *extends* `Vector` |
+| <a id="type-parameter-k-2"></a> `K` *extends* `string` |
+| <a id="type-parameter-o-1"></a> `O` *extends* `Vector` |
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `source` | `V` |
+| `keys` | `K` & `WriteKeys`\<`NoInfer`\<`V`\>, `K`, `NoInfer`\<`O`\>\> |
+| `out` | `O` |
+
+#### Returns
+
+`O`
 
 ***
 

@@ -20,6 +20,10 @@ export default {
       name: "GLSL Variants",
       include: "bundles/GL*.js",
     },
+    {
+      name: "Swizzle operations",
+      include: "bundles/swizzle.js",
+    },
   ],
   minify: true,
   json: "bundle_sizes/@date-@time.json",

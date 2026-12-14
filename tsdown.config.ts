@@ -23,6 +23,7 @@ const entryPoints = {
   GLProxyVec2: "src/2d/classes/gl-proxy-vec2.ts",
   GLProxyVec3: "src/3d/classes/gl-proxy-vec3.ts",
   GLProxyVec4: "src/4d/classes/gl-proxy-vec4.ts",
+  swizzle: "src/swizzle/index.ts",
 };
 
 const commonConfig: UserConfig = {

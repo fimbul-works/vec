@@ -1,7 +1,9 @@
+import { isNum } from "@fimbul-works/hvat";
+
 /** Collects constructor components from scalars and iterable vectors in argument order. */
 export function vectorComponents(size: 2 | 3 | 4, args: readonly (number | Iterable<number>)[]): number[] {
   const first = args[0];
-  if (args.length === 1 && typeof first === "number") {
+  if (args.length === 1 && isNum(first)) {
     return Array<number>(size).fill(first);
   }
 
@@ -11,11 +13,11 @@ export function vectorComponents(size: 2 | 3 | 4, args: readonly (number | Itera
       throw new RangeError(`vec${size} received an argument after all components were filled`);
     }
 
-    if (typeof arg === "number") {
-      components.push(arg);
+    if (isNum(arg)) {
+      components.push(arg as number);
     } else {
       for (const component of arg) {
-        if (typeof component !== "number") {
+        if (!isNum(component)) {
           throw new TypeError(`vec${size} requires numeric components`);
         }
         components.push(component);
