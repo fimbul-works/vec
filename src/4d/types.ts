@@ -3,7 +3,7 @@ import { SET_4D } from "../constants.js";
 /**
  * 4D vector with x, y, z, and w components.
  */
-export interface XYZWObject {
+export interface XYZW {
   x: number;
   y: number;
   z: number;
@@ -23,7 +23,7 @@ export type TypedArray4D = Float32Array | Float64Array;
 /**
  * Any 4D vector-like representation accepted by 4D vector operations.
  */
-export type Vec4DLike = XYZWObject | ArrayVector4D | TypedArray4D;
+export type Vec4DLike = XYZW | ArrayVector4D | TypedArray4D;
 
 /**
  * Function signature for a 4D vector operation compatible with `.apply()`.
@@ -38,7 +38,7 @@ export type Vec4Operation<TSelf extends Vec4DLike, TArgs extends unknown[] = any
 /**
  * Common interface for 4D vector container classes.
  */
-export interface Vec4Like extends XYZWObject {
+export interface Vec4Like extends XYZW {
   xyzw: ArrayVector4D;
   magnitude: number;
   /**
@@ -65,12 +65,12 @@ export interface Vec4Like extends XYZWObject {
    * Copies the Cartesian components into a plain object.
    * @returns A new object with the component values.
    */
-  toObject(): XYZWObject;
+  toObject(): XYZW;
   /**
    * Provides a JSON-friendly snapshot of the vector.
    * @returns A plain object with the Cartesian component values.
    */
-  toJSON(): XYZWObject;
+  toJSON(): XYZW;
 }
 
 /**

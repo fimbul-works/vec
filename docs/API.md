@@ -399,14 +399,14 @@ Error when the y-component index is out of target array bounds.
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with `x` and `y` properties.
 
@@ -417,14 +417,14 @@ A plain object with `x` and `y` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 An object with `x` and `y` properties.
 
@@ -893,14 +893,14 @@ Error when the z-component index is out of target array bounds.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with `x`, `y`, and `z` properties.
 
@@ -911,14 +911,14 @@ A plain object with `x`, `y`, and `z` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 An object with `x`, `y`, and `z` properties.
 
@@ -1428,14 +1428,14 @@ Error when the w-component index is out of target array bounds.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with `x`, `y`, `z`, and `w` properties.
 
@@ -1446,14 +1446,14 @@ A plain object with `x`, `y`, `z`, and `w` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 An object with `x`, `y`, `z`, and `w` properties.
 
@@ -2151,14 +2151,14 @@ Error when the y-component index is out of target array bounds.
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with `x` and `y` properties.
 
@@ -2173,14 +2173,14 @@ A plain object with `x` and `y` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 An object with `x` and `y` properties.
 
@@ -3010,14 +3010,14 @@ Error when the z-component index is out of target array bounds.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with `x`, `y`, and `z` properties.
 
@@ -3032,14 +3032,14 @@ A plain object with `x`, `y`, and `z` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 An object with `x`, `y`, and `z` properties.
 
@@ -3990,14 +3990,14 @@ Error when the w-component index is out of target array bounds.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with `x`, `y`, `z`, and `w` properties.
 
@@ -4012,14 +4012,14 @@ A plain object with `x`, `y`, `z`, and `w` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 An object with `x`, `y`, `z`, and `w` properties.
 
@@ -4571,14 +4571,14 @@ Applies a 2D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with `x` and `y` properties.
 
@@ -4593,14 +4593,14 @@ A plain object with `x` and `y` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 An object with `x` and `y` properties.
 
@@ -5276,14 +5276,14 @@ Applies a 3D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with `x`, `y`, and `z` properties.
 
@@ -5298,14 +5298,14 @@ A plain object with `x`, `y`, and `z` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 An object with `x`, `y`, and `z` properties.
 
@@ -6105,14 +6105,14 @@ Applies a 4D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with `x`, `y`, `z`, and `w` properties.
 
@@ -6127,14 +6127,14 @@ A plain object with `x`, `y`, `z`, and `w` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 An object with `x`, `y`, `z`, and `w` properties.
 
@@ -6592,14 +6592,14 @@ Applies a 2D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with `x` and `y` properties.
 
@@ -6614,14 +6614,14 @@ A plain object with `x` and `y` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 An object with `x` and `y` properties.
 
@@ -7197,14 +7197,14 @@ Applies a 3D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with `x`, `y`, and `z` properties.
 
@@ -7219,14 +7219,14 @@ A plain object with `x`, `y`, and `z` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 An object with `x`, `y`, and `z` properties.
 
@@ -7881,14 +7881,14 @@ Applies a 4D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with `x`, `y`, `z`, and `w` properties.
 
@@ -7903,14 +7903,14 @@ A plain object with `x`, `y`, `z`, and `w` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 An object with `x`, `y`, `z`, and `w` properties.
 
@@ -8241,14 +8241,14 @@ Applies a 2D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with `x` and `y` properties.
 
@@ -8259,14 +8259,14 @@ A plain object with `x` and `y` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 An object with `x` and `y` properties.
 
@@ -8597,14 +8597,14 @@ Applies a 3D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with `x`, `y`, and `z` properties.
 
@@ -8615,14 +8615,14 @@ A plain object with `x`, `y`, and `z` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 An object with `x`, `y`, and `z` properties.
 
@@ -8997,14 +8997,14 @@ Applies a 4D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with `x`, `y`, `z`, and `w` properties.
 
@@ -9015,14 +9015,14 @@ A plain object with `x`, `y`, `z`, and `w` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 An object with `x`, `y`, `z`, and `w` properties.
 
@@ -9224,14 +9224,14 @@ Applies a 2D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with `x` and `y` properties.
 
@@ -9242,14 +9242,14 @@ A plain object with `x` and `y` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 An object with `x` and `y` properties.
 
@@ -9485,14 +9485,14 @@ Applies a 3D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with `x`, `y`, and `z` properties.
 
@@ -9503,14 +9503,14 @@ A plain object with `x`, `y`, and `z` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 An object with `x`, `y`, and `z` properties.
 
@@ -9749,14 +9749,14 @@ Applies a 4D vector operation in-place, passing `this` as both the input and `ou
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Serializes the vector to a JSON-friendly format.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with `x`, `y`, `z`, and `w` properties.
 
@@ -9767,14 +9767,14 @@ A plain object with `x`, `y`, `z`, and `w` properties.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Converts the vector to a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 An object with `x`, `y`, `z`, and `w` properties.
 
@@ -9964,14 +9964,14 @@ This vector for chaining.
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Provides a JSON-friendly snapshot of the vector.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with the Cartesian component values.
 
@@ -9982,14 +9982,14 @@ A plain object with the Cartesian component values.
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Copies the Cartesian components into a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A new object with the component values.
 
@@ -10097,14 +10097,14 @@ This vector for chaining.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Provides a JSON-friendly snapshot of the vector.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with the Cartesian component values.
 
@@ -10115,14 +10115,14 @@ A plain object with the Cartesian component values.
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Copies the Cartesian components into a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A new object with the component values.
 
@@ -10233,14 +10233,14 @@ This vector for chaining.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Provides a JSON-friendly snapshot of the vector.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with the Cartesian component values.
 
@@ -10251,14 +10251,14 @@ A plain object with the Cartesian component values.
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Copies the Cartesian components into a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A new object with the component values.
 
@@ -10385,7 +10385,7 @@ Common interface for 2D vector container classes.
 
 #### Extends
 
-- [`XYObject`](#xyobject)
+- [`XY`](#xy-6)
 
 #### Extended by
 
@@ -10396,9 +10396,9 @@ Common interface for 2D vector container classes.
 | Property | Type | Inherited from |
 | ------ | ------ | ------ |
 | <a id="property-magnitude-3"></a> `magnitude` | `number` | - |
-| <a id="property-x-9"></a> `x` | `number` | [`XYObject`](#xyobject).[`x`](#property-x-12) |
+| <a id="property-x-9"></a> `x` | `number` | [`XY`](#xy-6).[`x`](#property-x-12) |
 | <a id="property-xy-1"></a> `xy` | [`ArrayVector2D`](#arrayvector2d) | - |
-| <a id="property-y-9"></a> `y` | `number` | [`XYObject`](#xyobject).[`y`](#property-y-12) |
+| <a id="property-y-9"></a> `y` | `number` | [`XY`](#xy-6).[`y`](#property-y-12) |
 
 #### Methods
 
@@ -10446,28 +10446,28 @@ This vector for chaining.
 ##### toJSON()
 
 ```ts
-toJSON(): XYObject;
+toJSON(): XY;
 ```
 
 Provides a JSON-friendly snapshot of the vector.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A plain object with the Cartesian component values.
 
 ##### toObject()
 
 ```ts
-toObject(): XYObject;
+toObject(): XY;
 ```
 
 Copies the Cartesian components into a plain object.
 
 ###### Returns
 
-[`XYObject`](#xyobject)
+[`XY`](#xy-6)
 
 A new object with the component values.
 
@@ -10493,7 +10493,7 @@ Interface for 3D vector class.
 
 #### Extends
 
-- [`XYZObject`](#xyzobject)
+- [`XYZ`](#xyz-6)
 
 #### Extended by
 
@@ -10504,10 +10504,10 @@ Interface for 3D vector class.
 | Property | Type | Inherited from |
 | ------ | ------ | ------ |
 | <a id="property-magnitude-4"></a> `magnitude` | `number` | - |
-| <a id="property-x-10"></a> `x` | `number` | [`XYZObject`](#xyzobject).[`x`](#property-x-13) |
+| <a id="property-x-10"></a> `x` | `number` | [`XYZ`](#xyz-6).[`x`](#property-x-13) |
 | <a id="property-xyz-1"></a> `xyz` | [`ArrayVector3D`](#arrayvector3d) | - |
-| <a id="property-y-10"></a> `y` | `number` | [`XYZObject`](#xyzobject).[`y`](#property-y-13) |
-| <a id="property-z-6"></a> `z` | `number` | [`XYZObject`](#xyzobject).[`z`](#property-z-8) |
+| <a id="property-y-10"></a> `y` | `number` | [`XYZ`](#xyz-6).[`y`](#property-y-13) |
+| <a id="property-z-6"></a> `z` | `number` | [`XYZ`](#xyz-6).[`z`](#property-z-8) |
 
 #### Methods
 
@@ -10555,28 +10555,28 @@ This vector for chaining.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZObject;
+toJSON(): XYZ;
 ```
 
 Provides a JSON-friendly snapshot of the vector.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A plain object with the Cartesian component values.
 
 ##### toObject()
 
 ```ts
-toObject(): XYZObject;
+toObject(): XYZ;
 ```
 
 Copies the Cartesian components into a plain object.
 
 ###### Returns
 
-[`XYZObject`](#xyzobject)
+[`XYZ`](#xyz-6)
 
 A new object with the component values.
 
@@ -10602,7 +10602,7 @@ Common interface for 4D vector container classes.
 
 #### Extends
 
-- [`XYZWObject`](#xyzwobject)
+- [`XYZW`](#xyzw-6)
 
 #### Extended by
 
@@ -10613,11 +10613,11 @@ Common interface for 4D vector container classes.
 | Property | Type | Inherited from |
 | ------ | ------ | ------ |
 | <a id="property-magnitude-5"></a> `magnitude` | `number` | - |
-| <a id="property-w-3"></a> `w` | `number` | [`XYZWObject`](#xyzwobject).[`w`](#property-w-4) |
-| <a id="property-x-11"></a> `x` | `number` | [`XYZWObject`](#xyzwobject).[`x`](#property-x-14) |
+| <a id="property-w-3"></a> `w` | `number` | [`XYZW`](#xyzw-6).[`w`](#property-w-4) |
+| <a id="property-x-11"></a> `x` | `number` | [`XYZW`](#xyzw-6).[`x`](#property-x-14) |
 | <a id="property-xyzw-1"></a> `xyzw` | [`ArrayVector4D`](#arrayvector4d) | - |
-| <a id="property-y-11"></a> `y` | `number` | [`XYZWObject`](#xyzwobject).[`y`](#property-y-14) |
-| <a id="property-z-7"></a> `z` | `number` | [`XYZWObject`](#xyzwobject).[`z`](#property-z-9) |
+| <a id="property-y-11"></a> `y` | `number` | [`XYZW`](#xyzw-6).[`y`](#property-y-14) |
+| <a id="property-z-7"></a> `z` | `number` | [`XYZW`](#xyzw-6).[`z`](#property-z-9) |
 
 #### Methods
 
@@ -10665,28 +10665,28 @@ This vector for chaining.
 ##### toJSON()
 
 ```ts
-toJSON(): XYZWObject;
+toJSON(): XYZW;
 ```
 
 Provides a JSON-friendly snapshot of the vector.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A plain object with the Cartesian component values.
 
 ##### toObject()
 
 ```ts
-toObject(): XYZWObject;
+toObject(): XYZW;
 ```
 
 Copies the Cartesian components into a plain object.
 
 ###### Returns
 
-[`XYZWObject`](#xyzwobject)
+[`XYZW`](#xyzw-6)
 
 A new object with the component values.
 
@@ -10706,7 +10706,7 @@ A string representation containing the component values.
 
 ***
 
-### XYObject
+### XY
 
 2D vector with x and y components.
 
@@ -10723,7 +10723,7 @@ A string representation containing the component values.
 
 ***
 
-### XYZObject
+### XYZ
 
 3D vector with x, y, and z components.
 
@@ -10741,7 +10741,7 @@ A string representation containing the component values.
 
 ***
 
-### XYZWObject
+### XYZW
 
 4D vector with x, y, z, and w components.
 
@@ -10824,7 +10824,7 @@ type TypedArray4D = Float32Array | Float64Array;
 
 ```ts
 type Vec2DLike = 
-  | XYObject
+  | XY
   | ArrayVector2D
   | TypedArray2D;
 ```
@@ -10865,7 +10865,7 @@ Function signature for a 2D vector operation compatible with `.apply()`.
 
 ```ts
 type Vec3DLike = 
-  | XYZObject
+  | XYZ
   | ArrayVector3D
   | TypedArray3D;
 ```
@@ -10906,7 +10906,7 @@ Function signature for a 3D vector operation compatible with `.apply()`.
 
 ```ts
 type Vec4DLike = 
-  | XYZWObject
+  | XYZW
   | ArrayVector4D
   | TypedArray4D;
 ```

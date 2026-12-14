@@ -3,7 +3,7 @@ import { SET_2D } from "../../constants.js";
 import type { ProxyArrayVectorTarget } from "../../types.js";
 import { magnitude2D } from "../magnitude-2d.js";
 import { setMagnitude2D } from "../set-magnitude-2d.js";
-import type { ArrayVector2D, Settable2D, Vec2DLike, Vec2Like, XYObject } from "../types.js";
+import type { ArrayVector2D, Settable2D, Vec2DLike, Vec2Like, XY } from "../types.js";
 
 /**
  * Configuration options for `ArrayProxyVec2`.
@@ -251,7 +251,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
    * Converts the vector to a plain object.
    * @returns An object with `x` and `y` properties.
    */
-  toObject(): XYObject {
+  toObject(): XY {
     return { x: this.target[this.ix], y: this.target[this.iy] };
   }
 
@@ -259,7 +259,7 @@ export class ArrayProxyVec2<T extends ProxyArrayVectorTarget> implements Vec2Lik
    * Serializes the vector to a JSON-friendly format.
    * @returns A plain object with `x` and `y` properties.
    */
-  toJSON(): XYObject {
+  toJSON(): XY {
     return this.toObject();
   }
 }

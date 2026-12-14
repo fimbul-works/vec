@@ -3,7 +3,7 @@ import { SET_2D } from "../constants.js";
 /**
  * 2D vector with x and y components.
  */
-export interface XYObject {
+export interface XY {
   x: number;
   y: number;
 }
@@ -21,7 +21,7 @@ export type TypedArray2D = Float32Array | Float64Array;
 /**
  * Any 2D vector-like representation accepted by 2D vector operations.
  */
-export type Vec2DLike = XYObject | ArrayVector2D | TypedArray2D;
+export type Vec2DLike = XY | ArrayVector2D | TypedArray2D;
 
 /**
  * Function signature for a 2D vector operation compatible with `.apply()`.
@@ -36,7 +36,7 @@ export type Vec2Operation<TSelf extends Vec2DLike, TArgs extends unknown[] = any
 /**
  * Common interface for 2D vector container classes.
  */
-export interface Vec2Like extends XYObject {
+export interface Vec2Like extends XY {
   xy: ArrayVector2D;
   magnitude: number;
   /**
@@ -63,12 +63,12 @@ export interface Vec2Like extends XYObject {
    * Copies the Cartesian components into a plain object.
    * @returns A new object with the component values.
    */
-  toObject(): XYObject;
+  toObject(): XY;
   /**
    * Provides a JSON-friendly snapshot of the vector.
    * @returns A plain object with the Cartesian component values.
    */
-  toJSON(): XYObject;
+  toJSON(): XY;
 }
 
 /**

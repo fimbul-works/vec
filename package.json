@@ -1,6 +1,6 @@
 {
   "name": "@fimbul-works/vec",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "2D, 3D, and 4D vector math for TypeScript with standalone operations, swizzles, array-backed vector views, and GLSL color and texture aliases.",
   "type": "module",
   "private": false,

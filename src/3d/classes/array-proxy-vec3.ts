@@ -3,7 +3,7 @@ import { SET_3D } from "../../constants.js";
 import type { ProxyArrayVectorTarget } from "../../types.js";
 import { magnitude3D } from "../magnitude-3d.js";
 import { setMagnitude3D } from "../set-magnitude-3d.js";
-import type { ArrayVector3D, Settable3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
+import type { ArrayVector3D, Settable3D, Vec3DLike, Vec3Like, XYZ } from "../types.js";
 
 /**
  * Configuration options for `ArrayProxyVec3`.
@@ -280,7 +280,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
    * Converts the vector to a plain object.
    * @returns An object with `x`, `y`, and `z` properties.
    */
-  toObject(): XYZObject {
+  toObject(): XYZ {
     return { x: this.target[this.ix], y: this.target[this.iy], z: this.target[this.iz] };
   }
 
@@ -288,7 +288,7 @@ export class ArrayProxyVec3<T extends ProxyArrayVectorTarget> implements Vec3Lik
    * Serializes the vector to a JSON-friendly format.
    * @returns A plain object with `x`, `y`, and `z` properties.
    */
-  toJSON(): XYZObject {
+  toJSON(): XYZ {
     return this.toObject();
   }
 }

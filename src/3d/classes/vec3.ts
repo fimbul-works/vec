@@ -1,6 +1,6 @@
 import { magnitude3D } from "../magnitude-3d.js";
 import { setMagnitude3D } from "../set-magnitude-3d.js";
-import type { ArrayVector3D, Vec3DLike, Vec3Like, XYZObject } from "../types.js";
+import type { ArrayVector3D, Vec3DLike, Vec3Like, XYZ } from "../types.js";
 
 /**
  * 3D vector.
@@ -103,7 +103,7 @@ export class Vec3 implements Vec3Like {
    * Converts the vector to a plain object.
    * @returns An object with `x`, `y`, and `z` properties.
    */
-  toObject(): XYZObject {
+  toObject(): XYZ {
     return { x: this.x, y: this.y, z: this.z };
   }
 
@@ -111,7 +111,7 @@ export class Vec3 implements Vec3Like {
    * Serializes the vector to a JSON-friendly format.
    * @returns A plain object with `x`, `y`, and `z` properties.
    */
-  toJSON(): XYZObject {
+  toJSON(): XYZ {
     return this.toObject();
   }
 

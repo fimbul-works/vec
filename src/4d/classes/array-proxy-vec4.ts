@@ -3,7 +3,7 @@ import { SET_4D } from "../../constants.js";
 import type { ProxyArrayVectorTarget } from "../../types.js";
 import { magnitude4D } from "../magnitude-4d.js";
 import { setMagnitude4D } from "../set-magnitude-4d.js";
-import type { ArrayVector4D, Settable4D, Vec4DLike, Vec4Like, XYZWObject } from "../types.js";
+import type { ArrayVector4D, Settable4D, Vec4DLike, Vec4Like, XYZW } from "../types.js";
 
 /**
  * Configuration options for `ArrayProxyVec4`.
@@ -316,7 +316,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
    * Converts the vector to a plain object.
    * @returns An object with `x`, `y`, `z`, and `w` properties.
    */
-  toObject(): XYZWObject {
+  toObject(): XYZW {
     return { x: this.target[this.ix], y: this.target[this.iy], z: this.target[this.iz], w: this.target[this.iw] };
   }
 
@@ -324,7 +324,7 @@ export class ArrayProxyVec4<T extends ProxyArrayVectorTarget> implements Vec4Lik
    * Serializes the vector to a JSON-friendly format.
    * @returns A plain object with `x`, `y`, `z`, and `w` properties.
    */
-  toJSON(): XYZWObject {
+  toJSON(): XYZW {
     return this.toObject();
   }
 }

@@ -3,7 +3,7 @@ import { SET_3D } from "../constants.js";
 /**
  * 3D vector with x, y, and z components.
  */
-export interface XYZObject {
+export interface XYZ {
   x: number;
   y: number;
   z: number;
@@ -22,7 +22,7 @@ export type TypedArray3D = Float32Array | Float64Array;
 /**
  * Any 3D vector-like representation accepted by 3D vector operations.
  */
-export type Vec3DLike = XYZObject | ArrayVector3D | TypedArray3D;
+export type Vec3DLike = XYZ | ArrayVector3D | TypedArray3D;
 
 /**
  * Function signature for a 3D vector operation compatible with `.apply()`.
@@ -37,7 +37,7 @@ export type Vec3Operation<TSelf extends Vec3DLike, TArgs extends unknown[] = any
 /**
  * Interface for 3D vector class.
  */
-export interface Vec3Like extends XYZObject {
+export interface Vec3Like extends XYZ {
   xyz: ArrayVector3D;
   magnitude: number;
   /**
@@ -64,12 +64,12 @@ export interface Vec3Like extends XYZObject {
    * Copies the Cartesian components into a plain object.
    * @returns A new object with the component values.
    */
-  toObject(): XYZObject;
+  toObject(): XYZ;
   /**
    * Provides a JSON-friendly snapshot of the vector.
    * @returns A plain object with the Cartesian component values.
    */
-  toJSON(): XYZObject;
+  toJSON(): XYZ;
 }
 
 /**

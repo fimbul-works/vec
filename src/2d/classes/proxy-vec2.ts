@@ -1,6 +1,6 @@
 import { magnitude2D } from "../magnitude-2d.js";
 import { setMagnitude2D } from "../set-magnitude-2d.js";
-import type { ArrayVector2D, Vec2DLike, Vec2Like, XYObject } from "../types.js";
+import type { ArrayVector2D, Vec2DLike, Vec2Like, XY } from "../types.js";
 
 /**
  * Proxying 2D vector backed by getter and setter callbacks.
@@ -120,7 +120,7 @@ export class ProxyVec2 implements Vec2Like {
    * Converts the vector to a plain object.
    * @returns An object with `x` and `y` properties.
    */
-  toObject(): XYObject {
+  toObject(): XY {
     return { x: this.getX(), y: this.getY() };
   }
 
@@ -128,7 +128,7 @@ export class ProxyVec2 implements Vec2Like {
    * Serializes the vector to a JSON-friendly format.
    * @returns A plain object with `x` and `y` properties.
    */
-  toJSON(): XYObject {
+  toJSON(): XY {
     return this.toObject();
   }
 }

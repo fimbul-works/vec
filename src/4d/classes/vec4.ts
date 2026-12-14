@@ -1,6 +1,6 @@
 import { magnitude4D } from "../magnitude-4d.js";
 import { setMagnitude4D } from "../set-magnitude-4d.js";
-import type { ArrayVector4D, Vec4DLike, Vec4Like, XYZWObject } from "../types.js";
+import type { ArrayVector4D, Vec4DLike, Vec4Like, XYZW } from "../types.js";
 
 /**
  * 4D vector container.
@@ -112,7 +112,7 @@ export class Vec4 implements Vec4Like {
    * Converts the vector to a plain object.
    * @returns An object with `x`, `y`, `z`, and `w` properties.
    */
-  toObject(): XYZWObject {
+  toObject(): XYZW {
     return { x: this.x, y: this.y, z: this.z, w: this.w };
   }
 
@@ -120,7 +120,7 @@ export class Vec4 implements Vec4Like {
    * Serializes the vector to a JSON-friendly format.
    * @returns A plain object with `x`, `y`, `z`, and `w` properties.
    */
-  toJSON(): XYZWObject {
+  toJSON(): XYZW {
     return this.toObject();
   }
 
